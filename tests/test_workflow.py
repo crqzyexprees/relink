@@ -46,7 +46,8 @@ class WorkflowTests(unittest.TestCase):
                                             client=client, on_progress=stages.append)
         self.assertEqual(report.current.http_status, 404)
         self.assertEqual(report.discovery.status, 'found')
-        self.assertCountEqual(calls, ['example.org', 'archive.org', 'api.datacite.org'])
+        # Original URL, each provider once, plus one access check for the returned candidate.
+        self.assertCountEqual(calls, ['example.org', 'archive.org', 'api.datacite.org', 'repository.example'])
         self.assertEqual(len(stages), 2)
         payload = json.loads(workflow.report_json(report))
         self.assertEqual(payload['query']['original_url'], 'https://example.org/data.csv')

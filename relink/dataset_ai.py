@@ -9,6 +9,7 @@ from relink.identifiers import candidate_id
 from relink.models import DiscoveryResult, MatchStatus, RankingEvidence
 from relink.providers.gemini_datasets import rank_dataset_metadata
 from relink.ranking import rank_candidates
+from relink.verification import check_ranked_access
 
 
 def _tier(item):
@@ -71,9 +72,13 @@ def combine_dataset_results(query, results, *, settings, client, initial=None, p
         if hash_conflicts: status = MatchStatus.UNVERIFIED_CANDIDATE
         elif status != MatchStatus.VERIFIED_EXACT_MATCH and any(r.status == MatchStatus.DIFFERENT_VERSION for r in records):
             status = MatchStatus.DIFFERENT_VERSION
-        preserved.append(replace(best, candidate=item.candidate, status=status, explanation=best.explanation + extra))
+        # Keep an earlier conclusive access check even when a stronger record lacks one.
+        access = next((r.access for r in records if r.access and r.access.status != 'not_checked'), best.access)
+        preserved.append(replace(best, candidate=item.candidate, status=status, explanation=best.explanation + extra,
+                                 access=access))
     ranked = tuple(preserved)
     ranked, assessment = assess_datasets(query, ranked, settings=settings, client=client)
+    ranked = check_ranked_access(ranked, client=client, previews=assessment.previews)
     errors = any(result.status not in ('found', 'not_found') for result in providers)
     status = ('partial' if errors else 'found') if ranked else ('error' if errors else 'not_found')
     return DiscoveryResult(status, ranked, providers, 'Merged source records; samples and metadata do not verify dataset identity.', assessment)

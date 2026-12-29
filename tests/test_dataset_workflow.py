@@ -1,4 +1,5 @@
 """Dataset topic/URL and paper handoff use one combined real-engine assessment."""
+from dataclasses import replace
 import json
 import unittest
 import tempfile
@@ -43,6 +44,8 @@ class DatasetWorkflowTests(unittest.TestCase):
         self.assertEqual(report.discovery.assessment.status, 'ranked')
         self.assertTrue(report.discovery.candidates[0].ai_reason)
         self.assertFalse(any(r.headers['host'] == 'archive.org' for r in calls))
+        self.assertEqual(report.discovery.candidates[0].access.source, 'dataset_sample')
+        self.assertEqual(len([r for r in calls if r.method == 'GET' and r.headers['host'] == 'repository.example']), 1)
 
     def test_url_recovery_preserves_provider_outcomes_and_assesses_returned_records(self):
         calls = []
@@ -71,6 +74,18 @@ class DatasetWorkflowTests(unittest.TestCase):
             self.assertEqual(restore_snapshot(entry), report)
             self.assertNotIn('mock-only', path.read_text())
 
+    def test_old_snapshots_without_access_still_restore(self):
+        from relink.history import HistoryStore, restore_snapshot
+        report = run_recovery(SearchQuery(description='forest measurements'), client=self.client([]),
+                              settings=GeminiSettings(api_key='mock-only'))
+        self.assertIsNotNone(report.discovery.candidates[0].access)
+        with tempfile.TemporaryDirectory() as folder:
+            entry = HistoryStore(Path(folder) / 'h.json').add('recovery', 'forest', report)
+        old = json.loads(json.dumps(entry.snapshot))
+        for row in old['discovery']['candidates']: row.pop('access')
+        restored = restore_snapshot(replace(entry, snapshot=old))
+        self.assertIsNone(restored.discovery.candidates[0].access)
+
     def test_uploaded_pdf_handoff_retains_prior_independent_hash_and_url_checks(self):
         from relink.extraction import extract_pdf_links
         from relink.models import Candidate, DiscoveryResult, HashEvidence, MatchStatus
@@ -81,11 +96,16 @@ class DatasetWorkflowTests(unittest.TestCase):
         candidate = Candidate(source='datacite', url=url, doi='10.1234/data')
         ranked = tuple(rank_candidates(SearchQuery(original_url=url), [candidate],
             hash_evidence=(HashEvidence(url, 'a' * 64, 'a' * 64, 'trusted reference', 'independent candidate'),)))
+        from relink.models import AccessCheck, AccessStatus
+        ranked = (replace(ranked[0], access=AccessCheck(AccessStatus.ACCESSIBLE_FILE, 'ok', url=url)),)
         initial = DiscoveryResult('found', ranked, (), 'Independent checks already completed.')
         extracted = extract_pdf_links(make_pdf('Dataset ' + url))
+        calls = []
         lookup = lookup_uploaded_datasets(extracted, paper_id='uploaded-pdf:fixture', settings=GeminiSettings(),
-                                         client=self.client([]), initial=initial)
+                                         client=self.client(calls), initial=initial)
         result = lookup.combined.candidates[0]
         self.assertEqual(result.status, MatchStatus.VERIFIED_EXACT_MATCH)
         self.assertEqual(result.score, ranked[0].score)
         self.assertEqual(result.explanation, ranked[0].explanation)
+        self.assertEqual(result.access, ranked[0].access)
+        self.assertFalse(any(r.headers['host'] == 'example.org' and r.url.path == '/data.csv' for r in calls))

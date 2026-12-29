@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 import httpx
 
-from relink.models import (Candidate, CurrentStatus, DiscoveryResult, MatchStatus,
+from relink.models import (AccessCheck, AccessStatus, Candidate, CurrentStatus, DiscoveryResult, MatchStatus,
                            RankedCandidate, RankingEvidence, SearchQuery, SearchResult)
 from relink.workflow import RecoveryReport
 from relink.network import PublicHTTPClient
@@ -30,8 +30,11 @@ def mock_report(query=None, *, status='found'):
     query = query or SearchQuery(original_url='https://example.org/data.csv')
     candidate = Candidate(source='datacite', doi='10.1234/fixture',
                            url='https://repo.example/data.csv', titles=('Mocked research measurements',))
+    # Engine reports always carry an access check for top candidates.
     ranked = RankedCandidate(candidate, 10, MatchStatus.UNVERIFIED_CANDIDATE,
-                              (RankingEvidence('filename', 10, 'Matching filename.', ('data.csv',), ('data.csv',)),))
+                              (RankingEvidence('filename', 10, 'Matching filename.', ('data.csv',), ('data.csv',)),),
+                              access=AccessCheck(AccessStatus.UNAVAILABLE, 'gone', url='https://repo.example/data.csv',
+                                                 http_status=404))
     candidates = (ranked,) if status in ('found', 'partial') else ()
     provider_status = 'error' if status in ('partial', 'error') else 'found' if candidates else 'not_found'
     discovery = DiscoveryResult(status, candidates,
@@ -286,14 +289,14 @@ class EngineUIIntegrationTests(AppTestBase):
         self.app.text_input(key='original_url').set_value('https://example.org/data.csv').run()
         self.recover_button().click().run()
         self.assertEqual(len(self.app.exception), 0)
-        self.assertEqual(len(self.requests), 3)
+        self.assertEqual(len(self.requests), 5)  # current URL, DataCite, Archive API, plus one access check per candidate
         report = self.app.session_state['report']
         self.assertEqual(report.current.http_status, 404)
         self.assertEqual({r.candidate.source for r in report.discovery.candidates}, {'datacite', 'internet_archive'})
         self.assertTrue(all(r.status != 'verified_exact_match' for r in report.discovery.candidates))
         self.app.download_button[0].click().run()
         self.assertEqual(len(self.app.exception), 0)
-        self.assertEqual(len(self.requests), 3)
+        self.assertEqual(len(self.requests), 5)  # current URL, DataCite, Archive API, plus one access check per candidate
 
     def test_native_pdf_upload_select_recover_and_remove_clears_report(self):
         self.app.run()
@@ -303,7 +306,7 @@ class EngineUIIntegrationTests(AppTestBase):
         self.assertEqual(self.app.selectbox(key='pdf_link').value, 'https://example.org/data.csv')
         self.recover_button().click().run()
         self.assertEqual(len(self.app.exception), 0)
-        self.assertEqual(len(self.requests), 3)
+        self.assertEqual(len(self.requests), 5)  # current URL, DataCite, Archive API, plus one access check per candidate
         report = self.app.session_state['report']
         self.assertEqual(report.input_context['filename'], 'paper.pdf')
         self.assertEqual(report.input_context['occurrences'][0]['page'], 1)
@@ -312,7 +315,7 @@ class EngineUIIntegrationTests(AppTestBase):
         self.assertEqual(len(self.app.exception), 0)
         self.assertNotIn('report', self.app.session_state)
         self.assertTrue(self.recover_button().disabled)
-        self.assertEqual(len(self.requests), 3)
+        self.assertEqual(len(self.requests), 5)  # current URL, DataCite, Archive API, plus one access check per candidate
 
     def test_changing_selected_pdf_link_clears_previous_results(self):
         self.app.run()
@@ -324,7 +327,7 @@ class EngineUIIntegrationTests(AppTestBase):
         self.app.selectbox(key='pdf_link').set_value('https://example.org/other.csv').run()
         self.assertEqual(len(self.app.exception), 0)
         self.assertNotIn('report', self.app.session_state)
-        self.assertEqual(len(self.requests), 3)
+        self.assertEqual(len(self.requests), 5)  # current URL, DataCite, Archive API, plus one access check per candidate
 
     def test_doi_url_redirects_and_repository_identity_search_work_together(self):
         requests = []

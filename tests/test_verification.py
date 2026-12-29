@@ -1,13 +1,17 @@
 """Bounded candidate access checks: what a link reaches, never dataset identity."""
+from dataclasses import replace
 import socket
 from unittest.mock import patch
 
 import httpx
 import pytest
 
-from relink.models import AccessStatus, Candidate, CandidateProvenance
+from relink.dataset_models import DatasetPreview
+from relink.identifiers import candidate_id
+from relink.models import AccessCheck, AccessStatus, Candidate, CandidateProvenance, SearchQuery
 from relink.network import PublicHTTPClient
-from relink.verification import check_candidate_access, raw_archive_url
+from relink.ranking import rank_candidates
+from relink.verification import check_candidate_access, check_ranked_access, raw_archive_url
 
 
 PUBLIC_IP = '93.184.215.14'
@@ -164,3 +168,56 @@ def test_archive_candidate_checks_raw_capture():
     assert seen == ['/web/20200102030405id_/https://example.org/data.csv']
     assert result.derived_url is True and result.detected_format == 'zip'
     assert result.url == 'https://web.archive.org/web/20200102030405id_/https://example.org/data.csv'
+
+
+def six_ranked():
+    rows = [datacite(f'https://repo.example/{i}.csv', doi=f'10.1234/{i}', titles=('Soil',)) for i in range(5)]
+    return tuple(rank_candidates(SearchQuery(title='soil'), rows + [archive_candidate()]))
+
+
+def csv_response(request):
+    return httpx.Response(200, text='a,b\n1,2\n', headers={'Content-Type': 'text/csv'})
+
+
+def test_top_three_and_archive_are_checked_without_changing_identity():
+    ranked, paths = six_ranked(), []
+    assert ranked[-1].candidate.source == 'internet_archive'
+    with client(lambda r: paths.append(r.url.path) or csv_response(r)) as c:
+        checked = check_ranked_access(ranked, client=c)
+    assert len(paths) == 4 and paths[-1].startswith('/web/20200102030405id_/')
+    assert [r.access.status for r in checked[3:5]] == ['not_checked', 'not_checked']
+    assert all(r.access.reason == 'outside_checked_set' for r in checked[3:5])
+    assert [r.access.status for r in checked[:3]] == ['accessible_file'] * 3
+    assert [(r.candidate, r.score, r.status, r.explanation) for r in checked] == \
+           [(r.candidate, r.score, r.status, r.explanation) for r in ranked]
+
+
+def test_not_checked_result_is_rechecked_when_promoted():
+    ranked = six_ranked()
+    done = AccessCheck(AccessStatus.ACCESSIBLE_FILE, 'ok', url='https://repo.example/0.csv')
+    prior = (replace(ranked[0], access=done),
+             replace(ranked[1], access=AccessCheck(AccessStatus.NOT_CHECKED, 'outside_checked_set')), ranked[2])
+    paths = []
+    with client(lambda r: paths.append(r.url.path) or httpx.Response(404)) as c:
+        checked = check_ranked_access(prior, client=c)
+    assert checked[0].access == done and paths == ['/1.csv', '/2.csv']
+    assert checked[1].access.status == 'unavailable'
+
+
+def test_conclusive_samples_are_reused_and_ambiguous_ones_rechecked():
+    ranked = six_ranked()[:3]
+    ids = [candidate_id(r.candidate) for r in ranked]
+    previews = (
+        DatasetPreview('sampled', url='https://repo.example/0.csv', headers=('a', 'b'), rows=(('1', '2'),), bytes_read=8,
+                       response_metadata={'http_status': 200, 'content_type': 'text/csv'}, candidate_id=ids[0]),
+        DatasetPreview('invalid_response', url='https://repo.example/1.csv',
+                       response_metadata={'http_status': 200, 'content_type': 'text/html; charset=utf-8'}, candidate_id=ids[1]),
+        DatasetPreview('invalid_response', url='https://repo.example/2.csv',
+                       response_metadata={'http_status': 200, 'content_type': 'application/octet-stream'}, candidate_id=ids[2]))
+    paths = []
+    with client(lambda r: paths.append(r.url.path) or httpx.Response(200, content=b'PAR1data')) as c:
+        checked = check_ranked_access(ranked, client=c, previews=previews)
+    assert [r.access.source for r in checked] == ['dataset_sample', 'dataset_sample', 'access_check']
+    assert [r.access.status for r in checked] == ['accessible_file', 'accessible_landing_page', 'accessible_file']
+    assert checked[0].access.detected_format == 'csv'
+    assert paths == ['/2.csv']

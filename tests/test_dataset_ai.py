@@ -138,13 +138,30 @@ class DatasetAITests(unittest.TestCase):
                              archived_url='https://web.archive.org/web/20200101000000/https://example.org/data.csv')
         query = SearchQuery(original_url=original.original_url)
         for evidence in ((), (HashEvidence(original.archived_url, 'a' * 64, 'a' * 64, 'trusted reference', 'independent candidate'),)):
-            initial_rows = tuple(rank_candidates(query, [original], hash_evidence=evidence))
+            # Real earlier results already carry an access check; combining must not repeat it.
+            from relink.models import AccessCheck, AccessStatus
+            initial_rows = tuple(replace(row, access=AccessCheck(AccessStatus.INCONCLUSIVE, 'timeout'))
+                                 for row in rank_candidates(query, [original], hash_evidence=evidence))
             initial = DiscoveryResult('found', initial_rows, (), 'Actual earlier URL evidence.')
             combined = combine_dataset_results(SearchQuery(description='Datasets in a paper'), (), initial=initial,
                 settings=GeminiSettings(), client=self.client(lambda r: self.fail('No request expected')))
             self.assertEqual(combined.candidates[0].status, initial_rows[0].status)
             self.assertEqual(combined.candidates[0].score, initial_rows[0].score)
             self.assertEqual(combined.candidates[0].explanation, initial_rows[0].explanation)
+
+    def test_combining_keeps_earlier_access_when_stronger_record_has_none(self):
+        from relink.dataset_ai import combine_dataset_results
+        from relink.models import AccessCheck, AccessStatus, DiscoveryResult
+        candidate = Candidate(source='datacite', doi='10.1234/data', url='https://example.org/data.csv',
+                              titles=('Forest data',))
+        access = AccessCheck(AccessStatus.ACCESSIBLE_FILE, 'ok', url=candidate.url)
+        weak = replace(rank_candidates(SearchQuery(description='forest'), [candidate])[0], access=access)
+        strong = rank_candidates(SearchQuery(doi='10.1234/data'), [candidate])[0]
+        combined = combine_dataset_results(SearchQuery(description='Datasets in a paper'), (),
+            initial=DiscoveryResult('found', (weak,), (), 'Earlier checks.'), settings=GeminiSettings(),
+            client=self.client(lambda r: self.fail('No request expected')), prior_ranked=(strong,))
+        self.assertEqual(combined.candidates[0].status, strong.status)
+        self.assertEqual(combined.candidates[0].access, access)
 
     def test_actual_named_version_warning_survives_combining_and_ai_preference(self):
         from relink.dataset_ai import combine_dataset_results

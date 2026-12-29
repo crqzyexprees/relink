@@ -186,6 +186,26 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(len(result.candidates), 1)
         self.assertEqual({p.source for p in result.providers}, {'datacite', 'internet_archive'})
 
+    def test_discovery_attaches_access_checks_to_returned_candidates(self):
+        def handler(request):
+            host = request.headers['host']
+            if host == 'archive.org':
+                return httpx.Response(200, json={'archived_snapshots': {'closest': {'available': True, 'status': '200',
+                    'timestamp': '20200102030405',
+                    'url': 'http://web.archive.org/web/20200102030405/https://old.example/soil.csv'}}})
+            if host == 'api.datacite.org':
+                return httpx.Response(200, json={'data': [record()], 'meta': {'total': 1}})
+            if host == 'web.archive.org':
+                return httpx.Response(200, content=b'\x1f\x8b' + b'\0' * 20)
+            return httpx.Response(404)
+        with PublicHTTPClient(transport=httpx.MockTransport(handler), resolver=lambda h, p: ['93.184.215.14']) as client:
+            result = discover_datasets(SearchQuery(title='soil', original_url='https://old.example/soil.csv'), client=client)
+        by_source = {r.candidate.source: r for r in result.candidates}
+        self.assertEqual(by_source['internet_archive'].access.status, 'accessible_file')
+        self.assertTrue(by_source['internet_archive'].access.derived_url)
+        self.assertEqual(by_source['datacite'].access.status, 'unavailable')
+        self.assertTrue(all(r.status != 'verified_exact_match' for r in result.candidates))
+
     def test_empty_results_and_service_failure_are_distinct(self):
         for code, expected in [(200, 'not_found'), (500, 'error')]:
             with self.subTest(code=code), PublicHTTPClient(

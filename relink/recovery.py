@@ -10,7 +10,7 @@ from relink.providers.datacite import DataCiteProvider
 from relink.ranking import rank_candidates
 from relink.gemini_config import GeminiSettings
 from relink.dataset_ai import assess_datasets
-from relink.verification import check_current_url
+from relink.verification import check_current_url, check_ranked_access
 
 
 def recover_url(original_url: str, *, client: PublicHTTPClient | None = None,
@@ -56,5 +56,6 @@ def discover_datasets(query: SearchQuery, *, client: PublicHTTPClient | None = N
     else:
         status = 'not_found'
     ranked, assessment = assess_datasets(query, ranked, client=client, settings=settings)
+    ranked = check_ranked_access(ranked, client=client, previews=assessment.previews)
     return DiscoveryResult(status, ranked, outcomes,
         'Relevance points are not probabilities. Provider metadata and sampled rows do not verify dataset preservation.', assessment)

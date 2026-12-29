@@ -6,15 +6,19 @@ reached. Access results are kept apart from match status: a reachable file is
 not evidence that its bytes are the study's dataset.
 """
 
+from collections.abc import Iterable
+from dataclasses import replace
 from datetime import datetime, timezone
 import re
 
-from relink.identifiers import url_filename
-from relink.models import AccessCheck, AccessStatus, Candidate, CurrentStatus
+from relink.dataset_models import DatasetPreview
+from relink.identifiers import candidate_id, url_filename
+from relink.models import AccessCheck, AccessStatus, Candidate, CurrentStatus, RankedCandidate
 from relink.network import PublicHTTPClient, RequestFailure
 
 
 ACCESS_PREFIX_BYTES = 8192
+CHECKED_TOP_RESULTS = 3
 _WAYBACK = re.compile(r'https?://web\.archive\.org/web/([0-9]{14})(?:id_)?/(.+)')
 _HTML_TYPES = ('text/html', 'application/xhtml+xml')
 _TEXT_FORMATS = {'text/csv': 'csv', 'text/tab-separated-values': 'tsv'}
@@ -137,3 +141,59 @@ def check_candidate_access(candidate: Candidate, *, client: PublicHTTPClient) ->
     return AccessCheck(AccessStatus.ACCESSIBLE_FILE, 'ok', detected_format=_format(body, main_type),
                        detail=f'A non-HTML resource answered; only the first {len(body)} bytes were read.' + note,
                        **sized, **facts)
+
+
+def access_from_preview(preview: DatasetPreview) -> AccessCheck | None:
+    """Reuse a conclusive sample fetch; None means the sample cannot answer access."""
+    metadata = preview.response_metadata if isinstance(preview.response_metadata, dict) else {}
+    code = metadata.get('http_status')
+    code = code if type(code) is int else None
+    content_type = metadata.get('content_type', '')
+    content_type = content_type if isinstance(content_type, str) else ''
+    main_type = content_type.split(';', 1)[0].strip().casefold()
+    redirects = metadata.get('redirects', ())
+    redirects = tuple(r for r in redirects if isinstance(r, str)) if isinstance(redirects, (list, tuple)) else ()
+    base = dict(url=preview.url, final_url=preview.url, http_status=code, content_type=content_type,
+                bytes_read=preview.bytes_read, redirects=redirects, source='dataset_sample',
+                checked_at=preview.retrieved_at, looks_like_file_url=True)
+    if preview.status == 'sampled':
+        path = (url_filename(preview.url) or '').casefold()
+        return AccessCheck(AccessStatus.ACCESSIBLE_FILE, 'ok', detected_format='tsv' if path.endswith('.tsv') else 'csv',
+                           detail='The dataset sample read a CSV/TSV prefix from this address.', **base)
+    if code is not None and 200 <= code < 300 and main_type in _HTML_TYPES:
+        return AccessCheck(AccessStatus.ACCESSIBLE_LANDING_PAGE, 'ok',
+                           detail='The address looks like a data file but returned a web page.', **base)
+    if preview.status == 'not_found':
+        return AccessCheck(AccessStatus.UNAVAILABLE, 'gone', detail=f'HTTP {code}: nothing is served at this address.', **base)
+    if preview.status == 'blocked' and code in (401, 403):
+        return AccessCheck(AccessStatus.UNAVAILABLE, 'restricted',
+                           detail=f'HTTP {code}: access is restricted; it may need sign-in or permission.', **base)
+    if preview.status in ('rate_limited', 'timeout', 'dns_failure', 'network_error'):
+        retry_after = metadata.get('retry_after') if isinstance(metadata.get('retry_after'), str) else None
+        return AccessCheck(AccessStatus.INCONCLUSIVE, preview.status, retry_after=retry_after,
+                           detail='The dataset sample request did not complete; no automatic retry.', **base)
+    if preview.status == 'error':
+        return AccessCheck(AccessStatus.INCONCLUSIVE, 'http_status', detail=f'HTTP {code}: availability is unknown.', **base)
+    return None
+
+
+def check_ranked_access(ranked: Iterable[RankedCandidate], *, client: PublicHTTPClient,
+                        previews: Iterable[DatasetPreview] = ()) -> tuple[RankedCandidate, ...]:
+    """Check the top results and any Archive capture once; order and identity are unchanged."""
+    samples = {}
+    for preview in previews:
+        if preview is not None and preview.candidate_id:
+            samples.setdefault(preview.candidate_id, preview)
+    checked = []
+    for position, item in enumerate(ranked):
+        existing = item.access if item.access and item.access.status != AccessStatus.NOT_CHECKED else None
+        if existing is not None:
+            checked.append(item)
+        elif position < CHECKED_TOP_RESULTS or item.candidate.source == 'internet_archive':
+            preview = samples.get(candidate_id(item.candidate))
+            access = access_from_preview(preview) if preview is not None else None
+            checked.append(replace(item, access=access or check_candidate_access(item.candidate, client=client)))
+        else:
+            checked.append(replace(item, access=AccessCheck(AccessStatus.NOT_CHECKED, 'outside_checked_set',
+                detail='Only the top three results and any Archive copy are checked per search.')))
+    return tuple(checked)
