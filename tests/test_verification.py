@@ -11,7 +11,7 @@ from relink.identifiers import candidate_id
 from relink.models import AccessCheck, AccessStatus, Candidate, CandidateProvenance, SearchQuery
 from relink.network import PublicHTTPClient
 from relink.ranking import rank_candidates
-from relink.verification import check_candidate_access, check_ranked_access, raw_archive_url
+from relink.verification import capture_timestamp, check_candidate_access, check_ranked_access
 
 
 PUBLIC_IP = '93.184.215.14'
@@ -38,13 +38,11 @@ def archive_candidate():
                      verification_status='archive_metadata_only')
 
 
-def test_raw_archive_url_preserves_embedded_query_and_rejects_others():
-    assert raw_archive_url('http://web.archive.org/web/20200102030405/https://example.org/data.csv?v=2') == \
-        'https://web.archive.org/web/20200102030405id_/https://example.org/data.csv?v=2'
-    assert raw_archive_url('https://web.archive.org/web/20200102030405id_/https://example.org/a') == \
-        'https://web.archive.org/web/20200102030405id_/https://example.org/a'
-    assert raw_archive_url('https://example.org/web/20200102030405/https://x.org/') is None
-    assert raw_archive_url('https://web.archive.org/web/2020/https://x.org/') is None
+def test_capture_timestamp_reads_only_wayback_replay_addresses():
+    assert capture_timestamp('http://web.archive.org/web/20200102030405/https://example.org/data.csv?v=2') == '20200102030405'
+    assert capture_timestamp('https://web.archive.org/web/20200102030405id_/https://example.org/a') == '20200102030405'
+    assert capture_timestamp('https://example.org/web/20200102030405/https://x.org/') is None
+    assert capture_timestamp('https://web.archive.org/web/2020/https://x.org/') is None
 
 
 def test_file_detected_from_leading_bytes_with_advertised_size():
@@ -158,16 +156,36 @@ def test_advertised_content_url_is_checked_before_landing_page():
             200, text='a,b\n', headers={'Content-Type': 'text/csv'})) as c:
         result = check_candidate_access(candidate, client=c)
     assert result.url == 'https://files.example/soil.csv' and hosts == ['files.example']
-    assert result.derived_url is False
+    assert result.archived_copy is False
 
 
-def test_archive_candidate_checks_raw_capture():
+def test_archive_candidate_checks_the_reported_capture():
     seen = []
     with client(lambda r: seen.append(r.url.path) or httpx.Response(200, content=b'PK\x03\x04rest')) as c:
         result = check_candidate_access(archive_candidate(), client=c)
-    assert seen == ['/web/20200102030405id_/https://example.org/data.csv']
-    assert result.derived_url is True and result.detected_format == 'zip'
-    assert result.url == 'https://web.archive.org/web/20200102030405id_/https://example.org/data.csv'
+    assert seen == ['/web/20200102030405/https://example.org/data.csv']
+    assert result.archived_copy is True and result.detected_format == 'zip' and result.url == REPLAY
+
+
+def test_redirect_to_a_different_capture_is_inconclusive():
+    def handler(request):
+        if request.url.path.startswith('/web/20200102030405/'):
+            return httpx.Response(302, headers={'Location': 'https://web.archive.org/web/20200306100820/https://example.org/data.csv'})
+        return httpx.Response(404, text='<html>Not Found</html>', headers={'Content-Type': 'text/html'})
+    with client(handler) as c:
+        result = check_candidate_access(archive_candidate(), client=c)
+    assert (result.status, result.reason, result.http_status) == ('inconclusive', 'different_capture', 404)
+    assert '20200306100820' in result.detail and '20200102030405' in result.detail
+
+
+def test_same_capture_scheme_upgrade_is_followed_normally():
+    def handler(request):
+        if request.url.scheme == 'http':
+            return httpx.Response(302, headers={'Location': REPLAY.replace('http://', 'https://', 1)})
+        return httpx.Response(200, text='<!doctype html><p>Moved</p>', headers={'Content-Type': 'text/html'})
+    with client(handler) as c:
+        result = check_candidate_access(archive_candidate(), client=c)
+    assert result.status == 'accessible_landing_page' and result.looks_like_file_url is True
 
 
 def six_ranked():
@@ -184,7 +202,7 @@ def test_top_three_and_archive_are_checked_without_changing_identity():
     assert ranked[-1].candidate.source == 'internet_archive'
     with client(lambda r: paths.append(r.url.path) or csv_response(r)) as c:
         checked = check_ranked_access(ranked, client=c)
-    assert len(paths) == 4 and paths[-1].startswith('/web/20200102030405id_/')
+    assert len(paths) == 4 and paths[-1].startswith('/web/20200102030405/')
     assert [r.access.status for r in checked[3:5]] == ['not_checked', 'not_checked']
     assert all(r.access.reason == 'outside_checked_set' for r in checked[3:5])
     assert [r.access.status for r in checked[:3]] == ['accessible_file'] * 3

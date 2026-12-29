@@ -27,7 +27,7 @@ _SIGNATURES = ((b'\x1f\x8b', 'gzip'), (b'PK\x03\x04', 'zip'), (b'%PDF-', 'pdf'),
                (b'BZh', 'bzip2'), (b'\xfd7zXZ\x00', 'xz'), (b'7z\xbc\xaf\x27\x1c', '7z'), (b'\x93NUMPY', 'npy'))
 _DATA_EXTENSIONS = ('.csv', '.tsv', '.zip', '.gz', '.tgz', '.tar', '.bz2', '.xz', '.7z', '.parquet', '.h5',
                     '.hdf5', '.nc', '.npy', '.npz', '.json', '.xlsx', '.xls', '.txt', '.dat', '.mat')
-_DERIVED_NOTE = ' Checked the Wayback raw-mode address derived from the API-reported capture.'
+_ARCHIVE_NOTE = ' Checked the capture address reported by the Internet Archive availability API.'
 
 
 def check_current_url(url: str, client: PublicHTTPClient) -> CurrentStatus:
@@ -46,17 +46,17 @@ def check_current_url(url: str, client: PublicHTTPClient) -> CurrentStatus:
     )
 
 
-def raw_archive_url(url: str) -> str | None:
-    """Wayback raw mode (``id_``) for an API-reported replay URL; never invents captures."""
+def capture_timestamp(url: str) -> str | None:
+    """14-digit Wayback capture time in a replay address, or None for any other URL."""
     match = _WAYBACK.fullmatch(url) if isinstance(url, str) else None
-    return f'https://web.archive.org/web/{match[1]}id_/{match[2]}' if match else None
+    return match[1] if match else None
 
 
 def _target(candidate: Candidate) -> tuple[str | None, bool]:
     if candidate.source == 'internet_archive':
-        replay = candidate.archived_url or candidate.url
-        raw = raw_archive_url(replay)
-        return (raw, True) if raw else (replay, False)
+        # The API-reported replay address as returned. Wayback raw mode (id_) can
+        # redirect to a different capture, so no address is rewritten here.
+        return candidate.archived_url or candidate.url, True
     for provenance in candidate.provenance:
         if provenance.source.casefold() != 'datacite' or not isinstance(provenance.metadata, dict):
             continue
@@ -99,15 +99,15 @@ def check_candidate_access(candidate: Candidate, *, client: PublicHTTPClient) ->
     No retries. Redirects are revalidated by the client. The result describes
     reachability only and never changes the candidate's match status.
     """
-    url, derived = _target(candidate)
+    url, archived = _target(candidate)
     if not url:
         return AccessCheck(AccessStatus.METADATA_ONLY, 'no_url',
                            detail='No candidate address is available to check; metadata only.')
     checked_at = datetime.now(timezone.utc).isoformat()
     name = url_filename(url) or ''
     looks_like_file = name.casefold().endswith(_DATA_EXTENSIONS)
-    note = _DERIVED_NOTE if derived else ''
-    base = dict(url=url, looks_like_file_url=looks_like_file, derived_url=derived, checked_at=checked_at)
+    note = _ARCHIVE_NOTE if archived else ''
+    base = dict(url=url, looks_like_file_url=looks_like_file, archived_copy=archived, checked_at=checked_at)
     try:
         result = client.fetch_prefix(url, max_bytes=ACCESS_PREFIX_BYTES)
     except RequestFailure as exc:
@@ -118,6 +118,12 @@ def check_candidate_access(candidate: Candidate, *, client: PublicHTTPClient) ->
     main_type = content_type.split(';', 1)[0].strip().casefold()
     facts = dict(final_url=result.final_url, http_status=code, content_type=content_type,
                  redirects=result.redirects, **base)
+    reported, landed = capture_timestamp(url), capture_timestamp(result.final_url)
+    if archived and reported and landed != reported:
+        # Never describe another capture as if it were the one the API reported.
+        return AccessCheck(AccessStatus.INCONCLUSIVE, 'different_capture',
+                           detail=f'The Internet Archive redirected to a different capture ({landed or "outside the archive"}); '
+                                  f'the reported capture ({reported}) was not checked.', **facts)
     if code in (404, 410):
         return AccessCheck(AccessStatus.UNAVAILABLE, 'gone', detail=f'HTTP {code}: nothing is served at this address.' + note, **facts)
     if code in (401, 403):

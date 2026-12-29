@@ -206,7 +206,7 @@ class AccessCheck:
     bytes_read: int = 0
     detected_format: str = ''
     looks_like_file_url: bool = False
-    derived_url: bool = False
+    archived_copy: bool = False
     source: str = 'access_check'
     redirects: tuple[str, ...] = ()
     retry_after: str | None = None

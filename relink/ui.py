@@ -136,7 +136,7 @@ def _render_access(current, original_url, key_prefix='dataset'):
 def _access_label(access):
     status = access.status
     if status == AccessStatus.ACCESSIBLE_FILE:
-        return 'Downloadable file reachable' + (' (archived copy)' if access.derived_url else '')
+        return 'Downloadable file reachable' + (' (archived copy)' if access.archived_copy else '')
     if status == AccessStatus.ACCESSIBLE_LANDING_PAGE:
         return 'Web page reachable · not a direct file'
     if status == AccessStatus.UNAVAILABLE:

@@ -96,8 +96,9 @@ class AppTests(AppTestBase):
     def test_candidate_card_shows_access_separately_from_match_status(self):
         report = mock_report()
         row = report.discovery.candidates[0]
-        access = AccessCheck(AccessStatus.ACCESSIBLE_FILE, 'ok', url='https://web.archive.org/web/1id_/x', http_status=200,
-                             content_type='application/x-gzip', detected_format='gzip', bytes_read=8192, derived_url=True)
+        access = AccessCheck(AccessStatus.ACCESSIBLE_FILE, 'ok', url='https://web.archive.org/web/20200102030405/x',
+                             http_status=200, content_type='application/x-gzip', detected_format='gzip', bytes_read=8192,
+                             archived_copy=True)
         report = replace(report, discovery=replace(report.discovery, candidates=(replace(row, access=access),)))
         with patch('relink.ui.run_recovery', return_value=report):
             self.app.run()

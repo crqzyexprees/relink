@@ -202,7 +202,7 @@ class DiscoveryTests(unittest.TestCase):
             result = discover_datasets(SearchQuery(title='soil', original_url='https://old.example/soil.csv'), client=client)
         by_source = {r.candidate.source: r for r in result.candidates}
         self.assertEqual(by_source['internet_archive'].access.status, 'accessible_file')
-        self.assertTrue(by_source['internet_archive'].access.derived_url)
+        self.assertTrue(by_source['internet_archive'].access.archived_copy)
         self.assertEqual(by_source['datacite'].access.status, 'unavailable')
         self.assertTrue(all(r.status != 'verified_exact_match' for r in result.candidates))
 

@@ -88,3 +88,13 @@ PLAN.md M4 checkboxes, READINESS.md and STATUS.md.
 
 Exact dataclass/field names, magic-byte table, UI wording and test file layout,
 within the rules above.
+
+## Amendment — 2026-12-28, after the first live check
+
+The live MNIST check showed Wayback raw mode (`id_`) answering the API-reported
+capture `20260225205805` with `302 found capture at 20260306100820`, a different
+capture that serves a saved 404 page. The ordinary replay address serves the
+reported capture itself (matching Memento-Datetime). Archive candidates are now
+checked at the API-reported replay address unchanged, and a redirect to any other
+capture timestamp is `inconclusive` (`different_capture`) rather than a claim about
+the reported capture. The result flag is `archived_copy` (no address is derived).
