@@ -181,6 +181,39 @@ class HashEvidence:
     candidate_source: str
 
 
+class AccessStatus(StrEnum):
+    ACCESSIBLE_FILE = 'accessible_file'
+    ACCESSIBLE_LANDING_PAGE = 'accessible_landing_page'
+    UNAVAILABLE = 'unavailable'
+    INCONCLUSIVE = 'inconclusive'
+    METADATA_ONLY = 'metadata_only'
+    NOT_CHECKED = 'not_checked'
+
+
+@dataclass(frozen=True)
+class AccessCheck:
+    """What one bounded request reached. Independent of match status/identity.
+
+    A reachable file is not evidence that its bytes are the study's dataset.
+    """
+    status: AccessStatus
+    reason: str = ''
+    url: str = ''
+    final_url: str = ''
+    http_status: int | None = None
+    content_type: str = ''
+    advertised_bytes: int | None = None
+    bytes_read: int = 0
+    detected_format: str = ''
+    looks_like_file_url: bool = False
+    derived_url: bool = False
+    source: str = 'access_check'
+    redirects: tuple[str, ...] = ()
+    retry_after: str | None = None
+    checked_at: str = ''
+    detail: str = ''
+
+
 @dataclass(frozen=True)
 class RankedCandidate:
     candidate: Candidate
@@ -191,6 +224,7 @@ class RankedCandidate:
     ai_reason: str = ''
     ai_evidence: str = ''
     ai_field: str = ''
+    access: AccessCheck | None = None
 
 
 @dataclass(frozen=True)

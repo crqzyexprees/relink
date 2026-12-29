@@ -1,0 +1,166 @@
+"""Bounded candidate access checks: what a link reaches, never dataset identity."""
+import socket
+from unittest.mock import patch
+
+import httpx
+import pytest
+
+from relink.models import AccessStatus, Candidate, CandidateProvenance
+from relink.network import PublicHTTPClient
+from relink.verification import check_candidate_access, raw_archive_url
+
+
+PUBLIC_IP = '93.184.215.14'
+REPLAY = 'http://web.archive.org/web/20200102030405/https://example.org/data.csv'
+
+
+@pytest.fixture(autouse=True)
+def no_live_dns():
+    with patch('socket.getaddrinfo', side_effect=AssertionError('Live DNS in offline test')):
+        yield
+
+
+def client(handler, resolver=None):
+    return PublicHTTPClient(transport=httpx.MockTransport(handler),
+                            resolver=resolver or (lambda host, port: [PUBLIC_IP]))
+
+
+def datacite(url, **kwargs):
+    return Candidate(**({'source': 'datacite', 'doi': '10.1234/x', 'url': url} | kwargs))
+
+
+def archive_candidate():
+    return Candidate('https://example.org/data.csv', REPLAY, '20200102030405', 'internet_archive', url=REPLAY,
+                     verification_status='archive_metadata_only')
+
+
+def test_raw_archive_url_preserves_embedded_query_and_rejects_others():
+    assert raw_archive_url('http://web.archive.org/web/20200102030405/https://example.org/data.csv?v=2') == \
+        'https://web.archive.org/web/20200102030405id_/https://example.org/data.csv?v=2'
+    assert raw_archive_url('https://web.archive.org/web/20200102030405id_/https://example.org/a') == \
+        'https://web.archive.org/web/20200102030405id_/https://example.org/a'
+    assert raw_archive_url('https://example.org/web/20200102030405/https://x.org/') is None
+    assert raw_archive_url('https://web.archive.org/web/2020/https://x.org/') is None
+
+
+def test_file_detected_from_leading_bytes_with_advertised_size():
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        return httpx.Response(206, content=b'\x1f\x8b' + b'\0' * 8190,
+                              headers={'Content-Range': 'bytes 0-8191/9912422', 'Content-Type': 'application/x-gzip'})
+
+    with client(handler) as c:
+        result = check_candidate_access(datacite('https://files.example/train.gz'), client=c)
+    assert result.status == AccessStatus.ACCESSIBLE_FILE and result.reason == 'ok'
+    assert (result.detected_format, result.advertised_bytes, result.bytes_read, result.http_status) == \
+        ('gzip', 9912422, 8192, 206)
+    assert requests[0].headers['Range'] == 'bytes=0-8191' and len(requests) == 1
+    assert result.checked_at
+
+
+def test_html_posing_as_file_is_landing_page():
+    body = b'\xef\xbb\xbf\n  <!DOCTYPE html><html><body>Download page</body></html>'
+    with client(lambda r: httpx.Response(200, content=body, headers={'Content-Type': 'application/octet-stream'})) as c:
+        result = check_candidate_access(datacite('https://repo.example/data.zip'), client=c)
+    assert result.status == AccessStatus.ACCESSIBLE_LANDING_PAGE
+    assert result.looks_like_file_url is True and 'web page' in result.detail
+
+
+def test_html_content_type_is_landing_page():
+    with client(lambda r: httpx.Response(200, text='plain words', headers={'Content-Type': 'text/html; charset=utf-8'})) as c:
+        result = check_candidate_access(datacite('https://repo.example/record/7'), client=c)
+    assert result.status == AccessStatus.ACCESSIBLE_LANDING_PAGE and result.looks_like_file_url is False
+
+
+@pytest.mark.parametrize('code,status,reason', [
+    (404, 'unavailable', 'gone'), (410, 'unavailable', 'gone'), (401, 'unavailable', 'restricted'),
+    (403, 'unavailable', 'restricted'), (429, 'inconclusive', 'rate_limited'),
+    (503, 'inconclusive', 'server_error'), (418, 'inconclusive', 'http_status')])
+def test_http_errors_map_to_distinct_outcomes(code, status, reason):
+    with client(lambda r: httpx.Response(code, headers={'Retry-After': '120'})) as c:
+        result = check_candidate_access(datacite('https://repo.example/data.csv'), client=c)
+    assert (result.status, result.reason, result.http_status) == (status, reason, code)
+    assert result.retry_after == ('120' if code == 429 else None)
+
+
+def test_transport_failures_are_inconclusive():
+    def slow(request):
+        raise httpx.ReadTimeout('slow', request=request)
+
+    with client(slow) as c:
+        result = check_candidate_access(datacite('https://repo.example/a.csv'), client=c)
+    assert (result.status, result.reason) == ('inconclusive', 'timeout')
+
+    def no_dns(host, port):
+        raise socket.gaierror(socket.EAI_NONAME, 'fixture')
+
+    with client(lambda r: pytest.fail('HTTP after DNS failure'), resolver=no_dns) as c:
+        result = check_candidate_access(datacite('https://repo.example/a.csv'), client=c)
+    assert (result.status, result.reason) == ('inconclusive', 'dns_failure')
+
+
+def test_redirects_are_recorded_and_private_targets_never_requested():
+    hosts = []
+
+    def handler(request):
+        hosts.append(request.headers['host'])
+        if request.headers['host'] == 'repo.example':
+            return httpx.Response(302, headers={'Location': 'https://cdn.example/data.csv'})
+        return httpx.Response(200, text='a,b\n1,2\n', headers={'Content-Type': 'text/csv'})
+
+    with client(handler) as c:
+        result = check_candidate_access(datacite('https://repo.example/data.csv'), client=c)
+    assert result.final_url == 'https://cdn.example/data.csv'
+    assert result.redirects == ('https://cdn.example/data.csv',)
+    assert result.status == 'accessible_file' and result.detected_format == 'csv'
+    assert hosts == ['repo.example', 'cdn.example']
+
+    with client(lambda r: httpx.Response(302, headers={'Location': 'https://10.0.0.1/x'})) as c:
+        blocked = check_candidate_access(datacite('https://repo.example/data.csv'), client=c)
+    assert (blocked.status, blocked.reason) == ('inconclusive', 'blocked')
+
+
+def test_read_is_capped_when_server_ignores_range():
+    class Stream(httpx.SyncByteStream):
+        def __iter__(self):
+            for _ in range(30):
+                yield b'x' * 4096
+
+    with client(lambda r: httpx.Response(200, stream=Stream(), headers={'Content-Length': '122880'})) as c:
+        result = check_candidate_access(datacite('https://repo.example/big.dat'), client=c)
+    assert result.bytes_read == 8192 and result.advertised_bytes == 122880
+    assert result.status == 'accessible_file'
+
+
+def test_empty_success_is_inconclusive():
+    with client(lambda r: httpx.Response(200, content=b'')) as c:
+        result = check_candidate_access(datacite('https://repo.example/data.csv'), client=c)
+    assert (result.status, result.reason) == ('inconclusive', 'empty_response')
+
+
+def test_candidate_without_url_is_metadata_only_without_request():
+    with client(lambda r: pytest.fail('No request expected')) as c:
+        result = check_candidate_access(Candidate(source='datacite', doi='10.1234/x'), client=c)
+    assert (result.status, result.reason) == ('metadata_only', 'no_url')
+
+
+def test_advertised_content_url_is_checked_before_landing_page():
+    hosts = []
+    candidate = datacite('https://repo.example/record/7', provenance=(CandidateProvenance('datacite',
+        'https://repo.example/record/7', metadata={'contentUrl': ['https://files.example/soil.csv']}),))
+    with client(lambda r: hosts.append(r.headers['host']) or httpx.Response(
+            200, text='a,b\n', headers={'Content-Type': 'text/csv'})) as c:
+        result = check_candidate_access(candidate, client=c)
+    assert result.url == 'https://files.example/soil.csv' and hosts == ['files.example']
+    assert result.derived_url is False
+
+
+def test_archive_candidate_checks_raw_capture():
+    seen = []
+    with client(lambda r: seen.append(r.url.path) or httpx.Response(200, content=b'PK\x03\x04rest')) as c:
+        result = check_candidate_access(archive_candidate(), client=c)
+    assert seen == ['/web/20200102030405id_/https://example.org/data.csv']
+    assert result.derived_url is True and result.detected_format == 'zip'
+    assert result.url == 'https://web.archive.org/web/20200102030405id_/https://example.org/data.csv'

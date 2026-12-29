@@ -44,6 +44,11 @@ def normalize_url(value: str | None) -> str | None:
         return None
 
 
+def candidate_id(candidate) -> str:
+    """Stable per-candidate key: DOI, else URL, else source name."""
+    return normalize_doi(candidate.doi) or normalize_url(candidate.url or candidate.archived_url or '') or candidate.source
+
+
 def url_filename(value: str | None) -> str | None:
     if not isinstance(value, str):
         return None

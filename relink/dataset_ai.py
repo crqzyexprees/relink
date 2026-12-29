@@ -5,14 +5,10 @@ from datetime import datetime, timezone
 from relink.dataset_models import DatasetAssessment
 from relink.dataset_preview import preview_candidate
 from relink.gemini_config import GeminiSettings
-from relink.identifiers import normalize_doi, normalize_url
+from relink.identifiers import candidate_id
 from relink.models import DiscoveryResult, MatchStatus, RankingEvidence
 from relink.providers.gemini_datasets import rank_dataset_metadata
 from relink.ranking import rank_candidates
-
-
-def candidate_id(candidate):
-    return normalize_doi(candidate.doi) or normalize_url(candidate.url or candidate.archived_url or '') or candidate.source
 
 
 def _tier(item):
