@@ -29,12 +29,16 @@ Updated: 2026-12-28 local time (2026-12-29 UTC).
   vs. the existing 10 s inactivity limit); no access check ran. Evidence:
   docs/readiness/access-live-summary.json, access-live-mnist.json,
   access-live-iris.json. No Gemini requests; no dataset bytes compared.
-- Verification: **309 tests and 195 subtests pass**, no skips
+- Verification: **311 tests and 195 subtests pass**, no skips
   (docs/readiness/access-pytest.log); compileall and whitespace checks pass.
   New tests: tests/test_verification.py, tests/test_ranking.py, plus integration
   tests in discovery, dataset workflow, dataset AI and app suites. Five existing
   app request-count assertions grew by exactly the new checks.
-- Blockers/unverified: real-browser view of the new Access line; DataCite search
+- Final review fixes: Archive captures no longer reuse CSV/TSV samples (which follow
+  Wayback redirects without the capture guard), and cards show the checked and final
+  address. Six minor findings deferred (see final report).
+- Blockers/unverified: real-browser view of the new Access line; Archive CSV path
+  with Gemini configured not yet exercised live; DataCite search
   latency can time out under the current 10 s limit (pre-existing, unchanged).
 - Next steps: review and merge the branch; consider whether DataCite searches
   need a longer read limit; check the Access line in a browser.
