@@ -93,6 +93,41 @@ class AppTests(AppTestBase):
         self.assertTrue(any('Only one candidate' in item.value for item in self.app.caption))
         self.assertTrue(any('machine-readable' in item.value for item in self.app.caption))
 
+    def test_candidate_card_shows_access_separately_from_match_status(self):
+        report = mock_report()
+        row = report.discovery.candidates[0]
+        access = AccessCheck(AccessStatus.ACCESSIBLE_FILE, 'ok', url='https://web.archive.org/web/1id_/x', http_status=200,
+                             content_type='application/x-gzip', detected_format='gzip', bytes_read=8192, derived_url=True)
+        report = replace(report, discovery=replace(report.discovery, candidates=(replace(row, access=access),)))
+        with patch('relink.ui.run_recovery', return_value=report):
+            self.app.run()
+            self.app.text_input(key='original_url').set_value('https://example.org/data.csv').run()
+            self.recover_button().click().run()
+        self.assertEqual(len(self.app.exception), 0)
+        texts = [t.value for t in self.app.text]
+        self.assertIn('Downloadable file reachable (archived copy)', texts)
+        self.assertIn("Reachable bytes are not compared with the original study's data.", texts)
+        self.assertTrue(any('first 8192 bytes read' in t for t in texts))
+        self.assertTrue(any(c.value == 'Access check · separate from the match status' for c in self.app.caption))
+        self.assertTrue(any(i.value == 'Unverified candidate' for i in self.app.info))
+
+    def test_not_checked_and_restricted_access_have_plain_labels(self):
+        report = mock_report()
+        row = report.discovery.candidates[0]
+        for access, label in ((AccessCheck(AccessStatus.NOT_CHECKED, 'outside_checked_set'),
+                               'Not checked · only the top three results and any Archive copy are checked per search'),
+                              (AccessCheck(AccessStatus.UNAVAILABLE, 'restricted', http_status=403),
+                               'Access restricted · may need sign-in or permission'),
+                              (AccessCheck(AccessStatus.INCONCLUSIVE, 'rate_limited', http_status=429),
+                               'Inconclusive · rate limited')):
+            with self.subTest(label=label):
+                shown = replace(report, discovery=replace(report.discovery, candidates=(replace(row, access=access),)))
+                with patch('relink.ui.run_recovery', return_value=shown):
+                    self.app.run()
+                    self.app.text_input(key='original_url').set_value('https://example.org/data.csv').run()
+                    self.recover_button().click().run()
+                self.assertIn(label, [t.value for t in self.app.text])
+
     def test_multiple_options_show_strongest_evidence_first_with_visible_reasons(self):
         from relink.ranking import rank_candidates
         query = SearchQuery(original_url='https://example.org/data.csv')

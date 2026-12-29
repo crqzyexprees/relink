@@ -11,7 +11,7 @@ import streamlit as st
 
 from relink.extraction import PDFExtractionError, extract_pdf_links
 from relink.identifiers import normalize_doi
-from relink.models import MatchStatus, SearchQuery
+from relink.models import AccessStatus, MatchStatus, SearchQuery
 from relink.paper_models import Paper
 from relink import gemini_config
 from relink.gemini_ui import render_identification
@@ -133,6 +133,40 @@ def _render_access(current, original_url, key_prefix='dataset'):
                 st.text(url)
 
 
+def _access_label(access):
+    status = access.status
+    if status == AccessStatus.ACCESSIBLE_FILE:
+        return 'Downloadable file reachable' + (' (archived copy)' if access.derived_url else '')
+    if status == AccessStatus.ACCESSIBLE_LANDING_PAGE:
+        return 'Web page reachable · not a direct file'
+    if status == AccessStatus.UNAVAILABLE:
+        return 'Access restricted · may need sign-in or permission' if access.reason == 'restricted' else 'Unavailable'
+    if status == AccessStatus.INCONCLUSIVE:
+        return 'Inconclusive · ' + access.reason.replace('_', ' ')
+    if status == AccessStatus.METADATA_ONLY:
+        return 'No link to check · metadata only'
+    return 'Not checked · only the top three results and any Archive copy are checked per search'
+
+
+def _render_access_check(access):
+    """Reachability facts only; rendered as plain text, separate from the match label."""
+    if access is None:
+        return
+    st.caption('Access check · separate from the match status')
+    st.text(_access_label(access))
+    facts = [f'HTTP {access.http_status}' if access.http_status is not None else '', access.content_type,
+             access.detected_format,
+             f'{access.advertised_bytes} bytes advertised' if access.advertised_bytes is not None else '',
+             f'first {access.bytes_read} bytes read' if access.bytes_read else '',
+             f'checked {access.checked_at}' if access.checked_at else '']
+    if any(facts):
+        st.text(' · '.join(fact for fact in facts if fact))
+    if access.detail:
+        st.text(access.detail)
+    if access.status in (AccessStatus.ACCESSIBLE_FILE, AccessStatus.ACCESSIBLE_LANDING_PAGE):
+        st.text("Reachable bytes are not compared with the original study's data.")
+
+
 def _render_candidate(index, ranked, key_prefix='dataset'):
     candidate = ranked.candidate
     with st.container(border=True):
@@ -150,6 +184,7 @@ def _render_candidate(index, ranked, key_prefix='dataset'):
             st.warning('Different version')
         else:
             st.info('Unverified candidate')
+        _render_access_check(ranked.access)
         location = candidate.url or candidate.archived_url
         if location:
             st.text(location)
