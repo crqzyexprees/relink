@@ -1,5 +1,9 @@
 # Track fit and next steps
 
+> **Historical record.** Written during HackPSU Fall 2026, where ReLink began. ReLink is
+> now developed as a standalone project; nothing here is a current plan or claim. The
+> code as it stood at the end of the event is tagged `hackpsu-2026`.
+
 Update 2026-10-25: the owner authorized the Gemini proposal below and requested
 it as core functionality. It is now integrated automatically into both paper/PDF
 dataset actions, with checked source excerpts and real DataCite discovery. See

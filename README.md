@@ -1,6 +1,6 @@
 # ReLink
 
-Paper-aware dataset recovery for HackPSU 2026. The first feature checks a public
+Paper-aware dataset recovery for researchers. The first feature checks a public
 URL and searches Internet Archive for a reported capture. Dataset discovery now
 searches DataCite, deduplicates candidates, and ranks them with structured evidence.
 PDF link extraction and the two-mode Streamlit UI pass runtime tests with mocked
@@ -58,6 +58,14 @@ remaining release checks stay open. Archive metadata does not verify dataset byt
 Hosting recommendation and demo configuration: [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 The implemented 30-paper Gemini ranking/Load more design is documented in
 [PAPER_SEARCH_NEXT.md](docs/PAPER_SEARCH_NEXT.md).
+
+## Origins
+
+ReLink began as a HackPSU Fall 2026 project, built over 24–25 October 2026. The code
+as it stood at the end of the event is tagged `hackpsu-2026`, and the event track
+review is kept as a historical record in [HACKPSU_TRACKS.md](docs/HACKPSU_TRACKS.md).
+It has since been developed as a standalone project, beginning with candidate access
+checks (PLAN.md M4) in December 2026.
 
 ## Open-source license
 

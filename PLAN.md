@@ -48,7 +48,7 @@ docs/superpowers/plans/2026-10-25-persistent-history.md and docs/HISTORY.md.
 description search ranks papers on abstract keywords and allows selected-paper
 dataset lookup. See docs/superpowers/plans/2026-10-25-paper-discovery.md. OpenAlex
 paper retrieval is authorized alongside existing recovery providers; no paid LLM.
-**Requirements:** The user-provided HackPSU 2026 brief, captured below.
+**Requirements:** The user-provided project brief, captured below.
 **Execution:** Work milestone by milestone, with relevant checks and STATUS.md
 updates at each boundary. The follow-up request authorizes the URL-only Internet
 Archive feature below. The subsequent request also authorizes DataCite discovery,

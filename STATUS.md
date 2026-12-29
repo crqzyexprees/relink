@@ -2,6 +2,15 @@
 
 Updated: 2026-12-28 local time (2026-12-29 UTC).
 
+## Project identity — 2026-12-28
+
+- Owner decided ReLink continues as a standalone project that began at HackPSU Fall
+  2026. Current descriptions (README intro, PLAN.md, AGENTS.md) no longer frame it as
+  an event entry; the origin is kept: README "Origins" section, local tag
+  `hackpsu-2026` on 4883882 (last commit of the 2026-10-24–25 event work), and
+  docs/HACKPSU_TRACKS.md marked as a historical record. Earlier dated entries below
+  are unchanged history.
+
 ## Latest milestone — candidate access verification (PLAN.md M4)
 
 - Owner authorized M4 and chose automatic checks on Find (approach A). Spec and
