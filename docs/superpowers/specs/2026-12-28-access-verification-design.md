@@ -98,3 +98,5 @@ reported capture itself (matching Memento-Datetime). Archive candidates are now
 checked at the API-reported replay address unchanged, and a redirect to any other
 capture timestamp is `inconclusive` (`different_capture`) rather than a claim about
 the reported capture. The result flag is `archived_copy` (no address is derived).
+Archive captures never reuse CSV/TSV samples: the sampler follows Wayback redirects
+without that guard, so each capture gets its own guarded check.

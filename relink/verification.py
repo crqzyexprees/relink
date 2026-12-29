@@ -196,7 +196,10 @@ def check_ranked_access(ranked: Iterable[RankedCandidate], *, client: PublicHTTP
         if existing is not None:
             checked.append(item)
         elif position < CHECKED_TOP_RESULTS or item.candidate.source == 'internet_archive':
-            preview = samples.get(candidate_id(item.candidate))
+            # Archive samples follow Wayback redirects without the capture guard,
+            # so an Archive capture always gets its own guarded check.
+            archived = item.candidate.source == 'internet_archive'
+            preview = None if archived else samples.get(candidate_id(item.candidate))
             access = access_from_preview(preview) if preview is not None else None
             checked.append(replace(item, access=access or check_candidate_access(item.candidate, client=client)))
         else:

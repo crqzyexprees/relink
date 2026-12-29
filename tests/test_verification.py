@@ -239,3 +239,21 @@ def test_conclusive_samples_are_reused_and_ambiguous_ones_rechecked():
     assert [r.access.status for r in checked] == ['accessible_file', 'accessible_landing_page', 'accessible_file']
     assert checked[0].access.detected_format == 'csv'
     assert paths == ['/2.csv']
+
+
+def test_archive_candidates_never_reuse_samples():
+    archive = archive_candidate()
+    ranked = tuple(rank_candidates(SearchQuery(original_url='https://example.org/data.csv'), [archive]))
+    preview = DatasetPreview('sampled', url='https://web.archive.org/web/20200306100820/https://example.org/data.csv',
+                             headers=('a', 'b'), rows=(('1', '2'),), bytes_read=8, candidate_id=candidate_id(archive),
+                             response_metadata={'http_status': 200, 'content_type': 'text/csv'})
+    for redirected, expected in ((True, ('inconclusive', 'different_capture')), (False, ('accessible_file', 'ok'))):
+        def handler(request):
+            if redirected and request.url.path.startswith('/web/20200102030405/'):
+                return httpx.Response(302, headers={
+                    'Location': 'https://web.archive.org/web/20200306100820/https://example.org/data.csv'})
+            return httpx.Response(200, text='a,b\n1,2\n', headers={'Content-Type': 'text/csv'})
+        with client(handler) as c:
+            [checked] = check_ranked_access(ranked, client=c, previews=(preview,))
+        assert (checked.access.status, checked.access.reason) == expected
+        assert checked.access.source == 'access_check' and checked.access.archived_copy is True

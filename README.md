@@ -271,7 +271,8 @@ advertised content URL when present, otherwise its record URL. An Archive captur
 is checked at the replay address the availability API reported. If Wayback
 redirects to a different capture, the result is `inconclusive`
 (`different_capture`) instead of a claim about the reported capture. A CSV/TSV
-sample already fetched for the same candidate is reused instead of a second request.
+sample already fetched for the same non-Archive candidate is reused instead of a
+second request. Cards show the checked address and, after redirects, the final address.
 
 | Access status | Meaning |
 | --- | --- |

@@ -112,6 +112,22 @@ class AppTests(AppTestBase):
         self.assertTrue(any(c.value == 'Access check · separate from the match status' for c in self.app.caption))
         self.assertTrue(any(i.value == 'Unverified candidate' for i in self.app.info))
 
+    def test_card_shows_which_address_the_access_check_reached(self):
+        report = mock_report()
+        row = report.discovery.candidates[0]
+        access = AccessCheck(AccessStatus.ACCESSIBLE_FILE, 'ok', url='https://files.example/soil.csv',
+                             final_url='https://cdn.example/soil.csv', http_status=200, bytes_read=8)
+        report = replace(report, discovery=replace(report.discovery, candidates=(replace(row, access=access),)))
+        with patch('relink.ui.run_recovery', return_value=report):
+            self.app.run()
+            self.app.text_input(key='original_url').set_value('https://example.org/data.csv').run()
+            self.recover_button().click().run()
+        self.assertEqual(len(self.app.exception), 0)
+        texts = [t.value for t in self.app.text]
+        self.assertIn('Checked address: https://files.example/soil.csv', texts)
+        self.assertIn('Final address: https://cdn.example/soil.csv', texts)
+        self.assertTrue(any(link.proto.url == 'https://cdn.example/soil.csv' for link in self.app.get('link_button')))
+
     def test_not_checked_and_restricted_access_have_plain_labels(self):
         report = mock_report()
         row = report.discovery.candidates[0]

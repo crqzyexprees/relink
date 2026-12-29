@@ -148,12 +148,18 @@ def _access_label(access):
     return 'Not checked · only the top three results and any Archive copy are checked per search'
 
 
-def _render_access_check(access):
+def _render_access_check(access, index, key_prefix):
     """Reachability facts only; rendered as plain text, separate from the match label."""
     if access is None:
         return
     st.caption('Access check · separate from the match status')
     st.text(_access_label(access))
+    if access.url:
+        st.text('Checked address: ' + access.url)
+    if access.final_url and access.final_url != access.url:
+        st.text('Final address: ' + access.final_url)
+    if access.status in (AccessStatus.ACCESSIBLE_FILE, AccessStatus.ACCESSIBLE_LANDING_PAGE):
+        _link(f'Open checked address {index}', access.final_url or access.url, key_prefix)
     facts = [f'HTTP {access.http_status}' if access.http_status is not None else '', access.content_type,
              access.detected_format,
              f'{access.advertised_bytes} bytes advertised' if access.advertised_bytes is not None else '',
@@ -184,7 +190,7 @@ def _render_candidate(index, ranked, key_prefix='dataset'):
             st.warning('Different version')
         else:
             st.info('Unverified candidate')
-        _render_access_check(ranked.access)
+        _render_access_check(ranked.access, index, key_prefix)
         location = candidate.url or candidate.archived_url
         if location:
             st.text(location)
