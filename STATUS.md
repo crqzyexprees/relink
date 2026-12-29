@@ -1,6 +1,44 @@
 # ReLink status
 
-Updated: 2026-10-25 local time and UTC.
+Updated: 2026-12-28 local time (2026-12-29 UTC).
+
+## Latest milestone — candidate access verification (PLAN.md M4)
+
+- Owner authorized M4 and chose automatic checks on Find (approach A). Spec and
+  plan: docs/superpowers/specs/2026-12-28-access-verification-design.md and
+  docs/superpowers/plans/2026-12-28-access-verification.md. Work is on branch
+  `access-verification`; not pushed.
+- Each Find now checks the top three ranked candidates plus any Archive capture
+  with one bounded read (8 KiB, 5 s inactivity, 10 s elapsed, no retries,
+  revalidated redirects, no cookies). Outcomes: accessible file, accessible
+  landing page, unavailable (gone/restricted), inconclusive, metadata only, not
+  checked. Results are a separate `RankedCandidate.access` record shown on cards
+  and kept in exports/history; match status, score and order never change.
+  Older history snapshots restore with no access record.
+- Decisions: DataCite records use an advertised content URL before the record
+  URL; a conclusive CSV/TSV sample is reused instead of a second request; an
+  earlier conclusive check carries across PDF/paper merges; `not_checked`
+  results are checked if they move into the top three.
+- Live finding changed the design: Wayback raw mode (`id_`) redirected the
+  API-reported MNIST capture to a different capture (a saved 404), which first
+  produced a misleading "unavailable". Checks now use the reported replay address
+  and mark redirects to other captures `inconclusive`. Spec amended.
+- Live result (2026-12-29 02:27 UTC): the MNIST Archive capture is reachable but
+  is an HTML page, not the gzip file, so it is labeled a landing page. Iris DOI
+  search timed out at DataCite in three attempts (search latency about 10.8 s
+  vs. the existing 10 s inactivity limit); no access check ran. Evidence:
+  docs/readiness/access-live-summary.json, access-live-mnist.json,
+  access-live-iris.json. No Gemini requests; no dataset bytes compared.
+- Verification: **309 tests and 195 subtests pass**, no skips
+  (docs/readiness/access-pytest.log); compileall and whitespace checks pass.
+  New tests: tests/test_verification.py, tests/test_ranking.py, plus integration
+  tests in discovery, dataset workflow, dataset AI and app suites. Five existing
+  app request-count assertions grew by exactly the new checks.
+- Blockers/unverified: real-browser view of the new Access line; DataCite search
+  latency can time out under the current 10 s limit (pre-existing, unchanged).
+- Next steps: review and merge the branch; consider whether DataCite searches
+  need a longer read limit; check the Access line in a browser.
+
 
 ## Current Auth0 troubleshooting — safe configuration diagnostics
 

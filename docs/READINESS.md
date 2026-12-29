@@ -2,7 +2,7 @@
 
 Follow-up: the owner selected AGPL-3.0-only; original-code LICENSE/NOTICE and
 application source/license information are now implemented. The working suite
-now passes 273 tests plus 192 subtests, including compact three-tab navigation, request-free input presets, combined dataset AI, bounded CSV/TSV samples, generation timeouts and multi-source paper ranking,
+now passes 309 tests plus 195 subtests, including candidate access checks, compact three-tab navigation, request-free input presets, combined dataset AI, bounded CSV/TSV samples, generation timeouts and multi-source paper ranking,
 cached pagination, private history isolation and core Gemini identification,
 persistent local history, two-tab abstract search and selected
 paper dataset lookup. New evidence: [paper-feature-pytest.log](readiness/paper-feature-pytest.log)
@@ -12,6 +12,21 @@ below remain historical evidence. Real additional examples and limitations are
 recorded in [evaluation.md](evaluation.md). Public source is now published at
 [crqzyexprees/relink](https://github.com/crqzyexprees/relink), with anonymous source
 access checked. Deployed-version source configuration and release checks remain pending.
+
+## Access verification — 2026-12-28
+
+PLAN.md M4 is implemented: each Find checks the top three candidates plus any
+Archive capture with one bounded 8 KiB read and records access separately from
+match status. Automated: **309 tests and 195 subtests pass**, no skips
+([access-pytest.log](readiness/access-pytest.log)); compileall and whitespace
+checks pass. All automated HTTP is mocked.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| MNIST missing file URL, live | PASS, honest negative | Archive capture `20260225205805` is reachable at the API-reported address but returns an HTML page (1,778 bytes read), so it is labeled a landing page, not the gzip file. DataCite returned no records. [access-live-mnist.json](readiness/access-live-mnist.json) |
+| Wayback raw mode | Rejected after live probe | The `id_` address redirected to a different capture (`20260306100820`, a saved 404). Checks now use the reported replay address and mark other-capture redirects `inconclusive`. [access-live-summary.json](readiness/access-live-summary.json) |
+| Iris DOI, live | BLOCKED by provider latency | DataCite search timed out under the existing 10 s inactivity limit in three attempts (a simple direct search took 10.8 s). No candidate, so no access check ran. Not evidence that the record is missing. [access-live-iris.json](readiness/access-live-iris.json) |
+| Browser rendering of the Access line | Unverified | AppTest checks the text; no real-browser visual check was made. |
 
 ## Compact navigation — 2026-10-25
 

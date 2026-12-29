@@ -1,0 +1,35 @@
+{
+  "check": "Candidate access verification (M4) explicit live run",
+  "commands": [
+    ".venv/bin/python -m scripts.discover_datasets --url 'http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz'",
+    ".venv/bin/python -m scripts.discover_datasets --doi 10.24432/c56c76"
+  ],
+  "gemini_requests": 0,
+  "runs": [
+    {
+      "started_utc": "2026-12-29T02:22:40Z",
+      "code": "commit a8537b4 (Wayback raw-mode id_ derivation)",
+      "mnist": "partial: DataCite timeout; Archive capture 20260225205805 found. Access check requested the id_ address, which redirected to capture 20260306100820 and returned HTTP 404 text/html, so the result was labeled unavailable/gone for a capture the API did not report.",
+      "iris": "error: DataCite timeout; no candidates."
+    },
+    {
+      "started_utc": "2026-12-29T02:27:19Z",
+      "code": "commit 8b204dd (API-reported replay address, different_capture guard)",
+      "mnist": "found: DataCite not_found; Archive capture 20260225205805. Access: accessible_landing_page, HTTP 200 text/html, 1778 bytes read, same capture address. The archived address looks like the gzip file but holds a web page.",
+      "mnist_file": "access-live-mnist.json",
+      "iris": "error: DataCite timeout; no candidates."
+    },
+    {
+      "started_utc": "2026-12-29T02:27:50Z",
+      "iris": "error: DataCite timeout again; no candidates, so no access check ran.",
+      "iris_file": "access-live-iris.json"
+    }
+  ],
+  "diagnostics": {
+    "wayback_raw_mode": "GET https://web.archive.org/web/20260225205805id_/<mnist url> returned 302 with x-archive-redirect-reason 'found capture at 20260306100820'.",
+    "wayback_replay": "GET https://web.archive.org/web/20260225205805/<mnist url> returned 200 text/html with Memento-Datetime Wed, 25 Feb 2026 20:58:05 GMT.",
+    "cdx_2026_captures": "20260203183448 text/html 404; 20260225205805 text/html 200 (739 bytes); 20260306100820 text/html 404; later 2026 captures text/html 404.",
+    "datacite": "Direct DOI record GET returned 200 in 0.47 s; a simple title search took 10.8 s. ReLink's existing 10 s inactivity limit timed out the Iris DOI search in all three attempts."
+  },
+  "limitations": "Access results describe reachability of one bounded prefix only. No dataset bytes were compared or hashed. DataCite timeouts are provider/latency outcomes, not evidence that the Iris record is missing."
+}

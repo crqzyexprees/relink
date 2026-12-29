@@ -10,6 +10,10 @@ Future media-specific providers can use the same candidate contract without
 changing the UI or ranking orchestration. No plugin framework is needed yet.
 
 **Stack:** Python 3.12+, Streamlit, httpx, PyMuPDF, pytest.
+**Owner-authorized M4 (2026-12-28):** Automatic bounded access checks for the top
+three candidates plus any Archive capture on every Find, separate from match
+status. See docs/superpowers/specs/2026-12-28-access-verification-design.md and
+docs/superpowers/plans/2026-12-28-access-verification.md.
 **Owner-authorized structural UI follow-up:** Compact ReLink top bar with dataset,
 paper and License & source tabs; remove giant hero/above-fold legal block, retain
 native workspace state and add public input presets requiring explicit Find.
@@ -260,12 +264,16 @@ provider/orchestration tests pass without network access.
 - [x] Implement `relink/ranking.py` with deterministic signals: exact URL/DOI,
   title/context overlap, creator overlap, and relevant dates. Expose each signal
   and its contribution; scores describe relevance, not calibrated probability.
-- [ ] Implement bounded checks in `relink/verification.py`. Distinguish unverified,
+- [x] Implement bounded checks in `relink/verification.py`. Distinguish unverified,
   metadata-only, accessible landing page, accessible file, unavailable, and
   inconclusive checks. Track identity evidence independently of accessibility.
-- [ ] Add `tests/test_ranking.py` and `tests/test_verification.py` for ties, missing
+  Done 2026-12-28: `AccessCheck` on top three candidates plus any Archive capture
+  (`not_checked` covers the unverified/unchecked case).
+- [x] Add `tests/test_ranking.py` and `tests/test_verification.py` for ties, missing
   metadata, conflicting identity, redirects, HTML masquerading as a file, HTTP
   errors, and request limits. Apply public-URL validation to redirected requests.
+  Earlier ranking cases remain in `tests/test_discovery.py`; `test_ranking.py`
+  adds the missing neutral-metadata, year-conflict and tie-order cases.
 
 **Acceptance:** Every result explains why it ranks and what verification proves.
 Accessibility alone never proves that bytes match the original study's dataset.

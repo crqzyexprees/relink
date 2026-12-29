@@ -45,7 +45,7 @@ Files use `.relink/history-users/<opaque namespace>.json`, with up to 50 entries
 per account and no PDF files. Legacy `.relink/history.json` is untouched and
 requires explicit single-operator local mode; see [storage and limits](docs/HISTORY.md).
 
-Latest verification: **273 tests and 192 subtests pass**; the earlier clean-environment run passed
+Latest verification: **309 tests and 195 subtests pass**; the earlier clean-environment run passed
 95 tests. Approved live
 checks pass for both providers, actual SQuAD PDF recovery, and app health.
 See the [pass/fail/blocked results](docs/READINESS.md),
@@ -260,6 +260,35 @@ The CLI returns 0 for completed found/not-found searches, 1 for partial/failed
 searches, and 2 for invalid input. Provider details remain available in JSON even
 when another provider fails.
 
+## Access checks
+
+Every Find checks whether the top three ranked candidates, plus any Internet
+Archive capture, can actually be reached. Each check reads at most 8 KiB from one
+address (5 s inactivity, 10 s elapsed, no retries, every redirect revalidated,
+no cookies) and runs after final ordering. Candidates further down show
+`not_checked`; Load more never makes requests. A DataCite record is checked at its
+advertised content URL when present, otherwise its record URL. An Archive capture
+is checked at the replay address the availability API reported. If Wayback
+redirects to a different capture, the result is `inconclusive`
+(`different_capture`) instead of a claim about the reported capture. A CSV/TSV
+sample already fetched for the same candidate is reused instead of a second request.
+
+| Access status | Meaning |
+| --- | --- |
+| `accessible_file` | A non-HTML resource answered; leading bytes identify gzip, zip, PDF, Parquet, HDF5 and similar formats when recognizable |
+| `accessible_landing_page` | The address returned a web page; flagged when the address looks like a data file |
+| `unavailable` | HTTP 404/410 (`gone`) or 401/403 (`restricted`, may need sign-in or permission) |
+| `inconclusive` | Rate limit, server error, timeout, DNS/network failure, blocked address, empty body, or a different Archive capture |
+| `metadata_only` | The candidate has no address to check |
+| `not_checked` | Outside the top three and not an Archive capture |
+
+Access is recorded separately in `RankedCandidate.access` with the address,
+final address, redirects, HTTP status, content type, advertised size, bytes read
+and check time; it appears on result cards, in JSON exports and in saved history.
+It never changes the match status, score or order. A reachable file is not
+evidence that its bytes are the study's original dataset. Live evidence:
+[access-live-summary.json](docs/readiness/access-live-summary.json).
+
 ## Tests and live checks
 
 ```bash
@@ -345,7 +374,7 @@ UI tests live in `tests/test_app.py`. Focused tests use mocked recovery; integra
 tests drive native URL/upload/select/download widgets through real extraction,
 current-status, discovery, ranking, and export modules. Only external HTTP/DNS are
 mocked in those integration tests. Real PyMuPDF parsing uses generated local PDFs.
-The suite currently passes all 273 tests plus 192 subtests, with no skips.
+The suite currently passes all 309 tests plus 195 subtests, with no skips.
 
 After installing dependencies, verify both flows with:
 

@@ -1,0 +1,173 @@
+{
+  "status": "found",
+  "candidates": [
+    {
+      "candidate": {
+        "original_url": "http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+        "archived_url": "http://web.archive.org/web/20260225205805/http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+        "capture_timestamp": "20260225205805",
+        "source": "internet_archive",
+        "retrieved_at": "2026-12-29T02:27:30.151775+00:00",
+        "evidence": [
+          "Availability API: available=true; capture status=200.",
+          "Archive replay URL and timestamp agree with the requested URL."
+        ],
+        "verification_status": "archive_metadata_only",
+        "limitation": "Metadata is a discovery lead. Resource accessibility, dataset identity, and downloadable dataset preservation have not been verified.",
+        "url": "http://web.archive.org/web/20260225205805/http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+        "doi": null,
+        "titles": [],
+        "authors": [],
+        "institutions": [],
+        "publisher": null,
+        "year": null,
+        "filenames": [
+          "train-images-idx3-ubyte.gz"
+        ],
+        "descriptions": [],
+        "version": null,
+        "related_identifiers": [],
+        "provenance": [
+          {
+            "source": "internet_archive",
+            "url": "http://web.archive.org/web/20260225205805/http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+            "doi": null,
+            "record_id": null,
+            "retrieved_at": "2026-12-29T02:27:30.151865+00:00",
+            "metadata": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20260225205805/http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+              "timestamp": "20260225205805"
+            }
+          }
+        ]
+      },
+      "score": 60,
+      "status": "likely_match",
+      "explanation": [
+        {
+          "signal": "filename",
+          "points": 10,
+          "detail": "Exact filename agreement is supporting evidence only.",
+          "query_values": [
+            "train-images-idx3-ubyte.gz"
+          ],
+          "candidate_values": [
+            "train-images-idx3-ubyte.gz"
+          ]
+        },
+        {
+          "signal": "url",
+          "points": 50,
+          "detail": "Compared returned resource/identity URLs; availability and file bytes remain unchecked.",
+          "query_values": [
+            "http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz"
+          ],
+          "candidate_values": [
+            "http://web.archive.org/web/20260225205805/http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+            "http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz"
+          ]
+        }
+      ],
+      "ai_rank": null,
+      "ai_reason": "",
+      "ai_evidence": "",
+      "ai_field": "",
+      "access": {
+        "status": "accessible_landing_page",
+        "reason": "ok",
+        "url": "http://web.archive.org/web/20260225205805/http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+        "final_url": "http://web.archive.org/web/20260225205805/http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+        "http_status": 200,
+        "content_type": "text/html",
+        "advertised_bytes": null,
+        "bytes_read": 1778,
+        "detected_format": "",
+        "looks_like_file_url": true,
+        "archived_copy": true,
+        "source": "access_check",
+        "redirects": [],
+        "retry_after": null,
+        "checked_at": "2026-12-29T02:27:30.158082+00:00",
+        "detail": "The address looks like a data file but returned a web page. Checked the capture address reported by the Internet Archive availability API."
+      }
+    }
+  ],
+  "providers": [
+    {
+      "status": "not_found",
+      "source": "datacite",
+      "candidates": [],
+      "detail": "Metadata candidates only; downloadable content was not checked.",
+      "http_status": 200,
+      "retry_after": null,
+      "query_url": "https://api.datacite.org/dois?query=%28url%3A%22http%5C%3A%5C%2F%5C%2Fyann.lecun.com%5C%2Fexdb%5C%2Fmnist%5C%2Ftrain%5C-images%5C-idx3%5C-ubyte.gz%22+OR+identifiers.identifier%3A%22http%5C%3A%5C%2F%5C%2Fyann.lecun.com%5C%2Fexdb%5C%2Fmnist%5C%2Ftrain%5C-images%5C-idx3%5C-ubyte.gz%22+OR+alternateIdentifiers.alternateIdentifier%3A%22http%5C%3A%5C%2F%5C%2Fyann.lecun.com%5C%2Fexdb%5C%2Fmnist%5C%2Ftrain%5C-images%5C-idx3%5C-ubyte.gz%22+OR+relatedIdentifiers.relatedIdentifier%3A%22http%5C%3A%5C%2F%5C%2Fyann.lecun.com%5C%2Fexdb%5C%2Fmnist%5C%2Ftrain%5C-images%5C-idx3%5C-ubyte.gz%22%29&resource-type-id=dataset&page%5Bnumber%5D=1&sort=relevance&page%5Bsize%5D=15&affiliation=true&detail=true&fields%5Bdois%5D=doi%2Curl%2Ctitles%2Ccreators%2Ccontributors%2Cpublisher%2CpublicationYear%2Cdescriptions%2Ctypes%2Cversion%2CrelatedIdentifiers%2Cidentifiers%2CalternateIdentifiers%2CcontentUrl%2Cdates%2CrightsList",
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "status": "found",
+      "source": "internet_archive",
+      "candidates": [
+        {
+          "original_url": "http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+          "archived_url": "http://web.archive.org/web/20260225205805/http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+          "capture_timestamp": "20260225205805",
+          "source": "internet_archive",
+          "retrieved_at": "2026-12-29T02:27:30.151775+00:00",
+          "evidence": [
+            "Availability API: available=true; capture status=200.",
+            "Archive replay URL and timestamp agree with the requested URL."
+          ],
+          "verification_status": "archive_metadata_only",
+          "limitation": "Metadata is a discovery lead. Resource accessibility, dataset identity, and downloadable dataset preservation have not been verified.",
+          "url": "http://web.archive.org/web/20260225205805/http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+          "doi": null,
+          "titles": [],
+          "authors": [],
+          "institutions": [],
+          "publisher": null,
+          "year": null,
+          "filenames": [
+            "train-images-idx3-ubyte.gz"
+          ],
+          "descriptions": [],
+          "version": null,
+          "related_identifiers": [],
+          "provenance": [
+            {
+              "source": "internet_archive",
+              "url": "http://web.archive.org/web/20260225205805/http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+              "doi": null,
+              "record_id": null,
+              "retrieved_at": "2026-12-29T02:27:30.151865+00:00",
+              "metadata": {
+                "status": "200",
+                "available": true,
+                "url": "http://web.archive.org/web/20260225205805/http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+                "timestamp": "20260225205805"
+              }
+            }
+          ]
+        }
+      ],
+      "detail": "Capture reported by the availability API; contents unverified.",
+      "http_status": 200,
+      "retry_after": null,
+      "query_url": null,
+      "truncated": false,
+      "warnings": []
+    }
+  ],
+  "detail": "Relevance points are not probabilities. Provider metadata and sampled rows do not verify dataset preservation.",
+  "assessment": {
+    "status": "not_configured",
+    "detail": "Gemini is not configured; existing evidence order retained.",
+    "model": "gemini-3.5-flash-lite",
+    "retrieved_at": "2026-12-29T02:27:30.157637+00:00",
+    "retry_after": null,
+    "previews": [],
+    "warnings": []
+  }
+}
