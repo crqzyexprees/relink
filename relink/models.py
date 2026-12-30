@@ -105,6 +105,7 @@ class SearchQuery:
     description: str = ''
     filenames: tuple[str, ...] = ()
     version: str = ''
+    repositories: tuple[str, ...] = ()
 
     def __post_init__(self):
         from relink.identifiers import normalize_doi

@@ -26,6 +26,10 @@ def _direct_url(candidate) -> str:
     """Use only URLs actually advertised by a candidate or DataCite record."""
     options = [candidate.url, candidate.archived_url]
     for provenance in candidate.provenance:
+        if provenance.source == 'Zenodo' and isinstance(provenance.metadata, dict):
+            for name, url in provenance.metadata.get('files', []):
+                if name.casefold().endswith(('.csv', '.tsv')):
+                    return url
         if provenance.source.casefold() != 'datacite' or not isinstance(provenance.metadata, dict):
             continue
         content_urls = provenance.metadata.get('contentUrl', [])
@@ -126,6 +130,7 @@ def preview_candidate(candidate, *, client: PublicHTTPClient) -> DatasetPreview:
     if not url:
         return DatasetPreview('metadata_only', detail=(
             'No advertised direct CSV/TSV URL; metadata only. ' + _BOUNDS))
+    tab = urlsplit(url).path.casefold().removesuffix('/content').endswith('.tsv')
     started_at = datetime.now(timezone.utc).isoformat()
     try:
         result = client.fetch_prefix(url, max_bytes=MAX_PREVIEW_BYTES)
@@ -137,7 +142,7 @@ def preview_candidate(candidate, *, client: PublicHTTPClient) -> DatasetPreview:
         # failure status remains visible; invalid ranges/content are never parsed.
         if exc.body and exc.status in ('timeout', 'network_error'):
             try:
-                header, rows, _ = _sample(exc.body, '\t' if urlsplit(url).path.casefold().endswith('.tsv') else ',', True)
+                header, rows, _ = _sample(exc.body, '\t' if tab else ',', True)
             except (ValueError, UnicodeError, csv.Error):
                 return preview
             return replace(preview, headers=header, rows=rows)
@@ -154,7 +159,7 @@ def preview_candidate(candidate, *, client: PublicHTTPClient) -> DatasetPreview:
         return replace(preview, status='invalid_response', detail='Response is not CSV/TSV content. ' + _BOUNDS)
     try:
         header, rows, bounded = _sample(result.body,
-            '\t' if urlsplit(url).path.casefold().endswith('.tsv') else ',', result.truncated)
+            '\t' if tab else ',', result.truncated)
     except (ValueError, UnicodeError, csv.Error) as exc:
         return replace(preview, status='invalid_response', detail=f'No usable CSV/TSV sample: {exc} ' + _BOUNDS)
     return replace(preview, headers=header, rows=rows, truncated=preview.truncated or bounded)

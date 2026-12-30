@@ -1,5 +1,5 @@
 """Thin Streamlit paper discovery and dataset handoff, without provider logic."""
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import logging
 
 import streamlit as st
@@ -10,7 +10,7 @@ from relink import gemini_config
 from relink.gemini_ui import render_identification
 from relink.history_access import IdentityChanged, current_access, ensure_action_scope, rerun_if_identity_changed
 from relink.workflow import public_link, query_from_input, run_recovery, paper_dataset_report
-from relink.dataset_ui import SAMPLE_DISCLOSURE
+from relink.dataset_ui import SAMPLE_DISCLOSURE, repository_choices
 
 
 def _clear(*keys):
@@ -184,6 +184,11 @@ def render_paper_workspace(render_report):
                'to extract research links. Gemini also identifies dataset names from text excerpts and searches DataCite. '
                'This sends excerpts to Google; use public, nonconfidential papers. Quotes are checked locally.')
     st.caption(SAMPLE_DISCLOSURE)
+    repositories = repository_choices('paper_repositories')
+    if repositories != st.session_state.get('_paper_sources', ()):
+        _clear('paper_lookup_result', 'paper_link_report', 'paper_dataset_link', '_selected_paper_link',
+               'paper_lookup_error', 'paper_link_error')
+        st.session_state['_paper_sources'] = repositories
     if st.button('Find datasets from this paper', key='lookup_paper_datasets'):
         action_scope = current_access().scope
         _clear('paper_lookup_result', 'paper_link_report', 'paper_dataset_link', '_selected_paper_link',
@@ -191,11 +196,11 @@ def render_paper_workspace(render_report):
         try:
             with st.spinner('Checking related dataset metadata and available paper links…'):
                 found = lookup_paper_datasets(
-                    paper, settings=gemini_config.load_gemini_settings())
+                    paper, settings=gemini_config.load_gemini_settings(), repositories=repositories)
             ensure_action_scope(action_scope)
             st.session_state['paper_lookup_result'] = found
             record_search('paper_datasets', paper.title, found,
-                          request={'paper': asdict(paper)}, expected_scope=action_scope)
+                          request={'paper': asdict(paper), 'repositories': list(repositories)}, expected_scope=action_scope)
         except IdentityChanged:
             st.rerun()
         except Exception:
@@ -247,7 +252,7 @@ def render_paper_workspace(render_report):
         _clear('paper_link_report', 'paper_link_error')
         try:
             with st.status('Checking the selected research link', expanded=True) as activity:
-                found = run_recovery(query_from_input(selected_link),
+                found = run_recovery(replace(query_from_input(selected_link), repositories=repositories),
                     input_context={'mode': 'paper', 'paper_id': paper.id, 'paper_doi': paper.doi,
                                    'selected_link': selected_link}, on_progress=activity.write,
                                    settings=gemini_config.load_gemini_settings())

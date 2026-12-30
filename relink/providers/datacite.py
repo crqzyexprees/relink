@@ -1,8 +1,10 @@
 """Bounded, unauthenticated dataset searches against the public DataCite API."""
 
+from dataclasses import replace
 from datetime import datetime, timezone
 import json
 import re
+from urllib.parse import quote
 
 import httpx
 
@@ -141,6 +143,32 @@ class DataCiteProvider:
         self.client, self.limit, self.page_size, self.max_pages = client, limit, page_size, max_pages
 
     def discover(self, query: SearchQuery) -> SearchResult:
+        result = self._search(query)
+        failed = result.status == 'timeout' or (result.status == 'error' and (result.http_status or 0) >= 500)
+        if not query.doi or not failed:
+            return result
+        if (query.title or query.description or query.author or query.institution or query.year
+                or query.filenames or (query.original_url and normalize_doi(query.original_url) != normalize_doi(query.doi))):
+            return result
+        doi = normalize_doi(query.doi)
+        if any(part in ('.', '..') for part in doi.split('/')):
+            return result
+        url = API + '/' + quote(doi, safe='/')
+        try:
+            response = self.client.fetch(url, read_body=True, read_timeout=5.0)
+            if response.http_status != 200:
+                return replace(result, warnings=(f'Exact DOI lookup returned HTTP {response.http_status}.',))
+            row = json.loads(response.body)['data']
+            candidate = parse_record(row, query.original_url, datetime.now(timezone.utc).isoformat())
+            if normalize_doi(candidate.doi) != doi:
+                raise ValueError
+        except (RequestFailure, KeyError, ValueError, TypeError, RecursionError):
+            return replace(result, warnings=('Exact DOI lookup did not establish a matching dataset record.',))
+        return SearchResult('partial', SOURCE, (candidate,), result.detail +
+            ' DataCite returned the exact dataset DOI separately. Related records remain unknown.',
+            response.http_status, query_url=url, truncated=True)
+
+    def _search(self, query: SearchQuery) -> SearchResult:
         expression = build_query(query)
         candidates = []
         warnings = []
@@ -158,7 +186,7 @@ class DataCiteProvider:
                 return SearchResult('partial' if candidates else status, SOURCE, tuple(candidates),
                                     detail, code, retry_after, request_url, True if candidates else False, tuple(warnings))
             try:
-                response = self.client.fetch(request_url, read_body=True)
+                response = self.client.fetch(request_url, read_body=True, read_timeout=10.0 if query.doi else 25.0)
             except RequestFailure as exc:
                 return failure(exc.status if exc.status in ('timeout', 'dns_failure', 'blocked') else 'error', exc.detail)
             code = response.http_status

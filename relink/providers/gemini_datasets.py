@@ -57,7 +57,7 @@ def rank_dataset_metadata(query, ranked, previews, *, settings, client):
         'Do not invent datasets, URLs, facts or quotations. Do not claim verification, complete availability, '
         'study usage, license permission or probabilities. For weak matches explain the mismatch. '
         'The application preserves authoritative identity/version/hash evidence independently.')
-    requested = {name: value for name, value in vars(query).items() if value}
+    requested = {name: value for name, value in vars(query).items() if value and name != "repositories"}
     payload = {'systemInstruction': {'parts': [{'text': instructions}]}, 'contents': [{'role': 'user', 'parts': [
         {'text': json.dumps({'request': requested, 'datasets': supplied}, ensure_ascii=False)}]}],
         'generationConfig': {'temperature': 0, 'maxOutputTokens': 8192,

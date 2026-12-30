@@ -6,6 +6,7 @@ from relink.models import (DiscoveryProvider, DiscoveryResult, HashEvidence, Pro
                            RecoveryProvider, RecoveryResult, SearchQuery)
 from relink.network import PublicHTTPClient, validate_url
 from relink.providers.internet_archive import InternetArchiveProvider
+from relink.providers.catalogs import search_repositories
 from relink.providers.datacite import DataCiteProvider
 from relink.ranking import rank_candidates
 from relink.gemini_config import GeminiSettings
@@ -44,7 +45,9 @@ def discover_datasets(query: SearchQuery, *, client: PublicHTTPClient | None = N
         providers = [DataCiteProvider(client, limit=30, page_size=15, max_pages=2)]
         if query.original_url:
             providers.append(InternetArchiveProvider(client))
-    outcomes = tuple(provider.discover(query) for provider in providers)
+        outcomes = search_repositories(client, query, providers, query.repositories)
+    else:
+        outcomes = tuple(provider.discover(query) for provider in providers)
     ranked = tuple(rank_candidates(query, (candidate for result in outcomes for candidate in result.candidates),
                                    hash_evidence=hash_evidence))
     applicable = [result for result in outcomes if result.status != 'not_applicable']

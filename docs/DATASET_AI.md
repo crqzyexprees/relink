@@ -5,6 +5,22 @@ Find datasets now supports **Recover URL**, **Analyze PDF**, and **Search datase
 Find actions. No new key, SDK, database or billing setup is needed. URL/provider
 results remain available when Gemini is absent, rate-limited, timed out or invalid.
 
+## Optional repositories
+
+**Also search** sends the DOI, keywords, filename terms or up to three grounded
+paper mentions to selected public catalogs. It never sends the whole PDF to
+those catalogs. Each extra catalog returns at most five retained leads per query.
+At most four source calls run concurrently. Duplicate names reuse provider results
+within one identification action while keeping version warnings. A GitHub hit
+may be code alone. The six extra sources have independent errors and no retries.
+
+DataCite reads allow 25 seconds for keyword and ordinary URL searches. DOI
+searches allow 10 seconds. On timeout or HTTP 5xx for an otherwise unfiltered
+DOI, ReLink tries the exact record once with a five-second read limit. It
+requires an explicit dataset type and matching DOI. The result remains partial.
+No fallback follows a rate limit. Gemini quota or authentication failure during
+identification suppresses the second generation call in that lookup.
+
 ## What is combined
 
 1. Search real DataCite metadata (requested in relevance order) and, for original
@@ -33,7 +49,13 @@ combined relevance batch adds one call, not one call per candidate.
 
 - At most three actual file attempts per assessed batch, one advertised URL per
   candidate. Eligible URLs end in `.csv` or `.tsv` and come from returned locations
-  or DataCite `contentUrl`; no guessed links or HTML crawling.
+  or DataCite `contentUrl`. A Zenodo file entry can also advertise a CSV/TSV
+  filename and content endpoint. In paper results, sampled column labels of three
+  or more normalized characters are compared locally to whole phrases in the
+  paper, ignoring case and punctuation. The first matching page or abstract
+  appears with each hit. This is lexical evidence, without any score or status
+  change. The app recognizes Arrow, Avro, ORC, SQLite and Zstandard signatures
+  on access checks. These formats remain metadata-only for AI.
 - Stream at most64KiB into the sample buffer, closing at the cap even if the server
   ignores the Range request. Partial ranges must start at byte zero and pass
   range/size checks. Public-only DNS/IP pinning and redirect guards remain.

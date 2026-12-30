@@ -66,7 +66,7 @@ def resolve_access(mode, enabled, claims, *, now=None) -> HistoryAccess:
 
 
 def history_enabled() -> bool:
-    return os.environ.get('RELINK_HISTORY_ENABLED', '1').strip().lower() not in ('0', 'false', 'off', 'no')
+    return os.environ.get('RELINK_HISTORY_ENABLED', '0').strip().lower() in ('1', 'true', 'on', 'yes')
 
 
 def current_access() -> HistoryAccess:

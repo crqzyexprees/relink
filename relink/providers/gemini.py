@@ -57,7 +57,9 @@ class GeminiProvider:
         if not re.fullmatch(r'gemini-[a-zA-Z0-9._-]{1,70}', self.model):
             return outcome('not_configured', 'The configured Gemini model identifier is invalid.')
         supplied, remaining = [], 48000
-        for page in pages:
+        # Include later methods/data availability pages in long papers.
+        priority = re.compile(r'(?i)\b(?:datasets?|data availability|data sources?|data collection)\b')
+        for page in sorted(pages, key=lambda p: not priority.search(p.text)):
             if remaining <= 0: break
             text = page.text[:min(8000, remaining)]
             if text.strip():
@@ -119,9 +121,12 @@ class GeminiProvider:
                     10 <= len(quote) <= 240 and len(quote.split()) <= 24 and type(page) is int and page in source_pages)
                 valid = valid and not any(ord(character) < 32 for character in name + version)
                 if valid:
-                    supported = (_normal(quote) in _normal(source_pages[page]) and _contains(name, quote)
-                                 and (not version or _contains(version, quote)))
-                    if not supported:
+                    source = ' '.join(unicodedata.normalize('NFKC', source_pages[page]).split())
+                    phrase = ' '.join(unicodedata.normalize('NFKC', quote).split())
+                    match = re.search(re.escape(phrase), source, re.I)
+                    if match and _contains(name, match.group()) and (not version or _contains(version, match.group())):
+                        quote = match.group()
+                    else:
                         local_quote = _source_quote(name, source_pages[page])
                         if local_quote and (not version or _contains(version, local_quote)):
                             quote, quote_source = local_quote, 'local_text'

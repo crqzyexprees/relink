@@ -2,7 +2,8 @@
 import re
 import unicodedata
 
-from relink.extraction import MAX_PDF_BYTES, PDFExtractionError, TextPage, extract_pdf_links, extract_text_links
+from relink.pdf_worker import read_paper
+from relink.extraction import MAX_PDF_BYTES, PDFExtractionError, TextPage, extract_text_links
 from relink.gemini import identify_and_discover
 from relink.gemini_config import GeminiSettings
 from relink.identifiers import normalize_doi, normalize_url
@@ -83,10 +84,10 @@ def search_papers(topic: str, *, client: PublicHTTPClient | None = None,
 
 
 def lookup_paper_datasets(paper: Paper, *, client: PublicHTTPClient | None = None,
-                          settings: GeminiSettings | None = None) -> PaperDatasetLookup:
+                          settings: GeminiSettings | None = None, repositories=()) -> PaperDatasetLookup:
     if client is None:
         with PublicHTTPClient(max_body_bytes=MAX_PDF_BYTES) as owned:
-            return lookup_paper_datasets(paper, client=owned, settings=settings)
+            return lookup_paper_datasets(paper, client=owned, settings=settings, repositories=repositories)
     datasets = (DataCiteProvider(client, limit=10).discover(SearchQuery(doi=paper.doi)) if paper.doi else
                 SearchResult('not_applicable', 'datacite', detail='This paper has no DOI for related-dataset lookup.'))
     links = {link.url: link for link in extract_text_links(paper.abstract)}
@@ -101,7 +102,7 @@ def lookup_paper_datasets(paper: Paper, *, client: PublicHTTPClient | None = Non
                 if response.headers.get('retry-after'):
                     detail += ' Retry-After: ' + response.headers['retry-after']
             else:
-                extraction = extract_pdf_links(response.body)
+                extraction = read_paper(response.body)
                 pages = pages + extraction.pages
                 status = 'extracted'
                 detail = f'Parsed {extraction.page_count} PDF page(s); research links may include references rather than datasets.'
@@ -118,23 +119,25 @@ def lookup_paper_datasets(paper: Paper, *, client: PublicHTTPClient | None = Non
     paper_doi = normalize_doi(paper.doi)
     links = tuple(link for link in links.values() if normalize_url(link.url) not in own
                   and not (paper_doi and normalize_doi(link.url) == paper_doi))[:250]
-    identification, searches = identify_and_discover(pages, settings=settings or GeminiSettings(), client=client)
-    names = ', '.join(search.mention.name for search in searches)
+    identification, searches = identify_and_discover(pages, repositories=repositories, settings=settings or GeminiSettings(), client=client)
+    names = ', '.join(dict.fromkeys(search.mention.name for search in searches))
     query = SearchQuery(description=('Datasets for ' + paper.title + ': ' + names)[:1200])
     combined = combine_dataset_results(query, (datasets, *(s.result for s in searches)),
-        settings=settings or GeminiSettings(), client=client, prior_ranked=tuple(r for s in searches for r in s.ranked))
+        settings=settings or GeminiSettings(), client=client, pages=pages, identification=identification,
+        prior_ranked=tuple(r for s in searches for r in s.ranked))
     return PaperDatasetLookup(paper.id, datasets, links, status, detail, identification, searches, combined)
 
 
-def lookup_uploaded_datasets(extraction, *, paper_id: str, settings: GeminiSettings, client=None, initial=None) -> PaperDatasetLookup:
+def lookup_uploaded_datasets(extraction, *, paper_id: str, settings: GeminiSettings, client=None, initial=None, repositories=()) -> PaperDatasetLookup:
     if client is None:
         with PublicHTTPClient() as owned:
-            return lookup_uploaded_datasets(extraction, paper_id=paper_id, settings=settings, client=owned, initial=initial)
-    identification, searches = identify_and_discover(extraction.pages, settings=settings, client=client)
-    query = SearchQuery(description=('Datasets mentioned: ' + ', '.join(s.mention.name for s in searches) +
+            return lookup_uploaded_datasets(extraction, paper_id=paper_id, settings=settings, client=owned, initial=initial, repositories=repositories)
+    identification, searches = identify_and_discover(extraction.pages, repositories=repositories, settings=settings, client=client)
+    query = SearchQuery(description=('Datasets mentioned: ' + ', '.join(dict.fromkeys(s.mention.name for s in searches)) +
                                     ' ' + (extraction.title or 'uploaded research paper'))[:1200])
     combined = combine_dataset_results(query, tuple(s.result for s in searches), settings=settings, client=client,
-        initial=initial, prior_ranked=tuple(r for s in searches for r in s.ranked))
+        initial=initial, pages=extraction.pages, identification=identification,
+        prior_ranked=tuple(r for s in searches for r in s.ranked))
     return PaperDatasetLookup(paper_id, SearchResult('not_applicable', 'datacite',
         detail='No paper DOI was supplied; named datasets were searched separately.'), extraction.links,
         'extracted', f'Parsed {extraction.page_count} uploaded PDF page(s) in memory.', identification, searches, combined)

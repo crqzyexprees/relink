@@ -24,9 +24,12 @@ _HTML_TYPES = ('text/html', 'application/xhtml+xml')
 _TEXT_FORMATS = {'text/csv': 'csv', 'text/tab-separated-values': 'tsv'}
 _SIGNATURES = ((b'\x1f\x8b', 'gzip'), (b'PK\x03\x04', 'zip'), (b'%PDF-', 'pdf'), (b'PAR1', 'parquet'),
                (b'\x89HDF\r\n\x1a\n', 'hdf5'), (b'CDF\x01', 'netcdf'), (b'CDF\x02', 'netcdf'),
-               (b'BZh', 'bzip2'), (b'\xfd7zXZ\x00', 'xz'), (b'7z\xbc\xaf\x27\x1c', '7z'), (b'\x93NUMPY', 'npy'))
+               (b'BZh', 'bzip2'), (b'\xfd7zXZ\x00', 'xz'), (b'7z\xbc\xaf\x27\x1c', '7z'), (b'\x93NUMPY', 'npy'),
+               (b'SQLite format 3\x00', 'sqlite'), (b'ARROW1', 'arrow'), (b'Obj\x01', 'avro'),
+               (b'ORC', 'orc'), (b'\x28\xb5\x2f\xfd', 'zstd'))
 _DATA_EXTENSIONS = ('.csv', '.tsv', '.zip', '.gz', '.tgz', '.tar', '.bz2', '.xz', '.7z', '.parquet', '.h5',
-                    '.hdf5', '.nc', '.npy', '.npz', '.json', '.xlsx', '.xls', '.txt', '.dat', '.mat')
+                    '.hdf5', '.nc', '.npy', '.npz', '.json', '.xlsx', '.xls', '.txt', '.dat', '.mat',
+                    '.avro', '.arrow', '.orc', '.sqlite', '.zst')
 _ARCHIVE_NOTE = ' Checked the capture address reported by the Internet Archive availability API.'
 
 
@@ -58,6 +61,10 @@ def _target(candidate: Candidate) -> tuple[str | None, bool]:
         # redirect to a different capture, so no address is rewritten here.
         return candidate.archived_url or candidate.url, True
     for provenance in candidate.provenance:
+        if provenance.source == 'Zenodo' and isinstance(provenance.metadata, dict):
+            files = provenance.metadata.get('files')
+            if isinstance(files, list) and files and isinstance(files[0], list) and len(files[0]) == 2:
+                return files[0][1], False
         if provenance.source.casefold() != 'datacite' or not isinstance(provenance.metadata, dict):
             continue
         content = provenance.metadata.get('contentUrl')
@@ -163,7 +170,7 @@ def access_from_preview(preview: DatasetPreview) -> AccessCheck | None:
                 bytes_read=preview.bytes_read, redirects=redirects, source='dataset_sample',
                 checked_at=preview.retrieved_at, looks_like_file_url=True)
     if preview.status == 'sampled':
-        path = (url_filename(preview.url) or '').casefold()
+        path = (url_filename(preview.url.removesuffix('/content')) or '').casefold()
         return AccessCheck(AccessStatus.ACCESSIBLE_FILE, 'ok', detected_format='tsv' if path.endswith('.tsv') else 'csv',
                            detail='The dataset sample read a CSV/TSV prefix from this address.', **base)
     if code is not None and 200 <= code < 300 and main_type in _HTML_TYPES:

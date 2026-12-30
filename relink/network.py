@@ -139,6 +139,8 @@ class PublicTransport(httpx.BaseTransport):
         if not all(_public_ip(address) for address in addresses):
             raise UnsafeURLError('DNS returned a non-public address; request blocked.')
         headers = request.headers.copy()
+        # Concurrent provider requests must never share response cookies.
+        headers.pop('cookie', None)
         headers['Host'] = url.netloc.decode('ascii')
         pinned = httpx.Request(
             request.method, url.copy_with(host=addresses[0]), headers=headers,
@@ -192,8 +194,10 @@ class PublicHTTPClient:
                      'Accept-Encoding': 'identity'},
         )
 
-    def fetch(self, value: str, *, read_body: bool = False) -> FetchResult:
-        return self._request('GET', value, read_body=read_body)
+    def fetch(self, value: str, *, read_body: bool = False, read_timeout: float | None = None) -> FetchResult:
+        if read_timeout is not None and (not math.isfinite(read_timeout) or read_timeout <= 0):
+            raise ValueError('Read timeout must be finite and positive.')
+        return self._request('GET', value, read_body=read_body, read_timeout=read_timeout)
 
     def fetch_prefix(self, value: str, *, max_bytes: int = 65_536) -> FetchResult:
         """Read at most a 64 KiB public prefix, closing immediately at the cap.

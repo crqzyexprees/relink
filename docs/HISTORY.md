@@ -1,6 +1,6 @@
 # Private persistent search history
 
-ReLink saves completed dataset searches, paper searches, and selected-paper
+When enabled, ReLink saves completed dataset searches, paper searches, and selected-paper
 dataset lookups to **`.relink/history-users/<opaque account namespace>.json`**
 for the signed-in OIDC account. Configure login using [AUTH.md](AUTH.md). This is
 actual disk storage; it survives closing the browser and restarting the app as
@@ -24,7 +24,8 @@ Use the **Search history** sidebar:
 
 ## Scope and privacy
 
-The default is **private account history**, keyed by the trusted OIDC issuer and
+Disk history is off by default. With `RELINK_HISTORY_ENABLED=1`, the default
+mode is private account history keyed by the trusted OIDC issuer and
 subject. Save/list/view/rerun/export/delete/clear are restricted to that namespace.
 Guests, invalid/expired claims and missing auth configuration never fall back to
 the old shared file. Identity changes clear active session forms/results; actions
@@ -34,7 +35,7 @@ browser-local Blobs rather than Streamlit's public media URLs. No raw source HTM
 is executed; export payloads are encoded inert bytes beside constant app code.
 
 Legacy `.relink/history.json` remains untouched and invisible to private accounts.
-`RELINK_HISTORY_MODE=local` explicitly enables that shared file for a trusted
+With history enabled, `RELINK_HISTORY_MODE=local` selects that file for a trusted
 single operator; do not use local mode on public/shared hosting. To disable all
 disk history:
 

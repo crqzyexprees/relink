@@ -1,5 +1,6 @@
 """Bounded samples plus AI relevance, subordinate to independent identity evidence."""
 from dataclasses import replace
+import re
 from datetime import datetime, timezone
 
 from relink.dataset_models import DatasetAssessment
@@ -49,7 +50,22 @@ def assess_datasets(query, ranked, *, client, settings=None):
     return ordered, assessment
 
 
-def combine_dataset_results(query, results, *, settings, client, initial=None, prior_ranked=()):
+def _column_evidence(preview, pages):
+    if preview.status != 'sampled' or not preview.headers or not pages:
+        return preview
+    def words(value):
+        return ' '.join(re.findall(r'[^\W_]+', value.casefold()))
+    columns = {name: ' ' + words(name) + ' ' for name in preview.headers if len(words(name)) >= 3}
+    matches = {}
+    for page in pages:
+        text = ' ' + words(page.text) + ' '
+        for name, term in columns.items():
+            if name not in matches and term in text:
+                matches[name] = page.number
+    return replace(preview, column_pages=matches)
+
+
+def combine_dataset_results(query, results, *, settings, client, initial=None, prior_ranked=(), pages=(), identification=None):
     """Merge actual lookup records without repeating provider/model requests per name."""
     providers = tuple(initial.providers if initial else ()) + tuple(r for r in results if r.status != 'not_applicable')
     candidates = tuple(item.candidate for item in initial.candidates) if initial else ()
@@ -77,7 +93,13 @@ def combine_dataset_results(query, results, *, settings, client, initial=None, p
         preserved.append(replace(best, candidate=item.candidate, status=status, explanation=best.explanation + extra,
                                  access=access))
     ranked = tuple(preserved)
-    ranked, assessment = assess_datasets(query, ranked, settings=settings, client=client)
+    if identification and identification.status in ('rate_limited', 'authentication_error'):
+        assessment = DatasetAssessment(identification.status, 'Skipped a second Gemini call after identification failed.',
+            identification.model, identification.retrieved_at, identification.retry_after)
+    else:
+        ranked, assessment = assess_datasets(query, ranked, settings=settings, client=client)
+        if pages and assessment.previews:
+            assessment = replace(assessment, previews=tuple(_column_evidence(p, pages) for p in assessment.previews))
     ranked = check_ranked_access(ranked, client=client, previews=assessment.previews)
     errors = any(result.status not in ('found', 'not_found') for result in providers)
     status = ('partial' if errors else 'found') if ranked else ('error' if errors else 'not_found')

@@ -3,6 +3,11 @@
 **Goal:** Help researchers find and evaluate surviving dataset candidates from
 a missing URL or research paper, with traceable evidence and honest status.
 
+**Standalone roadmap approved 2026-12-30.** The guest workflow, optional repository
+expansion, reliability work, identity checks, larger PDF support and M6 evaluation
+supersede earlier scope restrictions below. Login and disk history are opt-in.
+See [STATUS.md](STATUS.md) and [the benchmark](docs/evaluation.md).
+
 **Architecture:** A local Streamlit app calls modular Python functions. Extraction
 produces links and paper context; independent providers return candidates with
 provenance; ranking explains relevance; verification reports what was checked.
@@ -99,8 +104,7 @@ have been validated. No major new product feature was started.
   PDF errors, changed-input state, reruns, unsafe remote content/links, and export.
 - [x] Run the complete suite and verify URL/PDF widgets through the existing
   engine in Streamlit AppTest; record separate unmocked runtime checks.
-- [ ] Launch a browser-accessible server from an unrestricted host terminal and
-  review visual appearance. Agent launch is blocked by socket permissions.
+- [x] Launch localhost Streamlit and inspect the desktop and mobile Firefox layouts.
 
 **Design:** Research workspace with a restrained teal/ink palette, warm neutral
 background, readable system typography, generous spacing, native accessible
@@ -294,13 +298,13 @@ confirms the flow with real responses.
 
 ### M6 — Real broken-link evaluation
 
-- [ ] Add `docs/evaluation.md` with at least five public research dataset links,
+- [x] Add `docs/evaluation.md` with at least five public research dataset links,
   paper citations where available, selection rationale, check timestamps, and
   observed original-link HTTP outcomes. Include unrecovered examples.
-- [ ] Run live checks separately from pytest. Record candidates, evidence,
+- [x] Run live checks separately from pytest. Record candidates, evidence,
   verification status, failures, and manual relevance judgments; do not choose
   only successful cases or equate provider outages with absent resources.
-- [ ] Document demo steps and limitations; rerun the complete offline test suite.
+- [x] Document demo steps and limitations; rerun the complete offline test suite.
 
 **Acceptance:** At least five real cases have reproducible inputs and dated,
 honest outcomes. The demo works even when no recoverable dataset is found.

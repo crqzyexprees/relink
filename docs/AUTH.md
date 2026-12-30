@@ -1,6 +1,7 @@
 # Private history and Streamlit login
 
-ReLink now defaults to private persistent history. Streamlit authenticates users
+Login and disk history are off by default. Set `RELINK_HISTORY_ENABLED = "1"`
+above `[auth]` only for a deployment using private history. Streamlit authenticates users
 with OIDC; ReLink separately authorizes every history operation and chooses a
 private store from the trusted issuer/subject pair. Guests can run searches but
 cannot read or save disk history. Missing/expired/malformed identity never falls
@@ -70,8 +71,7 @@ edit that deployed app's **Settings → Secrets**, save and reboot.
 The earlier no-login deployment example explicitly used
 `RELINK_HISTORY_ENABLED = "0"`. To enable private history after configuring
 Auth0, change it to `"1"` **above `[auth]`**, keeping
-`RELINK_HISTORY_MODE = "oidc"`. ReLink shows an explicit hint when this switch
-disables history. It never enables shared/local mode to bypass authentication.
+`RELINK_HISTORY_MODE = "oidc"`. With history disabled the entire sidebar stays hidden.
 
 If the button appears but login fails later, record where it stops and the
 visible error wording, excluding credentials, authorization codes and callback

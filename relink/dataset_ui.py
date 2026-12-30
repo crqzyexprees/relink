@@ -3,6 +3,14 @@ import hashlib
 import streamlit as st
 
 from relink.workflow import public_link
+from relink.providers.catalogs import CATALOGS
+
+
+def repository_choices(key):
+    return tuple(st.multiselect('Also search', list(CATALOGS), key=key,
+        placeholder='Optional repositories',
+        help='Find sends keywords, a filename or paper dataset names to selected public services. '
+             'Each may return up to five leads per name. GitHub results may be code only.'))
 
 SAMPLE_DISCLOSURE = ('Dataset searches send your query and public metadata to Google, plus an advertised CSV/TSV '
     'header and up to three rows when available. At most three files are sampled, 64 KiB each. '
@@ -31,6 +39,12 @@ def render_assessment(assessment, *, key_prefix):
                 if safe: st.link_button('Open sampled source', safe, key=f'{key_prefix}_preview_{index}')
                 st.caption(f'{sample.bytes_read} byte(s) read · {sample.retrieved_at}')
                 if sample.headers: st.text('Columns: ' + ' · '.join(sample.headers))
+                if sample.column_pages is not None:
+                    st.caption('Column labels found in the paper, ignoring punctuation. Shared words alone cannot establish identity.')
+                    for name, page in sample.column_pages.items():
+                        st.text(name + (' · abstract' if not page else f' · page {page}'))
+                    if not sample.column_pages:
+                        st.text('No matching labels of three or more characters found.')
                 if sample.rows:
                     columns = [f'{i + 1}. {name}' for i, name in enumerate(sample.headers)]
                     st.dataframe([dict(zip(columns, row)) for row in sample.rows], hide_index=True, width='stretch')
@@ -59,3 +73,46 @@ def render_options(discovery, *, key_prefix, render_candidate, snapshot_id=''):
         st.rerun()
     st.caption(f'Showing {min(visible, len(rows))} of {len(rows)} returned candidates. Load more makes no new requests.')
     for index, row in enumerate(rows[:visible], 1): render_candidate(index, row, key_prefix)
+
+
+def local_checksum(key):
+    """File bytes and the independent reference stay in the browser."""
+    element = 'checksum-' + hashlib.sha256(key.encode()).hexdigest()[:16]
+    with st.expander('Compare a downloaded file with a published SHA-256'):
+        st.caption('Use the checksum for this exact file and version from an independent source. '
+                   'Up to 64 MiB, processed in your browser. This comparison does not change match status.')
+        st.html("""<div id="CHECKSUM_ID">
+          <label>Downloaded file <input type="file"></label><br>
+          <label>Published SHA-256 <input type="text" autocomplete="off"></label>
+          <button type="button">Compare</button>
+          <output style="display:block;overflow-wrap:anywhere" aria-live="polite"></output>
+        </div>
+        <script>(() => {
+          const root = document.getElementById('CHECKSUM_ID');
+          const [file, reference] = root.querySelectorAll('input');
+          const output = root.querySelector('output');
+          const button = root.querySelector('button');
+          root.oninput = () => { output.textContent = ''; };
+          button.onclick = async () => {
+            const data = file.files[0];
+            const expected = reference.value.toLowerCase();
+            if (!data || !data.size || data.size > 64 * 1024 * 1024) {
+              output.textContent = 'Choose a nonempty file up to 64 MiB.';
+              return;
+            }
+            if (!/^[a-f0-9]{64}$/.test(expected)) {
+              output.textContent = 'Enter all 64 hexadecimal digits.';
+              return;
+            }
+            file.disabled = reference.disabled = button.disabled = true;
+            try {
+              const digest = await crypto.subtle.digest('SHA-256', await data.arrayBuffer());
+              const actual = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+              output.textContent = (actual === expected ? 'Checksums agree. ' : 'Checksums differ. ') + actual;
+            } catch {
+              output.textContent = 'Could not read or hash this file. Use HTTPS or localhost.';
+            } finally {
+              file.disabled = reference.disabled = button.disabled = false;
+            }
+          };
+        })();</script>""".replace('CHECKSUM_ID', element), unsafe_allow_javascript=True)

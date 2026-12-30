@@ -1,11 +1,19 @@
 # ReLink
 
-Paper-aware dataset recovery for researchers. The first feature checks a public
-URL and searches Internet Archive for a reported capture. Dataset discovery now
-searches DataCite, deduplicates candidates, and ranks them with structured evidence.
-PDF link extraction and the two-mode Streamlit UI pass runtime tests with mocked
-external services. Browser server launch requires a host terminal. See [PLAN.md](PLAN.md),
-[STATUS.md](STATUS.md), and [AGENTS.md](AGENTS.md).
+ReLink helps researchers recover a broken dataset link, find datasets in a
+paper or search by topic, name or DOI. Searches and JSON exports work without
+an account. The default sources are DataCite and Internet Archive. **Also search**
+adds Zenodo, Figshare, Harvard Dataverse, Hugging Face, GitHub or Kaggle to a
+Find action. Results include the source, match evidence and a separate access check.
+A GitHub repository may contain code alone.
+
+In the [46-link evaluation](docs/evaluation.md), 13 archived addresses returned
+file prefixes in the expected format. Two small MNIST files matched independent
+SHA-256 references in full. To compare your own download, open **Compare a
+downloaded file** below the results. The browser reads a local file of up to
+64 MiB over HTTPS or localhost. The file and checksum stay on your device.
+The comparison cannot establish who published the reference or which version a
+study used.
 
 The compact top bar has **Find datasets**, **Find papers**, and **License & source**
 tabs. Clickable examples fill real search inputs without running requests; explicit
@@ -36,24 +44,14 @@ candidates appear initially with cached Load more. The UI has an original
 navy/amber starfield, compact branding and accessible native controls. See
 [dataset sampling, privacy and evidence](docs/DATASET_AI.md).
 
-**Search history is private per signed-in account and survives browser/app restarts.**
-The sidebar reopens dated snapshots without requests, reruns searches explicitly,
-and exports/deletes/clears only that account's records. Configure native Streamlit
-OIDC with Google or Auth0 using [the login setup guide](docs/AUTH.md). Guests can
-search without disk history. Missing/expired identity never opens shared history.
-Files use `.relink/history-users/<opaque namespace>.json`, with up to 50 entries
-per account and no PDF files. Legacy `.relink/history.json` is untouched and
-requires explicit single-operator local mode; see [storage and limits](docs/HISTORY.md).
+**Guest mode is the default.** Disk history and the sign-in sidebar are off.
+An operator can explicitly set `RELINK_HISTORY_ENABLED=1` and configure
+[OIDC](docs/AUTH.md) for [private snapshots](docs/HISTORY.md). Existing files
+are retained. Shared local mode is only for a trusted single operator.
 
-Latest verification: **311 tests and 195 subtests pass**; the earlier clean-environment run passed
-95 tests. Approved live
-checks pass for both providers, actual SQuAD PDF recovery, and app health.
-See the [pass/fail/blocked results](docs/READINESS.md),
-[demonstration guide](docs/DEMO.md), and [dependency/attribution review](THIRD_PARTY_NOTICES.md).
-For real inputs with dated live outcomes, see [evaluation examples](docs/evaluation.md).
-Public source is available at [crqzyexprees/relink](https://github.com/crqzyexprees/relink).
-Visual browser acceptance, configuring the deployed-version source link and the
-remaining release checks stay open. Archive metadata does not verify dataset bytes.
+See [project status](STATUS.md), [the evaluation](docs/evaluation.md) and
+[third-party notices](THIRD_PARTY_NOTICES.md). The deployed version must link
+to its own corresponding source using `RELINK_SOURCE_URL`.
 
 Hosting recommendation and demo configuration: [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 The implemented 30-paper Gemini ranking/Load more design is documented in
@@ -360,8 +358,10 @@ Browser appearance has not been visually verified in this session.
   including errors or partial results. This is not a dataset download. Reports
   contain input metadata and selected context, never the uploaded PDF bytes.
 
-Extraction is local and in memory, with a 10 MiB upload limit, 100 pages, one
-million extracted text characters, and 250 unique links. Text URLs and hyperlink
+The app parses PDFs in a separate process with a 20-second deadline and a
+1 GiB address space limit on Linux. This limits hangs and memory use. The worker
+still has the host user's filesystem permissions. Limits are 10 MiB, 200 pages,
+one million text characters, 250 unique URLs and ten occurrences per URL. Text URLs and hyperlink
 annotations are combined with page/context evidence. Line-wrapped links may be
 joined heuristically and are explicitly flagged for review. Password-protected,
 malformed, oversized, and scanned PDFs produce clear errors/limitations. Readable

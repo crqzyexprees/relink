@@ -1,4 +1,4 @@
-# Hosting the current ReLink demo
+# Hosting ReLink
 
 Recommendation: Streamlit Community Cloud fits the existing Python app, app.py
 entry point and requirements.txt. Vercel would need a separately tested hosting
@@ -10,7 +10,14 @@ Sources reviewed 2026-10-25: [Streamlit deployment](https://docs.streamlit.io/de
 [cloud secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management),
 [Vercel WebSockets and persistent state](https://vercel.com/docs/functions/websockets).
 
-## Current deployment handoff
+## Guest deployment
+
+Keep `RELINK_HISTORY_ENABLED = "0"` above any TOML tables. Existing Cloud settings
+can override the local default. Guest searches and JSON exports require no OIDC
+configuration. The 2026-12-30 hosted checks exercised the previous release,
+including the login sidebar. See [status](../STATUS.md) for results.
+
+## Previous deployment handoff
 
 Owner supplied hosted address: **https://relink.streamlit.app/**.
 The owner subsequently confirmed in their browser that the app page loads and

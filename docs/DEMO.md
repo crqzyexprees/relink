@@ -1,9 +1,13 @@
 # ReLink demonstration guide
 
-Real tested inputs and their observed outcomes are in
-[evaluation.md](evaluation.md). Start with the historical MNIST file URL (observed
-404 plus an Archive candidate), then use an Iris DOI for DataCite. Keep failures
-and working-URL controls labeled as such.
+See [the dated evaluation](evaluation.md) for all inputs. In **Recover URL**,
+try `http://yann.lecun.com/exdb/mnist/t10k-labels-idx1-ubyte.gz` and press
+**Find**. Inspect the checked address, access type and match evidence. Compare
+the result with **Missing MNIST link**, which returned HTML during evaluation.
+For a case with no accepted lead, try
+`https://people.eecs.berkeley.edu/~taesung_park/CycleGAN/datasets/cityscapes.zip`.
+Inspect source errors before interpreting an empty result. **Download evidence
+report** records the current run. Current results may differ from the benchmark.
 
 ## Before presenting
 
@@ -26,14 +30,6 @@ part of paper/PDF dataset lookup, with no separate toggle. The existing readines
 script above checks independent URL/PDF/providers; it does not test Gemini. Use
 the paper walkthrough below for a fresh model preflight. Never show secrets.toml
 or the key during a screen recording.
-
-For saved-history demonstrations, configure native OIDC using [AUTH.md](AUTH.md)
-and open `http://localhost:8501` to match the registered callback. Default history
-is private and unavailable to guests. Test Alice/Bob accounts separately, close
-other tabs when logging out, and never show auth secrets. Legacy shared local
-history is not migrated automatically. A trusted single-operator desktop can
-explicitly use `RELINK_HISTORY_MODE=local`; never use that mode for shared/public
-hosting or describe it as private per-account history.
 
 The diagnostic uses real requests, downloads the public SQuAD paper to a temporary
 file if possible, extracts a real link, and runs recovery. It prints PASS/FAIL/BLOCKED

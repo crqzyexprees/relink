@@ -72,13 +72,13 @@ def extract_text_links(text: str, *, page: int = 1) -> list[ExtractedLink]:
             url = str(validate_url(raw))
         except UnsafeURLError:
             continue
-        context = ' '.join(joined[max(0, match.start() - 160):match.end() + 160].split())
+        context = ' '.join(joined[max(0, match.start() - 160):min(match.end() + 160, match.start() + 400)].split())
         links.setdefault(url, []).append(LinkOccurrence(page, context, 'text', joined != text and raw not in text))
     return [ExtractedLink(url, tuple(occurrences)) for url, occurrences in links.items()]
 
 
 def extract_pdf_links(content: bytes, *, max_bytes: int = MAX_PDF_BYTES,
-                      max_pages: int = 100, max_links: int = 250,
+                      max_pages: int = 200, max_links: int = 250,
                       max_text_chars: int = 1_000_000) -> PDFExtraction:
     if not isinstance(content, bytes) or not content:
         raise PDFExtractionError('The PDF is empty. Choose a readable research paper.')
@@ -105,6 +105,11 @@ def extract_pdf_links(content: bytes, *, max_bytes: int = MAX_PDF_BYTES,
                 warnings.append(message)
             return
         occurrences = links.setdefault(url, [])
+        if len(occurrences) >= 10:
+            message = 'Only the first ten occurrences per URL are retained.'
+            if message not in warnings:
+                warnings.append(message)
+            return
         if occurrence not in occurrences:
             occurrences.append(occurrence)
 
@@ -117,7 +122,7 @@ def extract_pdf_links(content: bytes, *, max_bytes: int = MAX_PDF_BYTES,
             if not document.page_count:
                 raise PDFExtractionError('The PDF has no pages.')
             title = document.metadata.get('title')
-            title = title.strip() if isinstance(title, str) and title.strip() else None
+            title = title.strip()[:1000] if isinstance(title, str) and title.strip() else None
             for page_number, pdf_page in enumerate(document, 1):
                 text = pdf_page.get_text('text', sort=True)
                 text_chars += len(text)

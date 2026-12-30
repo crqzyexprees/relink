@@ -65,11 +65,15 @@ class AuthConfigurationTests(AppTestBase):
         self.assertFalse(login.called)
         self.assertFalse(any(e.label == 'Sign-in setup details' for e in self.app.expander))
 
-    def test_disabled_history_points_to_the_top_level_setting(self):
+    def test_guest_default_hides_history_and_login_even_with_auth_settings(self):
         self.app.secrets['auth'] = fixture_auth()
-        with patch.dict(os.environ, {'RELINK_HISTORY_ENABLED': '0'}):
-            self.app.run()
-        text = '\n'.join(c.value for c in self.app.caption)
-        self.assertIn('RELINK_HISTORY_ENABLED = "1"', text)
-        self.assertIn('above [auth]', text)
-        self.assertTrue(any(b.key == 'history_login' for b in self.app.button))
+        for setting in (None, '0'):
+            with patch.dict(os.environ):
+                if setting is None:
+                    os.environ.pop('RELINK_HISTORY_ENABLED', None)
+                else:
+                    os.environ['RELINK_HISTORY_ENABLED'] = setting
+                self.app.run()
+                self.assertFalse(self.app.exception)
+                self.assertFalse(any(b.key == 'history_login' for b in self.app.button))
+                self.assertFalse(any(h.value == 'Search history' for h in self.app.header))

@@ -9,7 +9,8 @@ from urllib.parse import quote
 
 import streamlit as st
 
-from relink.extraction import PDFExtractionError, extract_pdf_links
+from relink.pdf_worker import read_paper
+from relink.extraction import PDFExtractionError
 from relink.identifiers import normalize_doi
 from relink.models import AccessStatus, MatchStatus, SearchQuery
 from relink.paper_models import Paper
@@ -22,7 +23,7 @@ from relink.exports import json_download
 from relink.history_ui import record_search, render_history
 from relink.paper_ui import render_paper_workspace
 from relink.workflow import public_link, query_from_input, report_json, run_recovery, paper_dataset_report
-from relink.dataset_ui import render_options
+from relink.dataset_ui import local_checksum, render_options, repository_choices
 
 
 from relink.theme import STYLE
@@ -52,7 +53,7 @@ def _link(label, value, key_prefix='dataset'):
 
 def _pdf_input():
     upload = st.file_uploader('Research paper', type=['pdf'], key='paper_upload',
-                              help='PDF only · up to 10 MB and 100 pages. No OCR.')
+                              help='PDF only · up to 10 MB and 200 pages. No OCR.')
     if upload is None:
         st.session_state.pop('_pdf_fingerprint', None)
         st.session_state.pop('_pdf_extraction', None)
@@ -67,7 +68,7 @@ def _pdf_input():
         st.session_state['_pdf_fingerprint'] = fingerprint
         try:
             with st.spinner('Extracting links from the PDF…'):
-                st.session_state['_pdf_extraction'] = extract_pdf_links(content)
+                st.session_state['_pdf_extraction'] = read_paper(content)
             st.session_state.pop('_pdf_error', None)
         except PDFExtractionError as exc:
             st.session_state['_pdf_error'] = str(exc)
@@ -190,6 +191,10 @@ def _render_candidate(index, ranked, key_prefix='dataset'):
             st.warning('Different version')
         else:
             st.info('Unverified candidate')
+        for signal in ranked.explanation:
+            if signal.signal == 'requested_version':
+                st.warning('Paper and repository versions differ. Check the release before using this candidate.')
+                st.text('Paper · ' + ' '.join(signal.query_values) + ' / record · ' + ' '.join(signal.candidate_values))
         _render_access_check(ranked.access, index, key_prefix)
         location = candidate.url or candidate.archived_url
         if location:
@@ -207,12 +212,15 @@ def _render_candidate(index, ranked, key_prefix='dataset'):
             except ValueError:
                 timestamp = candidate.capture_timestamp
             st.text('Archived: ' + timestamp)
+        if candidate.version:
+            st.text('Reported version: ' + candidate.version)
         if candidate.year is not None:
             st.text(f'Published: {candidate.year}')
         if candidate.retrieved_at:
             st.text('Metadata retrieved: ' + candidate.retrieved_at)
         st.text('Source evidence: ' + candidate.verification_status.replace('_', ' '))
-        st.text(candidate.limitation)
+        if not ranked.access or ranked.access.status == AccessStatus.NOT_CHECKED:
+            st.text(candidate.limitation)
         signal_labels = {'url': 'Matching original URL', 'doi': 'Matching DOI',
                          'filename': 'Matching filename', 'title': 'Matching title words',
                          'author': 'Matching author words', 'institution': 'Matching institution words',
@@ -271,6 +279,7 @@ def _render_report(report, key_prefix='dataset'):
             for warning in provider.warnings:
                 st.text(warning)
     render_options(report.discovery, key_prefix=key_prefix, render_candidate=_render_candidate, snapshot_id=report.generated_at)
+    local_checksum(key_prefix + report.generated_at)
     try:
         exported = report_json(report)
     except (TypeError, ValueError):
@@ -362,7 +371,8 @@ def _render_dataset_workspace():
             if mode == 'Recover URL':
                 examples[1].button('Missing MNIST link', key='dataset_example_mnist', on_click=_dataset_example,
                     args=('Recover URL', 'http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz'), width='stretch')
-        signature = (mode, url, context, source_context.get('document_sha256'), source_context.get('filename'))
+        repositories = repository_choices('dataset_repositories')
+        signature = (mode, url, context, repositories, source_context.get('document_sha256'), source_context.get('filename'))
         if signature != st.session_state.get('_input_signature'):
             _clear_report()
             st.session_state['_input_signature'] = signature
@@ -372,7 +382,7 @@ def _render_dataset_workspace():
             st.info('Gemini access must be configured to identify dataset names in a PDF without web links.')
         recover = st.button('Find', type='primary', disabled=not bool(url or can_identify or (mode == 'Search datasets' and context)), width='stretch')
         if mode == 'Analyze PDF':
-            st.caption('On Find, Gemini identifies dataset names from text excerpts and DataCite searches those names. '
+            st.caption('On Find, Gemini identifies dataset names. Selected repositories receive names and link keywords. '
                        'Excerpts are sent to Google; use public, nonconfidential papers. PDF files stay in this session.')
         else:
             st.caption('Paste a link and click Find; no description is required.' if mode == 'Recover URL' else
@@ -381,15 +391,14 @@ def _render_dataset_workspace():
                    'to Google for relevance ranking. At most three files are sampled, 64 KiB each; use nonconfidential data. '
                    'Metadata and samples do not verify the original dataset. Load more makes no new requests.')
     with overview, st.container(key='evidence_panel'):
-        st.subheader('Mission briefing')
-        st.markdown('**Internet Archive**')
-        st.caption('Look for reported captures of the original address.')
-        st.markdown('**DataCite**')
-        st.caption('Discover dataset records, repository locations, and DOIs.')
-        st.markdown('**Gemini + source evidence**')
-        st.caption('Compare metadata and tiny table samples. Exact identity and version evidence stay authoritative.')
-        st.markdown('**Inspect before you trust**')
-        st.caption('Compare source records, ranking signals, and verification limits.')
+        st.subheader('How to read results')
+        st.markdown('**Access**')
+        st.caption('A file, a web page and an unavailable address have separate labels.')
+        st.markdown('**Match**')
+        st.caption('Check the DOI, version and filename against the paper.')
+        st.markdown('**Relevance**')
+        st.caption('Points show which details agree. Gemini can rank leads using metadata and small table samples.')
+        st.caption('DataCite searches dataset records. Internet Archive checks submitted URLs.')
     if recover:
         action_scope = current_access().scope
         _clear_report()
@@ -398,18 +407,19 @@ def _render_dataset_workspace():
                 if mode == 'Search datasets':
                     doi = normalize_doi(context)
                     query = SearchQuery(doi=doi) if doi else SearchQuery(description=' '.join(context.split()))
+                    query = replace(query, repositories=repositories)
                     report = run_recovery(query, input_context=source_context, on_progress=activity.write, settings=settings)
                 elif url:
-                    query = query_from_input(url, context)
+                    query = replace(query_from_input(url, context), repositories=repositories)
                     report = run_recovery(query, input_context=source_context, on_progress=activity.write,
                                           settings=settings if mode == 'Recover URL' else None)
                 else:
                     report = None
                 lookup = None
                 if mode == 'Analyze PDF' and extracted is not None:
-                    activity.write('Gemini is identifying dataset mentions; DataCite will search supported names')
+                    activity.write('Identifying dataset mentions and searching selected repositories')
                     lookup = lookup_uploaded_datasets(extracted, paper_id='uploaded-pdf:' + source_context['document_sha256'],
-                                                     settings=settings, initial=report.discovery if report else None)
+                                                     settings=settings, repositories=repositories, initial=report.discovery if report else None)
                     if report is not None:
                         report = replace(report, identification=lookup.identification, named_searches=lookup.named_searches,
                                          discovery=lookup.combined or report.discovery)

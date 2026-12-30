@@ -1,6 +1,55 @@
 # ReLink status
 
-Updated: 2026-12-28 local time (2026-12-29 UTC).
+Updated 2026-12-30 UTC. Earlier dated sections below describe historical builds.
+
+## Standalone roadmap and M6
+
+- Final offline suite passed, 333 tests and 195 subtests, with no skips.
+  Compilation, pip check and git diff whitespace checks passed.
+- The owner approved the standalone roadmap and deprioritized login. The default
+  is guest search with JSON export. History and login require explicit enablement.
+  Existing OIDC and local files remain untouched. Set RELINK_HISTORY_ENABLED=0
+  on a deployment that previously opted in to history.
+- M6 ran against 46 distinct HTTP 404 file links. See [evaluation](docs/evaluation.md)
+  for selection, citations, per-case judgments, failures and repeat commands.
+  Of 21 Archive leads, 13 served matching file signatures, seven timed out and
+  one returned HTML. The two small MNIST label files matched independent SHA-256
+  references. The remaining identities are unresolved.
+- The first run recorded 24 DataCite timeouts. Five out of five timeout cases
+  retested with the longer budget completed with empty results. Standalone
+  DOI searches now fall back to a checked single record after timeout or server
+  errors. No retry on 429. Other DataCite reads allow 25 seconds.
+- Six optional repositories use up to four concurrent requests across providers.
+  On a public Iris probe Zenodo, Figshare, Hugging Face, GitHub and Kaggle each
+  returned five leads. Harvard Dataverse returned HTTP 429. Its success response
+  has fixture coverage only. Keyword relevance varied, including unrelated
+  GitHub results. The 46-case baseline excludes these optional sources.
+- Paper names reuse results across versions. Quota and authentication errors
+  suppress a second Gemini call. The app compares sampled column labels with
+  source pages locally, highlights version conflicts, and checks a local file
+  against a supplied SHA-256 in the browser. Five additional file signatures
+  inform access checks. Only advertised CSV/TSV files are sampled for ranking.
+- Both PDF paths use a disposable process with a 20-second deadline, 200-page
+  limit and Linux memory cap. The worker limits hangs but shares filesystem
+  permissions with the host. OCR remains unavailable. A 120-page fixture checks
+  extraction from the last page.
+- Firefox on localhost passed layout checks from 320 to 1688 px. The MNIST
+  training image replay showed a web page, the downloaded JSON parsed, and the
+  browser comparison matched a known SHA-256 test vector. The local Iris search
+  returned a ranked record. The local SQuAD upload extracted three links from
+  ten pages. Gemini identification returned HTTP 503 twice. Independent URL
+  recovery and relevance ranking still produced a report. Firefox retained
+  the earlier UI module during final text edits, so the final labels and
+  repository selection behavior have automated coverage only.
+- Existing hosted build only, tested as a guest after waking the app. MNIST
+  returned a partial result with HTML correctly labeled and a readable JSON
+  export. Iris timed out. The public SQuAD PDF returned partial identification.
+  Paper search returned results. The selected paper had no advertised PDF,
+  empty related metadata and a timeout in named search. No recovery inferred.
+- The main commit 4c07c42 source page returned HTTP 200. No release was
+  published. Before deployment verify the new release source, update the
+  configured link, disable any prior history opt-in for guest-only hosting and
+  repeat hosted checks. Next evaluate optional source precision separately.
 
 ## Project identity — 2026-12-28
 

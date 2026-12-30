@@ -1,3 +1,79 @@
+# Broken dataset links, 30 December 2026
+
+ReLink checked **46 distinct file URLs across 21 loader or manifest names** between
+20:38 and 20:43 UTC. All 46 returned HTTP 404, including after any redirects.
+The unit is a URL. Multiple splits can come from one dataset or host.
+
+| Outcome | Cases | Share of all 46 |
+| --- | ---: | ---: |
+| Candidate with the requested URL and capture time | 21 | 45.7% |
+| Reachable file prefix with the expected format | 13 | 28.3% |
+| Full file matched an independent SHA-256 in a separate check | 2 | 4.3% |
+| Web page at an expected file address | 1 | 2.2% |
+| Capture check timed out | 7 | 15.2% |
+| No candidate, both sources completed | 12 | 26.1% |
+| No candidate, at least one source failed | 13 | 28.3% |
+
+The 21 leads include all file, web page and replay timeout cases. Mean search time was 13.74 seconds per URL,
+median 16.07 seconds. These figures cover the default DataCite and Internet
+Archive paths with Gemini off, before extending the DataCite timeout from 15
+seconds for keyword and URL searches. The six optional repositories were excluded.
+
+**What can we call recovered?** Two files have positive byte-level identification,
+a lower bound of 2/46. Both were MNIST label splits. Only those two had full
+hash checks, so an overall identification accuracy or false-positive rate for
+the other files cannot be estimated. Treating every likely match as a usable file
+would give at least one false lead among 21 (4.8%). The access check correctly
+flagged that case as HTML. No automatic exact matches were claimed.
+
+## Selection and reproduction
+
+We screened public file URLs in [torchtext v0.10.0](https://github.com/pytorch/text/tree/v0.10.0/torchtext/datasets),
+[torchvision v0.8.2](https://github.com/pytorch/vision/tree/v0.8.2/torchvision/datasets)
+and [TensorFlow Datasets v3.2.1](https://github.com/tensorflow/datasets/tree/v3.2.1/tensorflow_datasets/url_checksums).
+Older machine learning loaders provide concrete historical paths and expected formats.
+We included additional splits from affected manifests and excluded status JSON,
+timeouts, DNS errors, restrictions and working redirects from the 404 cohort.
+This convenience sample overrepresents older machine learning archives.
+
+The [input manifest](readiness/broken-links.tsv) gives each URL and its source.
+The [observations](readiness/broken-links.jsonl) preserve UTC times, original HTTP
+outcomes, independent provider results, candidate URLs, evidence and access checks.
+Line numbers correspond across both files. Cases 1–8 ran serially, then up to three
+cases ran concurrently. To repeat serially on a network-enabled host, run
+`.venv/bin/python -m scripts.benchmark > /tmp/relink-benchmark.jsonl`.
+The current app uses revised timeouts. Services and available captures can change.
+
+For related research, see the [CoNLL chunking task](https://aclanthology.org/W00-0726/),
+[ARC](https://arxiv.org/abs/1803.05457), [BigEarthNet](https://arxiv.org/abs/1902.06148)
+and [CycleGAN](https://arxiv.org/abs/1703.10593). The manifest identifies the actual
+file-link sources.
+
+## Manual review by case number
+
+- **1–4, 8, 14, 17, 20, 30, 31, 41** returned gzip, tar or ZIP signatures consistent
+  with the intended file. The capture URLs target the right paths. Payload identity
+  and completeness remain unresolved.
+- **7 and 9** returned the expected MNIST label files. At 20:44:03 and 20:44:04 UTC
+  the complete 28,881-byte training and 4,542-byte test files matched
+  [TensorFlow's independent checksums](https://github.com/tensorflow/datasets/blob/v3.2.1/tensorflow_datasets/url_checksums/mnist.txt).
+  The observed SHA-256 values were
+  `3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c`
+  and `f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6`.
+  Repeat with `.venv/bin/python -m scripts.check_mnist_labels`. This explicit check
+  reads at most 64 KiB per file in memory. It does not establish study usage.
+- **6** is the MNIST training images address. The replay served a web page,
+  so this capture cannot be presented as a recovered image file.
+- **5, 16, 18, 24, 26, 32, 43** point to the requested paths but timed out on replay.
+- **10–13, 15, 19, 21–23, 25, 27–29, 33–40, 42, 44–46** have no accepted lead.
+  Case 13 had an invalid Archive response. Twelve others had incomplete DataCite
+  coverage. The remaining twelve were empty on both services.
+
+DataCite timed out on 24/46 original searches. A [separate retest](readiness/datacite-recheck.jsonl)
+with 25 seconds for reads got five completed empty searches on the first five timeouts.
+The Iris control received HTTP 500 on list search. Its separate single DOI endpoint
+returned a dataset record. Results above preserve the original run.
+
 # Real examples to try in ReLink
 
 Live check started **2026-10-25 00:16:35 UTC** (October 24 in America/New_York).

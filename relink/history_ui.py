@@ -107,7 +107,8 @@ def _search_again(entry_id, expected_scope):
     elif entry.kind == 'papers':
         result = search_papers(entry.request['topic'], settings=gemini_config.load_gemini_settings())
     else:
-        result = lookup_paper_datasets(restore_paper(entry), settings=gemini_config.load_gemini_settings())
+        result = lookup_paper_datasets(restore_paper(entry), settings=gemini_config.load_gemini_settings(),
+                                       repositories=tuple(entry.request.get('repositories', ())))
     # Identity/expiry may have changed during the remote lookup. Do not expose
     # the old account's result or save it into a newly selected account.
     store = authorized_store(expected_scope)
@@ -120,6 +121,8 @@ def _search_again(entry_id, expected_scope):
 
 
 def render_history(render_report):
+    if not history_enabled():
+        return
     with st.sidebar:
         st.header('Search history')
         access = current_access()
@@ -152,9 +155,6 @@ def render_history(render_report):
                                    'Only setting names are shown here; never share secret values.')
         if not access.enabled:
             st.caption(access.detail)
-            if access.mode == 'oidc' and not history_enabled():
-                st.caption('To enable private history, set RELINK_HISTORY_ENABLED = "1" above [auth] '
-                           'in the deployed app Secrets settings, then reboot. Keep RELINK_HISTORY_MODE = "oidc".')
             return
         st.caption(access.detail + ' PDF files are not saved.')
         store = store_for_access(access)

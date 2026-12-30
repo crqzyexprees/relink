@@ -14,6 +14,7 @@ class DatasetPreview:
     truncated: bool = False
     response_metadata: dict = field(default_factory=dict)
     candidate_id: str = ''
+    column_pages: dict | None = None
 
 
 @dataclass(frozen=True)
