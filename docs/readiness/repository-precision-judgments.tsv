@@ -1,0 +1,653 @@
+case	dataset	source	rank	judgment	title	url
+1	conll2000chunking	Zenodo	1	unrelated	Text files from Gutenberg database	https://zenodo.org/records/3360392
+1	conll2000chunking	Zenodo	2	unrelated	"Train and test data for ""Cut-Detector: A Tool for Automated Temporal Analysis of Late Cytokinetic Events"""	https://zenodo.org/records/21528406
+1	conll2000chunking	Zenodo	3	unrelated	The raw data recorded by the WIOBSS on 22 and 23 July 2009	https://zenodo.org/records/5036633
+1	conll2000chunking	Zenodo	4	unrelated	MAASive - Platform Company Data: Services, products, supply chains, simulations - TXT	https://zenodo.org/records/25016128
+1	conll2000chunking	Zenodo	5	unrelated	Files and splits for pre-training OneProt	https://zenodo.org/records/15429594
+1	conll2000chunking	Figshare	1	unrelated	<p>Access guide: uncertainty, calibration, and decision-curve results.</p>	https://plos.figshare.com/articles/dataset/_p_Access_guide_uncertainty_calibration_and_decision-curve_results_p_/35532516
+1	conll2000chunking	Figshare	2	unrelated	MP-20-Charge	https://figshare.com/articles/dataset/MP-20-Charge/30406261
+1	conll2000chunking	Figshare	3	unrelated	OC_ResUNet_Supporting_Data	https://figshare.com/articles/dataset/OC_ResUNet_Supporting_Data/35479117
+1	conll2000chunking	Figshare	4	unrelated	"Data for ""Amorphous Ni₀.₇₅Fe₀.₂₅O: melt-quench AIMD configurations, DFT+U/Bader oxidation-state analyses, ΔSCF O 1s core-level shifts, and a MACE interatomic po"	https://figshare.com/articles/dataset/Amorphous_Ni_Fe_O_melt-quench_AIMD_configurations_DFT_U_Bader_oxidation-state_analyses_SCF_O_1s_core-level_shifts_and_a_MACE_interatomic_potential/33075551
+1	conll2000chunking	Figshare	5	unrelated	<b>Global antibiotic pollution poses high anti</b><b>microbial</b><b> resistance risks in rivers despite control policies</b>	https://figshare.com/articles/dataset/_b_Global_antibiotic_pollution_poses_high_anti_b_b_microbial_b_b_resistance_risks_in_rivers_despite_control_policies_b_/34921503
+1	conll2000chunking	Hugging Face	1	unrelated	nuprl-staging/AgentPack-train_py_exclude_md_and_txt	https://huggingface.co/datasets/nuprl-staging/AgentPack-train_py_exclude_md_and_txt
+1	conll2000chunking	Hugging Face	2	unrelated	Gergerok/Gergerok-train.txt	https://huggingface.co/datasets/Gergerok/Gergerok-train.txt
+1	conll2000chunking	Hugging Face	3	unrelated	Trelis/latent-space-train-from-txt	https://huggingface.co/datasets/Trelis/latent-space-train-from-txt
+1	conll2000chunking	GitHub	1	unrelated	KyleBrian/Chatbot-Machine-with-machine-learning	https://github.com/KyleBrian/Chatbot-Machine-with-machine-learning
+1	conll2000chunking	GitHub	2	unrelated	maxmoundas/NanoGPT	https://github.com/maxmoundas/NanoGPT
+1	conll2000chunking	GitHub	3	unrelated	wrzdylan/markov_training	https://github.com/wrzdylan/markov_training
+1	conll2000chunking	GitHub	4	unrelated	QQ767172261/Using-YOLOv8-training-drone-detection-dataset-10158-txt-format-small-target-detection-txt-tag-name-U	https://github.com/QQ767172261/Using-YOLOv8-training-drone-detection-dataset-10158-txt-format-small-target-detection-txt-tag-name-U
+1	conll2000chunking	GitHub	5	unrelated	xzessmedia/YoloDatasetProcessor	https://github.com/xzessmedia/YoloDatasetProcessor
+1	conll2000chunking	Kaggle	1	unrelated	NSL-KDD	https://www.kaggle.com/datasets/hassan06/nslkdd
+1	conll2000chunking	Kaggle	2	unrelated	Drone Dataset (UAV)	https://www.kaggle.com/datasets/dasmehdixtr/drone-dataset-uav
+1	conll2000chunking	Kaggle	3	unrelated	Traffic Signs Dataset in YOLO format	https://www.kaggle.com/datasets/valentynsichkar/traffic-signs-dataset-in-yolo-format
+1	conll2000chunking	Kaggle	4	unrelated	GRAPE Leaf Diseases	https://www.kaggle.com/datasets/yusufmurtaza01/grape-leaf-diseases
+1	conll2000chunking	Kaggle	5	unrelated	Traffic Violation Detection Dataset	https://www.kaggle.com/datasets/guisahanes/traffic-violation-detection-dataset
+2	conll2000chunking	Zenodo	1	unrelated	test/txt/lll	https://zenodo.org/records/7948678
+2	conll2000chunking	Zenodo	2	unrelated	Text files from Gutenberg database	https://zenodo.org/records/3360392
+2	conll2000chunking	Zenodo	3	unrelated	Cyclic stability test data	https://zenodo.org/records/25716346
+2	conll2000chunking	Zenodo	4	unrelated	MAASive - Platform Company Data: Services, products, supply chains, simulations - TXT	https://zenodo.org/records/25016128
+2	conll2000chunking	Zenodo	5	unrelated	testing dataset	https://zenodo.org/records/11062820
+2	conll2000chunking	Figshare	1	unrelated	MP-20-Charge	https://figshare.com/articles/dataset/MP-20-Charge/30406261
+2	conll2000chunking	Figshare	2	unrelated	Chromobotia macracanthus and Botia kubotai genome project	https://figshare.com/articles/dataset/Chromobotia_macracanthus_and_Botia_kubotai_genome_project/35275432
+2	conll2000chunking	Figshare	3	unrelated	Can an Oracle Beat the NBA Betting Market?	https://figshare.com/articles/dataset/Can_an_Oracle_Beat_the_NBA_Betting_Market_/35489353
+2	conll2000chunking	Figshare	4	unrelated	Replication package for manuscript JTPO-D-26-02258 (confidential peer-review copy)	https://figshare.com/articles/dataset/Replication_package_for_manuscript_JTPO-D-26-02258_confidential_peer-review_copy_/34938199
+2	conll2000chunking	Figshare	5	unrelated	"Supporting information for ""Fast and Reliable Continuous Two-Dimensional Swelling Measurements for the Characterization of Network–Solvent Interactions in Silic"	https://data.dtu.dk/articles/dataset/Supporting_information_for_Fast_and_Reliable_Continuous_Two-Dimensional_Swelling_Measurements_for_the_Characterization_of_Network_Solvent_Interactions_in_Silicone_Elastomers_/32133556
+2	conll2000chunking	Hugging Face	1	unrelated	lhoestq/test_zip_txt	https://huggingface.co/datasets/lhoestq/test_zip_txt
+2	conll2000chunking	Hugging Face	2	unrelated	savan14/llava_rad_img_txt_test_data	https://huggingface.co/datasets/savan14/llava_rad_img_txt_test_data
+2	conll2000chunking	Hugging Face	3	unrelated	AminBH/ptb-test-raw.txt	https://huggingface.co/datasets/AminBH/ptb-test-raw.txt
+2	conll2000chunking	Hugging Face	4	unrelated	Intercept-Intelligence/TXT-Analyser-Test	https://huggingface.co/datasets/Intercept-Intelligence/TXT-Analyser-Test
+2	conll2000chunking	Hugging Face	5	unrelated	semran1/txt360-test-sample	https://huggingface.co/datasets/semran1/txt360-test-sample
+2	conll2000chunking	GitHub	1	unrelated	sleepinyourhat/quora-duplicate-questions-util	https://github.com/sleepinyourhat/quora-duplicate-questions-util
+2	conll2000chunking	GitHub	2	unrelated	halimb/MNIST-txt	https://github.com/halimb/MNIST-txt
+2	conll2000chunking	GitHub	3	unrelated	akshaikp88860-collab/File-Operations-Test-Dataset	https://github.com/akshaikp88860-collab/File-Operations-Test-Dataset
+2	conll2000chunking	GitHub	4	unrelated	YunfeiMaSophie/Support-Vector-Machines-and-Spam-Classifier	https://github.com/YunfeiMaSophie/Support-Vector-Machines-and-Spam-Classifier
+2	conll2000chunking	GitHub	5	unrelated	DenisKOMAROV/Converter-txt-to-csv	https://github.com/DenisKOMAROV/Converter-txt-to-csv
+2	conll2000chunking	Kaggle	1	unrelated	NSL-KDD	https://www.kaggle.com/datasets/hassan06/nslkdd
+2	conll2000chunking	Kaggle	2	unrelated	Traffic Signs Dataset in YOLO format	https://www.kaggle.com/datasets/valentynsichkar/traffic-signs-dataset-in-yolo-format
+2	conll2000chunking	Kaggle	3	unrelated	African Wildlife	https://www.kaggle.com/datasets/biancaferreira/african-wildlife
+2	conll2000chunking	Kaggle	4	unrelated	Car Number Plate Dataset (YOLO Format)	https://www.kaggle.com/datasets/sujaymann/car-number-plate-dataset-yolo-format
+2	conll2000chunking	Kaggle	5	unrelated	RDD 2022	https://www.kaggle.com/datasets/aliabdelmenam/rdd-2022
+3	caltech	Zenodo	1	unrelated	IO Islamic 101. Nusakh-i-Jahânârâ, General History of the World from the Oldest Times	https://zenodo.org/records/3565477
+3	caltech	Zenodo	2	unrelated	10-1	https://zenodo.org/records/10323805
+3	caltech	Zenodo	3	unrelated	Libro 101 · Guanábana que sí paga — D1: Magnitudes maestras verificadas	https://zenodo.org/records/24528413
+3	caltech	Zenodo	4	unrelated	Book 101 · Soursop That Actually Pays — D3: National Figures and Fruit Destinations	https://zenodo.org/records/24809525
+3	caltech	Zenodo	5	unrelated	Libro 101 · Guanábana que sí paga — D3: Cifras nacionales y destinos de la fruta	https://zenodo.org/records/24528420
+3	caltech	Kaggle	1	same_dataset	101_ObjectCategories	https://www.kaggle.com/datasets/gregory159730/101-objectcategories
+3	caltech	Kaggle	2	same_dataset	101_ObjectCategories	https://www.kaggle.com/datasets/faseman12/101-objectcategories
+3	caltech	Kaggle	3	same_dataset	101_ObjectCategories	https://www.kaggle.com/datasets/bryceyu/101-objectcategories
+4	caltech	Zenodo	1	unrelated	zbMATHOpenRec: A Gold Standard Dataset for Recommending Scientific Documents with Mathematical Content	https://zenodo.org/records/10432917
+4	caltech	Zenodo	2	unrelated	UruDendro2, a public dataset of 53 cross-section images and manual annual ring delineations of Pinus taeda L.	https://zenodo.org/records/15652452
+4	caltech	Zenodo	3	unrelated	UruDendro3a, a public dataset of 9 cross-section images and manual annual ring delineations of Gleditsia triachantos L.	https://zenodo.org/records/15652668
+4	caltech	Zenodo	4	unrelated	annotations	https://zenodo.org/records/5165712
+4	caltech	Zenodo	5	unrelated	Anti-inflammatory compounds in probiotic yeast revealed by untargeted metabolomics	https://zenodo.org/records/7274264
+4	caltech	Figshare	1	unrelated	<p>Stages of corpus familiarisation, annotation, and example selection.</p>	https://plos.figshare.com/articles/dataset/_p_Stages_of_corpus_familiarisation_annotation_and_example_selection_p_/35533437
+4	caltech	Figshare	2	unrelated	<p>Annotation workbook and category definitions.</p>	https://plos.figshare.com/articles/dataset/_p_Annotation_workbook_and_category_definitions_p_/35533428
+4	caltech	Figshare	3	unrelated	<p>Hyperparameter search space and selected optimal configurations of circIRESMap.</p>	https://plos.figshare.com/articles/dataset/_p_Hyperparameter_search_space_and_selected_optimal_configurations_of_circIRESMap_p_/35532996
+4	caltech	Figshare	4	unrelated	<p>Performance of circIRESMap on the independent test set, stratified by the provenance of the IRES annotations.</p>	https://plos.figshare.com/articles/dataset/_p_Performance_of_circIRESMap_on_the_independent_test_set_stratified_by_the_provenance_of_the_IRES_annotations_p_/35532993
+4	caltech	Figshare	5	unrelated	<p>Endpoint localization accuracy of circIRESMap in the independent test set.</p>	https://plos.figshare.com/articles/dataset/_p_Endpoint_localization_accuracy_of_circIRESMap_in_the_independent_test_set_p_/35532990
+4	caltech	Hugging Face	1	unrelated	yujiazeng/finedex-annotations	https://huggingface.co/datasets/yujiazeng/finedex-annotations
+4	caltech	Hugging Face	2	unrelated	prj-beatrice/japanese-hubert-base-phoneme-ctc-v6-training-annotations	https://huggingface.co/datasets/prj-beatrice/japanese-hubert-base-phoneme-ctc-v6-training-annotations
+4	caltech	Hugging Face	3	unrelated	jablonkagroup/corral-hypothesis-falsification-annotations	https://huggingface.co/datasets/jablonkagroup/corral-hypothesis-falsification-annotations
+4	caltech	Hugging Face	4	unrelated	jablonkagroup/corral-epistemic-agent-annotations	https://huggingface.co/datasets/jablonkagroup/corral-epistemic-agent-annotations
+4	caltech	Hugging Face	5	unrelated	jablonkagroup/corral-mini-annotations	https://huggingface.co/datasets/jablonkagroup/corral-mini-annotations
+4	caltech	GitHub	1	unrelated	chrieke/awesome-satellite-imagery-datasets	https://github.com/chrieke/awesome-satellite-imagery-datasets
+4	caltech	GitHub	2	unrelated	VisDrone/VisDrone-Dataset	https://github.com/VisDrone/VisDrone-Dataset
+4	caltech	GitHub	3	unrelated	pedropro/TACO	https://github.com/pedropro/TACO
+4	caltech	GitHub	4	unrelated	doccano/doccano	https://github.com/doccano/doccano
+4	caltech	GitHub	5	unrelated	jsbroks/awesome-dataset-tools	https://github.com/jsbroks/awesome-dataset-tools
+4	caltech	Kaggle	1	unrelated	Kidney Stone Images with Bounding Box Annotations	https://www.kaggle.com/datasets/safurahajiheidari/kidney-stone-images
+4	caltech	Kaggle	2	unrelated	CelebFaces Attributes (CelebA) Dataset	https://www.kaggle.com/datasets/jessicali9530/celeba-dataset
+4	caltech	Kaggle	3	unrelated	TACO (Trash Annotations in Context) Trained Models	https://www.kaggle.com/datasets/bouweceunen/trained-models-taco-trash-annotations-in-context
+4	caltech	Kaggle	4	unrelated	taco-trash-dataset	https://www.kaggle.com/datasets/kneroma/tacotrashdataset
+4	caltech	Kaggle	5	unrelated	CryoET Flagellar Motors Dataset	https://www.kaggle.com/datasets/brendanartley/cryoet-flagellar-motors-dataset
+5	caltech	Zenodo	1	unrelated	1959 Ferrari 256 F1	https://zenodo.org/records/10280628
+5	caltech	Zenodo	2	unrelated	Trento 1851 - Building 256	https://zenodo.org/records/12687455
+5	caltech	Zenodo	3	unrelated	Trento 1886 - Building 256	https://zenodo.org/records/12686477
+5	caltech	Zenodo	4	unrelated	uprolls2023-256	https://zenodo.org/records/22781060
+5	caltech	Zenodo	5	unrelated	uprolls2026draft-256	https://zenodo.org/records/22947498
+5	caltech	Kaggle	1	same_dataset	256_ObjectCategories	https://www.kaggle.com/datasets/bryceyu/256-objectcategories
+6	mnist	Zenodo	1	unrelated	UHaT Dataset: Urdu Handwritten Text Dataset	https://zenodo.org/records/3670611
+6	mnist	Zenodo	2	same_dataset	MNIST_train_test_set.hdf5	https://zenodo.org/records/12759284
+6	mnist	Zenodo	3	unrelated	Simulated EBSD dataset	https://zenodo.org/records/13368338
+6	mnist	Zenodo	4	unrelated	Dataset of very-high-resolution satellite RGB images to train deep learning models to recognize high-mountain juniper shrubs from Sierra Nevada (Spain)	https://zenodo.org/records/6793422
+6	mnist	Zenodo	5	unrelated	Machine Learning as a tool to differentiate between images of burnt and normal skin	https://zenodo.org/records/20052466
+6	mnist	GitHub	1	unrelated	snehchav/HOUSE-NUMBERCLASSIFICATION	https://github.com/snehchav/HOUSE-NUMBERCLASSIFICATION
+6	mnist	Kaggle	1	same_dataset	MNIST Dataset	https://www.kaggle.com/datasets/hojjatk/mnist-dataset
+6	mnist	Kaggle	2	related	MNIST-224by224-train-test-dataset	https://www.kaggle.com/datasets/dhruvdesh/mnist224by224testdataset
+6	mnist	Kaggle	3	same_dataset	MNIST Data for Digit Recognition	https://www.kaggle.com/datasets/sylvia23/mnist-data-for-digit-recognation
+6	mnist	Kaggle	4	same_dataset	MNIST-Pytorch	https://www.kaggle.com/datasets/mlagunas/mnist-pytorch
+6	mnist	Kaggle	5	unrelated	Overhead-MNIST	https://www.kaggle.com/datasets/datamunge/overheadmnist
+7	mnist	Zenodo	1	unrelated	Paper-to-Field Training Dataset (200K DeepSeek-annotated Scientific Abstracts)	https://zenodo.org/records/20221790
+7	mnist	Zenodo	2	unrelated	Vectra 2 channel tiff	https://zenodo.org/records/15220501
+7	mnist	Zenodo	3	unrelated	Datasets for time-lapse camera monitoring of insects and their floral environments	https://zenodo.org/records/13772695
+7	mnist	Zenodo	4	unrelated	Training data for ship track detection machine learning algorithms	https://zenodo.org/records/7038715
+7	mnist	Zenodo	5	unrelated	Infected Leaves Synthetic Dataset - Ash Tree Dieback	https://zenodo.org/records/13964157
+7	mnist	GitHub	1	unrelated	snehchav/HOUSE-NUMBERCLASSIFICATION	https://github.com/snehchav/HOUSE-NUMBERCLASSIFICATION
+7	mnist	GitHub	2	related	Devgoyal2005/OCR_From_scratch_MNIST_Handwritten_digits	https://github.com/Devgoyal2005/OCR_From_scratch_MNIST_Handwritten_digits
+7	mnist	Kaggle	1	same_dataset	MNIST Dataset	https://www.kaggle.com/datasets/hojjatk/mnist-dataset
+7	mnist	Kaggle	2	same_dataset	MNIST Data for Digit Recognition	https://www.kaggle.com/datasets/sylvia23/mnist-data-for-digit-recognation
+7	mnist	Kaggle	3	same_dataset	MNIST-Pytorch	https://www.kaggle.com/datasets/mlagunas/mnist-pytorch
+7	mnist	Kaggle	4	unrelated	Overhead-MNIST	https://www.kaggle.com/datasets/datamunge/overheadmnist
+7	mnist	Kaggle	5	unrelated	FASHION MNIST	https://www.kaggle.com/datasets/sabahesaraki/fashion-mnist
+8	mnist	Zenodo	1	unrelated	INSA soil image dataset	https://zenodo.org/records/13322242
+8	mnist	Zenodo	2	unrelated	"Supplementary materials for Ramacciotti et al. ISA2026 ""The potential of imaging technologies for western Mediterranean obsidian sourcing: A proof-of-concept st"	https://zenodo.org/records/24753535
+8	mnist	Zenodo	3	unrelated	Supplementary material from: Puget Gil J, Coquery E, Samuel J, Gesquière G (2025) Condensed Representation of RDF and its Application on Graph Versioning	https://zenodo.org/records/17198832
+8	mnist	Zenodo	4	unrelated	Complete classification of perfect lattices in dimension 9	https://zenodo.org/records/15707640
+8	mnist	Zenodo	5	unrelated	ORBITAAL: cOmpRehensive BItcoin daTaset for temporAl grAph anaLysis	https://zenodo.org/records/12581515
+8	mnist	GitHub	1	unrelated	snehchav/HOUSE-NUMBERCLASSIFICATION	https://github.com/snehchav/HOUSE-NUMBERCLASSIFICATION
+8	mnist	Kaggle	1	same_dataset	MNIST Dataset	https://www.kaggle.com/datasets/hojjatk/mnist-dataset
+8	mnist	Kaggle	2	same_dataset	MNIST Data for Digit Recognition	https://www.kaggle.com/datasets/sylvia23/mnist-data-for-digit-recognation
+8	mnist	Kaggle	3	same_dataset	MNIST-Pytorch	https://www.kaggle.com/datasets/mlagunas/mnist-pytorch
+8	mnist	Kaggle	4	unrelated	FASHION MNIST	https://www.kaggle.com/datasets/sabahesaraki/fashion-mnist
+8	mnist	Kaggle	5	same_dataset	MNIST Dataset	https://www.kaggle.com/datasets/sabahesaraki/mnist-dataset
+9	mnist	Zenodo	1	unrelated	Complete classification of perfect lattices in dimension 9	https://zenodo.org/records/15707640
+9	mnist	Zenodo	2	unrelated	"Topic Labels of ""Dynamic Topic Modelling for Exploring the Scientific Literature on Coronavirus: An Unsupervised Labelling Technique"""	https://zenodo.org/records/12752032
+9	mnist	Zenodo	3	unrelated	Supplementary Materials for the Paper Privacy Nutrition Labels: Promise, Practice, and Paradoxes in Communicating Privacy	https://zenodo.org/records/15041057
+9	mnist	Zenodo	4	unrelated	labels	https://zenodo.org/records/14642998
+9	mnist	Zenodo	5	unrelated	Roman Egyptian Wood Database	https://zenodo.org/records/18310876
+9	mnist	GitHub	1	unrelated	snehchav/HOUSE-NUMBERCLASSIFICATION	https://github.com/snehchav/HOUSE-NUMBERCLASSIFICATION
+9	mnist	Kaggle	1	same_dataset	MNIST Dataset	https://www.kaggle.com/datasets/hojjatk/mnist-dataset
+9	mnist	Kaggle	2	same_dataset	MNIST Data for Digit Recognition	https://www.kaggle.com/datasets/sylvia23/mnist-data-for-digit-recognation
+9	mnist	Kaggle	3	same_dataset	MNIST-Pytorch	https://www.kaggle.com/datasets/mlagunas/mnist-pytorch
+9	mnist	Kaggle	4	unrelated	FASHION MNIST	https://www.kaggle.com/datasets/sabahesaraki/fashion-mnist
+9	mnist	Kaggle	5	same_dataset	MNIST Dataset	https://www.kaggle.com/datasets/sabahesaraki/mnist-dataset
+10	phototour	Zenodo	1	unrelated	Notre-Dame de Guadalupe	https://zenodo.org/records/10263748
+10	phototour	Zenodo	2	unrelated	Notre-Dame de Rumengol	https://zenodo.org/records/10365217
+10	phototour	Zenodo	3	unrelated	Notre-Dame de l'Assomption	https://zenodo.org/records/10312391
+10	phototour	Zenodo	4	unrelated	Abbaye Notre-Dame d'Ambronay	https://zenodo.org/records/10313154
+10	phototour	Zenodo	5	unrelated	Cathédrale Notre-Dame d'Embrun - Hautes-Alpes	https://zenodo.org/records/10359422
+11	phototour	Zenodo	1	unrelated	Half Dome - California, USA	https://zenodo.org/records/10267342
+11	phototour	Zenodo	2	unrelated	The creation of nature in Yellowstone and Yosemite National Parks	https://zenodo.org/records/17107438
+11	phototour	Zenodo	3	unrelated	Using landscape genomics to delineate future adaptive potential for climate change in the Yosemite Toad (Anaxyrus canorus)	https://zenodo.org/records/7379041
+11	phototour	Zenodo	4	unrelated	Invasive giant reed shifts riparian habitat mosaics, with stronger effects on birds than butterflies across spatial scales	https://zenodo.org/records/17725851
+11	phototour	Zenodo	5	unrelated	Data from: Glucocorticoid-environment relationships align with responses to environmental change in two co-occurring congeners	https://zenodo.org/records/4945753
+12	phototour	Zenodo	1	unrelated	Data from: The potential for flower nectar to allow mosquito to mosquito transmission of Francisella tularensis	https://zenodo.org/records/4960565
+12	phototour	Zenodo	2	unrelated	Effects of relational and instrumental messaging on human perception of rattlesnakes	https://zenodo.org/records/10837389
+12	phototour	Zenodo	3	unrelated	Parent Norms Risk and Protective Factors	https://zenodo.org/records/21940398
+12	phototour	Zenodo	4	unrelated	EFFECTS OF COPING STRATEGIES ON ACCULTURATION-BASED CONFLICT AND MENTAL HEALTH SYMPTOMS AMONG ASIAN AMERICAN YOUTHS	https://zenodo.org/records/16879885
+12	phototour	Zenodo	5	unrelated	Judgment Cost Theory, Study 2 — Replication and Audit Archive: When Automation Concentrates Judgment: A Systematic Review and Meta-Analysis of Residual Decision	https://zenodo.org/records/24408256
+12	phototour	Kaggle	1	unrelated	US County Population Change, Births, Migration	https://www.kaggle.com/datasets/shaikizaaz/us-county-population-change-births-migration
+13	sbd	Zenodo	1	unrelated	Dyna-Mat v2 reference trajectories	https://zenodo.org/records/25730319
+13	sbd	Zenodo	2	unrelated	Genetic differentiation following recent domestication events: A study of farmed Nile tilapia (Oreochromis niloticus) populations	https://zenodo.org/records/7964033
+13	sbd	Zenodo	3	unrelated	CSS and Benchmark Datasets of GeminiMol	https://zenodo.org/records/10450788
+13	sbd	Zenodo	4	unrelated	Bearing capacity of rectangular concrete-filled steel tube (CFST) and dumbbell shaped CFST under axial compression, eccentric compression, and pure bending stre	https://zenodo.org/records/8349968
+13	sbd	Zenodo	5	unrelated	FANTASIA – Companion Dataset and Benchmark Results (v4.1.1)	https://zenodo.org/records/20687741
+13	sbd	Figshare	1	unrelated	<p>Outcomes of the three-lens case-study runs.</p>	https://plos.figshare.com/articles/dataset/_p_Outcomes_of_the_three-lens_case-study_runs_p_/35533919
+13	sbd	Figshare	2	unrelated	<p>Benchmark outcomes by condition, pooled over the three model configurations.</p>	https://plos.figshare.com/articles/dataset/_p_Benchmark_outcomes_by_condition_pooled_over_the_three_model_configurations_p_/35533916
+13	sbd	Figshare	3	unrelated	<p>Flaw taxonomy of the planted-flaw benchmark. Each type occurs in four flawed items.</p>	https://plos.figshare.com/articles/dataset/_p_Flaw_taxonomy_of_the_planted-flaw_benchmark_Each_type_occurs_in_four_flawed_items_p_/35533913
+13	sbd	Figshare	4	unrelated	<p>MI-Workbench and closely related agent systems.</p>	https://plos.figshare.com/articles/dataset/_p_MI-Workbench_and_closely_related_agent_systems_p_/35533907
+13	sbd	Figshare	5	unrelated	<p>Benchmark observations and policy analyses.</p>	https://plos.figshare.com/articles/dataset/_p_Benchmark_observations_and_policy_analyses_p_/35533856
+13	sbd	Hugging Face	1	unrelated	gaia-benchmark/GAIA	https://huggingface.co/datasets/gaia-benchmark/GAIA
+13	sbd	Hugging Face	2	unrelated	nvidia/video-full-duplex-benchmark	https://huggingface.co/datasets/nvidia/video-full-duplex-benchmark
+13	sbd	Hugging Face	3	unrelated	RogoAI/big-finance-benchmark	https://huggingface.co/datasets/RogoAI/big-finance-benchmark
+13	sbd	Hugging Face	4	unrelated	so-5699/japanese-flick-typo-correction-benchmark	https://huggingface.co/datasets/so-5699/japanese-flick-typo-correction-benchmark
+13	sbd	Hugging Face	5	unrelated	ifif/agent-reliability-benchmark	https://huggingface.co/datasets/ifif/agent-reliability-benchmark
+13	sbd	GitHub	1	unrelated	radioML/dataset	https://github.com/radioML/dataset
+13	sbd	GitHub	2	unrelated	AISBench/benchmark	https://github.com/AISBench/benchmark
+13	sbd	GitHub	3	unrelated	zalandoresearch/fashion-mnist	https://github.com/zalandoresearch/fashion-mnist
+13	sbd	GitHub	4	unrelated	YerevaNN/mimic3-benchmarks	https://github.com/YerevaNN/mimic3-benchmarks
+13	sbd	GitHub	5	unrelated	github/CodeSearchNet	https://github.com/github/CodeSearchNet
+13	sbd	Kaggle	1	unrelated	GTSRB - German Traffic Sign Recognition Benchmark	https://www.kaggle.com/datasets/meowmeowmeowmeowmeow/gtsrb-german-traffic-sign
+13	sbd	Kaggle	2	unrelated	Numenta Anomaly Benchmark (NAB)	https://www.kaggle.com/datasets/boltzmannbrain/nab
+13	sbd	Kaggle	3	unrelated	LLM Hallucination Benchmark Dataset	https://www.kaggle.com/datasets/alitaqishah/llm-hallucination-benchmark-dataset
+13	sbd	Kaggle	4	unrelated	Biology Benchmark Dataset	https://www.kaggle.com/datasets/nikitamanaenkov/protein-benchmark-dataset
+13	sbd	Kaggle	5	unrelated	SKAB - Skoltech Anomaly Benchmark	https://www.kaggle.com/datasets/yuriykatser/skoltech-anomaly-benchmark-skab
+14	aflw2k3d	Zenodo	1	unrelated	Direct-patterning SnO2 deposition by atomic-layer additive manufacturing	https://zenodo.org/records/14894088
+14	aflw2k3d	Zenodo	2	unrelated	Throughput and output-correctness benchmark data for local LLM inference on a repurposed enterprise workstation	https://zenodo.org/records/22079196
+14	aflw2k3d	Zenodo	3	unrelated	Dataset of Motion Capture of Cyclists	https://zenodo.org/records/10668611
+14	aflw2k3d	Zenodo	4	unrelated	Files For You Can Do It!	https://zenodo.org/records/14175637
+14	aflw2k3d	Zenodo	5	unrelated	iPlacenta: hIPSC placenta-on-a-chip RNAseq data from 3D vs 2D, day 0 vs day 4 differentiation	https://zenodo.org/records/7510757
+14	aflw2k3d	GitHub	1	related	YomnaAhmed97/Head-Pose-Estimation	https://github.com/YomnaAhmed97/Head-Pose-Estimation
+14	aflw2k3d	GitHub	2	related	alaaashraf24/Head-Pose-Estimation	https://github.com/alaaashraf24/Head-Pose-Estimation
+14	aflw2k3d	GitHub	3	related	MostafaMMassoud/Head-Pose-Estimation	https://github.com/MostafaMMassoud/Head-Pose-Estimation
+14	aflw2k3d	GitHub	4	related	MahmoudElsayedMahmoud/Head-Pose-Estimation-	https://github.com/MahmoudElsayedMahmoud/Head-Pose-Estimation-
+14	aflw2k3d	Kaggle	1	same_dataset	AFLW2000-3D	https://www.kaggle.com/datasets/mohamedadlyi/aflw2000-3d
+14	aflw2k3d	Kaggle	2	related	AFLW2000-3D-P3	https://www.kaggle.com/datasets/gianpaolobulleddu/aflw2000-3d-p3
+14	aflw2k3d	Kaggle	3	same_dataset	AFLW2000	https://www.kaggle.com/datasets/maulidio16/afwl2000-3d
+15	ai2_arc	Zenodo	1	unrelated	TDMS data: arc_example_fdtd	https://zenodo.org/records/7148198
+15	ai2_arc	Zenodo	2	unrelated	TDMS data: arc_13	https://zenodo.org/records/7233118
+15	ai2_arc	Zenodo	3	unrelated	TDMS data: arc_08	https://zenodo.org/records/7147020
+15	ai2_arc	Zenodo	4	unrelated	TDMS data: arc_09	https://zenodo.org/records/7097063
+15	ai2_arc	Zenodo	5	unrelated	TDMS data: arc_03	https://zenodo.org/records/6839280
+16	bigearthnet	Zenodo	1	same_dataset	BigEarthNet v1	https://zenodo.org/records/12687186
+16	bigearthnet	Zenodo	2	related	BigEarthNet v2	https://zenodo.org/records/10891137
+16	bigearthnet	Zenodo	3	unrelated	FathomDEM v1-0 Americas	https://zenodo.org/records/14523356
+16	bigearthnet	Zenodo	4	unrelated	SENSERO: Semantic Earth-observation and Natural-language Scene Explanation for Romania (2018)	https://zenodo.org/records/18847390
+16	bigearthnet	Zenodo	5	related	GEO-Bench: m-bigearthnet	https://zenodo.org/records/8008685
+17	caltech_birds2010	Zenodo	1	unrelated	zbMATHOpenRec: A Gold Standard Dataset for Recommending Scientific Documents with Mathematical Content	https://zenodo.org/records/10432917
+17	caltech_birds2010	Zenodo	2	unrelated	UruDendro2, a public dataset of 53 cross-section images and manual annual ring delineations of Pinus taeda L.	https://zenodo.org/records/15652452
+17	caltech_birds2010	Zenodo	3	unrelated	UruDendro3a, a public dataset of 9 cross-section images and manual annual ring delineations of Gleditsia triachantos L.	https://zenodo.org/records/15652668
+17	caltech_birds2010	Zenodo	4	unrelated	annotations	https://zenodo.org/records/5165712
+17	caltech_birds2010	Zenodo	5	unrelated	Anti-inflammatory compounds in probiotic yeast revealed by untargeted metabolomics	https://zenodo.org/records/7274264
+17	caltech_birds2010	Figshare	1	unrelated	<p>Stages of corpus familiarisation, annotation, and example selection.</p>	https://plos.figshare.com/articles/dataset/_p_Stages_of_corpus_familiarisation_annotation_and_example_selection_p_/35533437
+17	caltech_birds2010	Figshare	2	unrelated	<p>Annotation workbook and category definitions.</p>	https://plos.figshare.com/articles/dataset/_p_Annotation_workbook_and_category_definitions_p_/35533428
+17	caltech_birds2010	Figshare	3	unrelated	<p>Hyperparameter search space and selected optimal configurations of circIRESMap.</p>	https://plos.figshare.com/articles/dataset/_p_Hyperparameter_search_space_and_selected_optimal_configurations_of_circIRESMap_p_/35532996
+17	caltech_birds2010	Figshare	4	unrelated	<p>Performance of circIRESMap on the independent test set, stratified by the provenance of the IRES annotations.</p>	https://plos.figshare.com/articles/dataset/_p_Performance_of_circIRESMap_on_the_independent_test_set_stratified_by_the_provenance_of_the_IRES_annotations_p_/35532993
+17	caltech_birds2010	Figshare	5	unrelated	<p>Endpoint localization accuracy of circIRESMap in the independent test set.</p>	https://plos.figshare.com/articles/dataset/_p_Endpoint_localization_accuracy_of_circIRESMap_in_the_independent_test_set_p_/35532990
+17	caltech_birds2010	Hugging Face	1	unrelated	yujiazeng/finedex-annotations	https://huggingface.co/datasets/yujiazeng/finedex-annotations
+17	caltech_birds2010	Hugging Face	2	unrelated	prj-beatrice/japanese-hubert-base-phoneme-ctc-v6-training-annotations	https://huggingface.co/datasets/prj-beatrice/japanese-hubert-base-phoneme-ctc-v6-training-annotations
+17	caltech_birds2010	Hugging Face	3	unrelated	jablonkagroup/corral-hypothesis-falsification-annotations	https://huggingface.co/datasets/jablonkagroup/corral-hypothesis-falsification-annotations
+17	caltech_birds2010	Hugging Face	4	unrelated	jablonkagroup/corral-epistemic-agent-annotations	https://huggingface.co/datasets/jablonkagroup/corral-epistemic-agent-annotations
+17	caltech_birds2010	Hugging Face	5	unrelated	jablonkagroup/corral-mini-annotations	https://huggingface.co/datasets/jablonkagroup/corral-mini-annotations
+17	caltech_birds2010	GitHub	1	unrelated	chrieke/awesome-satellite-imagery-datasets	https://github.com/chrieke/awesome-satellite-imagery-datasets
+17	caltech_birds2010	GitHub	2	unrelated	VisDrone/VisDrone-Dataset	https://github.com/VisDrone/VisDrone-Dataset
+17	caltech_birds2010	GitHub	3	unrelated	pedropro/TACO	https://github.com/pedropro/TACO
+17	caltech_birds2010	GitHub	4	unrelated	doccano/doccano	https://github.com/doccano/doccano
+17	caltech_birds2010	GitHub	5	unrelated	jsbroks/awesome-dataset-tools	https://github.com/jsbroks/awesome-dataset-tools
+17	caltech_birds2010	Kaggle	1	unrelated	Kidney Stone Images with Bounding Box Annotations	https://www.kaggle.com/datasets/safurahajiheidari/kidney-stone-images
+17	caltech_birds2010	Kaggle	2	unrelated	CelebFaces Attributes (CelebA) Dataset	https://www.kaggle.com/datasets/jessicali9530/celeba-dataset
+17	caltech_birds2010	Kaggle	3	unrelated	TACO (Trash Annotations in Context) Trained Models	https://www.kaggle.com/datasets/bouweceunen/trained-models-taco-trash-annotations-in-context
+17	caltech_birds2010	Kaggle	4	unrelated	taco-trash-dataset	https://www.kaggle.com/datasets/kneroma/tacotrashdataset
+17	caltech_birds2010	Kaggle	5	unrelated	CryoET Flagellar Motors Dataset	https://www.kaggle.com/datasets/brendanartley/cryoet-flagellar-motors-dataset
+18	caltech_birds2011	Zenodo	1	related	CUB-200-2011 Attribute Revision	https://zenodo.org/records/16325853
+18	caltech_birds2011	Zenodo	2	unrelated	Frozen image features for the MergeLDA continual learning experiments	https://zenodo.org/records/25637862
+18	caltech_birds2011	Zenodo	3	related	CUB-200 Speech captions (Part-I)	https://zenodo.org/records/3972388
+18	caltech_birds2011	Zenodo	4	related	CUB-200 Speech captions (Part-II)	https://zenodo.org/records/3973140
+18	caltech_birds2011	Zenodo	5	unrelated	Data from: Hunting promotes sexual conflict in brown bears	https://zenodo.org/records/5002934
+18	caltech_birds2011	Figshare	1	related	<p>Identification accuracy of various models on the CUB-200-2011 dataset.</p>	https://plos.figshare.com/articles/dataset/_p_Identification_accuracy_of_various_models_on_the_CUB-200-2011_dataset_p_/32116700
+18	caltech_birds2011	Figshare	2	unrelated	<p>Explanation satisfaction.</p>	https://plos.figshare.com/articles/dataset/Explanation_satisfaction_/27318287
+18	caltech_birds2011	Figshare	3	unrelated	<p>Justified human trust.</p>	https://plos.figshare.com/articles/dataset/Justified_human_trust_/27318284
+18	caltech_birds2011	Figshare	4	same_dataset	Minimal CUB-200-2011 Dataset	https://figshare.com/articles/dataset/Minimal_CUB-200-2011_Dataset/19380446
+18	caltech_birds2011	Figshare	5	related	Comparison results on CUB-200-2011.	https://plos.figshare.com/articles/dataset/Comparison_results_on_CUB-200-2011_/14943241
+18	caltech_birds2011	Hugging Face	1	same_dataset	student/CUB_birds_200_2011	https://huggingface.co/datasets/student/CUB_birds_200_2011
+18	caltech_birds2011	Hugging Face	2	same_dataset	syedashfaq/CUB_200_2011	https://huggingface.co/datasets/syedashfaq/CUB_200_2011
+18	caltech_birds2011	Hugging Face	3	related	anjunhu/naively_captioned_CUB2002011_test	https://huggingface.co/datasets/anjunhu/naively_captioned_CUB2002011_test
+18	caltech_birds2011	Hugging Face	4	related	anjunhu/naively_captioned_CUB2002011_train	https://huggingface.co/datasets/anjunhu/naively_captioned_CUB2002011_train
+18	caltech_birds2011	Hugging Face	5	related	anjunhu/naively_captioned_CUB2002011_test_1shot	https://huggingface.co/datasets/anjunhu/naively_captioned_CUB2002011_test_1shot
+18	caltech_birds2011	GitHub	1	related	TDeVries/cub2011_dataset	https://github.com/TDeVries/cub2011_dataset
+18	caltech_birds2011	GitHub	2	related	lvyilin/pytorch-fgvc-dataset	https://github.com/lvyilin/pytorch-fgvc-dataset
+18	caltech_birds2011	GitHub	3	related	Muhammad-MujtabaSaeed/Caltech-Birds-Classification	https://github.com/Muhammad-MujtabaSaeed/Caltech-Birds-Classification
+18	caltech_birds2011	GitHub	4	related	CraneHzm/Birds_InceptionV3_BCNN	https://github.com/CraneHzm/Birds_InceptionV3_BCNN
+18	caltech_birds2011	GitHub	5	related	NikolaZubic/2dimageto3dmodel	https://github.com/NikolaZubic/2dimageto3dmodel
+18	caltech_birds2011	Kaggle	1	same_dataset	CUB-200-2011	https://www.kaggle.com/datasets/wenewone/cub2002011
+18	caltech_birds2011	Kaggle	2	same_dataset	CUB 200 2011	https://www.kaggle.com/datasets/coolerextreme/cub-200-2011
+18	caltech_birds2011	Kaggle	3	same_dataset	200 Bird Species with 11,788 Images	https://www.kaggle.com/datasets/veeralakrishna/200-bird-species-with-11788-images
+18	caltech_birds2011	Kaggle	4	same_dataset	CUB-200-2011 by classes folder	https://www.kaggle.com/datasets/cyizhuo/cub-200-2011-by-classes-folder
+18	caltech_birds2011	Kaggle	5	same_dataset	ML4CV Hands-on 2 - CUB 200 2011	https://www.kaggle.com/datasets/edoardomerli/ml4cv-hands-on-2-cub-200-2011
+19	citrus_leaves	Zenodo	1	unrelated	De-identified 'Newhall' navel orange reproductive-fate cascade data and analysis code	https://zenodo.org/records/25474235
+19	citrus_leaves	Zenodo	2	unrelated	Data and code for: Crop load and fruit mass within citrus regions and the limits of predicting next-season load in 'Newhall' navel orange	https://zenodo.org/records/25266596
+19	citrus_leaves	Zenodo	3	unrelated	Processed Genome Sequence Data of Four Indian Mandarin Genotypes	https://zenodo.org/records/13353769
+19	citrus_leaves	Zenodo	4	unrelated	Temperature-based phenology model of African citrus triozid (Trioza erytreae Del Guercio): Vector of citrus greening disease.	https://zenodo.org/records/5146438
+19	citrus_leaves	Zenodo	5	unrelated	Cooling Tunnel System for Laboratory-Based Postharvest Precooling Trials	https://zenodo.org/records/15726691
+19	citrus_leaves	Figshare	1	unrelated	Data Sheet 1_Isolation, identification, and biocontrol evaluation of a citrus tree endophytic Hypoxylon fungus.pdf	https://frontiersin.figshare.com/articles/dataset/Data_Sheet_1_Isolation_identification_and_biocontrol_evaluation_of_a_citrus_tree_endophytic_Hypoxylon_fungus_pdf/35502736
+19	citrus_leaves	Figshare	2	unrelated	Data Sheet 4_Isolation, identification, and biocontrol evaluation of a citrus tree endophytic Hypoxylon fungus.pdf	https://frontiersin.figshare.com/articles/dataset/Data_Sheet_4_Isolation_identification_and_biocontrol_evaluation_of_a_citrus_tree_endophytic_Hypoxylon_fungus_pdf/35502727
+19	citrus_leaves	Figshare	3	unrelated	Data Sheet 3_Isolation, identification, and biocontrol evaluation of a citrus tree endophytic Hypoxylon fungus.pdf	https://frontiersin.figshare.com/articles/dataset/Data_Sheet_3_Isolation_identification_and_biocontrol_evaluation_of_a_citrus_tree_endophytic_Hypoxylon_fungus_pdf/35502730
+19	citrus_leaves	Figshare	4	unrelated	Data Sheet 2_Isolation, identification, and biocontrol evaluation of a citrus tree endophytic Hypoxylon fungus.pdf	https://frontiersin.figshare.com/articles/dataset/Data_Sheet_2_Isolation_identification_and_biocontrol_evaluation_of_a_citrus_tree_endophytic_Hypoxylon_fungus_pdf/35502733
+19	citrus_leaves	Figshare	5	unrelated	Data Sheet 6_Isolation, identification, and biocontrol evaluation of a citrus tree endophytic Hypoxylon fungus.pdf	https://frontiersin.figshare.com/articles/dataset/Data_Sheet_6_Isolation_identification_and_biocontrol_evaluation_of_a_citrus_tree_endophytic_Hypoxylon_fungus_pdf/35502721
+19	citrus_leaves	Hugging Face	1	unrelated	citruschao/revision_comment_intent	https://huggingface.co/datasets/citruschao/revision_comment_intent
+19	citrus_leaves	Hugging Face	2	unrelated	citruschao/revision_comment_intent2	https://huggingface.co/datasets/citruschao/revision_comment_intent2
+19	citrus_leaves	Hugging Face	3	unrelated	vorallis/CitrusBay	https://huggingface.co/datasets/vorallis/CitrusBay
+19	citrus_leaves	Hugging Face	4	unrelated	organization005/citrus	https://huggingface.co/datasets/organization005/citrus
+19	citrus_leaves	Hugging Face	5	unrelated	BangumiBase/citrus	https://huggingface.co/datasets/BangumiBase/citrus
+19	citrus_leaves	GitHub	1	unrelated	UCR-Robotics/Citrus-Farm-Dataset	https://github.com/UCR-Robotics/Citrus-Farm-Dataset
+19	citrus_leaves	GitHub	2	unrelated	robotic-vision-lab/CitDet-A-Benchmark-Dataset-For-Citrus-Fruit-Detection	https://github.com/robotic-vision-lab/CitDet-A-Benchmark-Dataset-For-Citrus-Fruit-Detection
+19	citrus_leaves	GitHub	3	unrelated	omsingh2020/Citrus-Fruit-Disease-Detection	https://github.com/omsingh2020/Citrus-Fruit-Disease-Detection
+19	citrus_leaves	GitHub	4	unrelated	Vanshika-Mundra/A-Deep-Neural-Network-Based-Health-Detection-Model-For-Citrus-Fruits	https://github.com/Vanshika-Mundra/A-Deep-Neural-Network-Based-Health-Detection-Model-For-Citrus-Fruits
+19	citrus_leaves	GitHub	5	unrelated	qunshansj/citrus-injury-detection-system-source-tutorial-dataset	https://github.com/qunshansj/citrus-injury-detection-system-source-tutorial-dataset
+19	citrus_leaves	Kaggle	1	unrelated	Citrus Fruits	https://www.kaggle.com/datasets/jacko9812/colombian-citric-fruits
+19	citrus_leaves	Kaggle	2	unrelated	Citrus Leaf Disease Image	https://www.kaggle.com/datasets/myprojectdictionary/citrus-leaf-disease-image
+19	citrus_leaves	Kaggle	3	unrelated	Orange diseases dataset	https://www.kaggle.com/datasets/jonathansilva2020/orange-diseases-dataset
+19	citrus_leaves	Kaggle	4	related	Citrus Leaves Prepared	https://www.kaggle.com/datasets/dtrilsbeek/citrus-leaves-prepared
+19	citrus_leaves	Kaggle	5	unrelated	IP102-Dataset	https://www.kaggle.com/datasets/rtlmhjbn/ip02-dataset
+20	cycle_gan	Hugging Face	1	same_dataset	huggan/apple2orange	https://huggingface.co/datasets/huggan/apple2orange
+20	cycle_gan	Hugging Face	2	same_dataset	luethan2025/apple2orange	https://huggingface.co/datasets/luethan2025/apple2orange
+20	cycle_gan	GitHub	1	related	inesnissi/Cycle-GANs	https://github.com/inesnissi/Cycle-GANs
+20	cycle_gan	GitHub	2	related	unagiootoro/apple2orange-cyclegan	https://github.com/unagiootoro/apple2orange-cyclegan
+20	cycle_gan	GitHub	3	related	IsmailHatim/apple2orange_CycleGAN	https://github.com/IsmailHatim/apple2orange_CycleGAN
+20	cycle_gan	Kaggle	1	same_dataset	Apple2orange Dataset	https://www.kaggle.com/datasets/balraj98/apple2orange-dataset
+20	cycle_gan	Kaggle	2	same_dataset	Apple2Orange	https://www.kaggle.com/datasets/xxc025/apple2orange
+20	cycle_gan	Kaggle	3	same_dataset	apple2orange	https://www.kaggle.com/datasets/fzxhhhhhh/images
+20	cycle_gan	Kaggle	4	same_dataset	apple2orange	https://www.kaggle.com/datasets/mfymfy/apple2orange
+20	cycle_gan	Kaggle	5	same_dataset	Apple to Orange GAN Dataset	https://www.kaggle.com/datasets/preetviradiya/apple-to-orange-gan-dataset
+21	flores	Zenodo	1	unrelated	GLOVE_train_test_set.hdf5	https://zenodo.org/records/12759356
+21	flores	Zenodo	2	unrelated	TempTabQA: Temporal Question Answering for Semi-Structured Tables	https://zenodo.org/records/10022927
+21	flores	Zenodo	3	unrelated	DBpedia Temporal Graph	https://zenodo.org/records/14532572
+21	flores	Zenodo	4	unrelated	Wikipedia: wikipedia-en (English)	https://zenodo.org/records/14908235
+21	flores	Zenodo	5	unrelated	OneFit-Engine test data sets	https://zenodo.org/records/18775353
+22	i_naturalist2017	Hugging Face	1	unrelated	harsh-7070/COCO-Wholebody-Test2017	https://huggingface.co/datasets/harsh-7070/COCO-Wholebody-Test2017
+22	i_naturalist2017	Hugging Face	2	unrelated	UnrealMLLM/test_2017	https://huggingface.co/datasets/UnrealMLLM/test_2017
+22	i_naturalist2017	Hugging Face	3	unrelated	sumathiselvan/coco-test2017-streaming	https://huggingface.co/datasets/sumathiselvan/coco-test2017-streaming
+22	i_naturalist2017	Kaggle	1	unrelated	COCO 2017 Dataset	https://www.kaggle.com/datasets/awsaf49/coco-2017-dataset
+22	i_naturalist2017	Kaggle	2	unrelated	COCO Dataset 2017	https://www.kaggle.com/datasets/sabahesaraki/2017-2017
+22	i_naturalist2017	Kaggle	3	unrelated	LVIS_V1	https://www.kaggle.com/datasets/alexanderyyy/lvis-v1
+22	i_naturalist2017	Kaggle	4	unrelated	coco-test2017	https://www.kaggle.com/datasets/tracyvc/coco-test2017
+22	i_naturalist2017	Kaggle	5	unrelated	test2017	https://www.kaggle.com/datasets/sitongsun/test2017
+23	lost_and_found	Zenodo	1	unrelated	"Data and script of the MS ""Shrub canopies preserve climatic niche disparity among recruit species in Mediterranean drylands"""	https://zenodo.org/records/20457090
+23	lost_and_found	Zenodo	2	unrelated	Data from: Mosaic evolution underlies feliform morphological disparity	https://zenodo.org/records/11233255
+23	lost_and_found	Zenodo	3	unrelated	Data from: Genetic and morphological disparity are decoupled	https://zenodo.org/records/4553620
+23	lost_and_found	Zenodo	4	unrelated	Data from: Joined at the hip: linked characters and the problem of missing data in studies of disparity	https://zenodo.org/records/4985499
+23	lost_and_found	Zenodo	5	unrelated	Data from: Do different disparity proxies converge on a common signal? Insights from the cranial morphometrics and evolutionary history of Pterosauria (Diapsida	https://zenodo.org/records/5017143
+23	lost_and_found	Figshare	1	unrelated	Table 1 from Beyond Persistent Poverty: A Population-Based Study of Social Vulnerability and Gastrointestinal Cancer Survival	https://aacr.figshare.com/articles/dataset/Table_1_from_Beyond_Persistent_Poverty_A_Population-Based_Study_of_Social_Vulnerability_and_Gastrointestinal_Cancer_Survival/35527933
+23	lost_and_found	Figshare	2	unrelated	Table 2 from Beyond Persistent Poverty: A Population-Based Study of Social Vulnerability and Gastrointestinal Cancer Survival	https://aacr.figshare.com/articles/dataset/Table_2_from_Beyond_Persistent_Poverty_A_Population-Based_Study_of_Social_Vulnerability_and_Gastrointestinal_Cancer_Survival/35527930
+23	lost_and_found	Figshare	3	unrelated	Table 3 from Beyond Persistent Poverty: A Population-Based Study of Social Vulnerability and Gastrointestinal Cancer Survival	https://aacr.figshare.com/articles/dataset/Table_3_from_Beyond_Persistent_Poverty_A_Population-Based_Study_of_Social_Vulnerability_and_Gastrointestinal_Cancer_Survival/35527927
+23	lost_and_found	Figshare	4	unrelated	Table 5 from Beyond Persistent Poverty: A Population-Based Study of Social Vulnerability and Gastrointestinal Cancer Survival	https://aacr.figshare.com/articles/dataset/Table_5_from_Beyond_Persistent_Poverty_A_Population-Based_Study_of_Social_Vulnerability_and_Gastrointestinal_Cancer_Survival/35527921
+23	lost_and_found	Figshare	5	unrelated	Table 4 from Beyond Persistent Poverty: A Population-Based Study of Social Vulnerability and Gastrointestinal Cancer Survival	https://aacr.figshare.com/articles/dataset/Table_4_from_Beyond_Persistent_Poverty_A_Population-Based_Study_of_Social_Vulnerability_and_Gastrointestinal_Cancer_Survival/35527924
+23	lost_and_found	Hugging Face	1	unrelated	ZhiqiEliWang/mia-disparity	https://huggingface.co/datasets/ZhiqiEliWang/mia-disparity
+23	lost_and_found	Hugging Face	2	unrelated	Junlinp/rosbag_disparity_701	https://huggingface.co/datasets/Junlinp/rosbag_disparity_701
+23	lost_and_found	Hugging Face	3	unrelated	Junlinp/rosbag_disparity_7012	https://huggingface.co/datasets/Junlinp/rosbag_disparity_7012
+23	lost_and_found	Hugging Face	4	unrelated	Richard-ZZZZZ/StreamVSR-optical-visible-disparity-20261105-r18-gallery	https://huggingface.co/datasets/Richard-ZZZZZ/StreamVSR-optical-visible-disparity-20261105-r18-gallery
+23	lost_and_found	GitHub	1	unrelated	YuhuaXu/StereoDataset	https://github.com/YuhuaXu/StereoDataset
+23	lost_and_found	GitHub	2	unrelated	blackjack2015/IRS	https://github.com/blackjack2015/IRS
+23	lost_and_found	GitHub	3	unrelated	ruirangerfan/stereo_pothole_datasets	https://github.com/ruirangerfan/stereo_pothole_datasets
+23	lost_and_found	GitHub	4	unrelated	ruirangerfan/road_surface_3d_reconstruction_datasets	https://github.com/ruirangerfan/road_surface_3d_reconstruction_datasets
+23	lost_and_found	GitHub	5	unrelated	mediaeng-lfv/LFV_Disparity_Estimation	https://github.com/mediaeng-lfv/LFV_Disparity_Estimation
+23	lost_and_found	Kaggle	1	unrelated	Economic Disparity	https://www.kaggle.com/datasets/willianoliveiragibin/economic-disparity
+23	lost_and_found	Kaggle	2	unrelated	Pandemic's Racial Disparity	https://www.kaggle.com/datasets/mpwolke/cusersmarildownloads22430jpeg
+23	lost_and_found	Kaggle	3	unrelated	Where it Pays to Attend College	https://www.kaggle.com/datasets/wsj/college-salaries
+23	lost_and_found	Kaggle	4	unrelated	Wages by Education in the USA (1973-2022)	https://www.kaggle.com/datasets/asaniczka/wages-by-education-in-the-usa-1973-2022
+23	lost_and_found	Kaggle	5	unrelated	Life Expectancy Trends for Males and Females	https://www.kaggle.com/datasets/saimondahal/life-expectancy-trends-for-males-and-females
+24	opinion_abstracts	Zenodo	1	unrelated	Global Multilingual Clinical Second Opinion Registry & Open-Data Knowledge Graph (Edition 2026)	https://zenodo.org/records/24654362
+24	opinion_abstracts	Zenodo	2	unrelated	Non-systematic literature review of challenges that hinder the implementation of specific targets of the BDS 2030	https://zenodo.org/records/7685109
+24	opinion_abstracts	Zenodo	3	unrelated	Abstracts	https://zenodo.org/records/4975737
+24	opinion_abstracts	Zenodo	4	unrelated	Data from: Reporting quality of randomized controlled trial abstracts among high-impact general medical journals: a review and analysis	https://zenodo.org/records/4950279
+24	opinion_abstracts	Zenodo	5	unrelated	The influence of the statistical significance of results and spin on readers' interpretation of the results in an abstract for a hypothetical clinical trial: A 	https://zenodo.org/records/5508101
+24	opinion_abstracts	Figshare	1	unrelated	<p>Clinical specificity of included studies.</p>	https://plos.figshare.com/articles/dataset/_p_Clinical_specificity_of_included_studies_p_/35212044
+24	opinion_abstracts	Figshare	2	unrelated	<p>Demographic data of included studies.</p>	https://plos.figshare.com/articles/dataset/_p_Demographic_data_of_included_studies_p_/35212041
+24	opinion_abstracts	Figshare	3	unrelated	<p>Patient demographics of included studies.</p>	https://plos.figshare.com/articles/dataset/_p_Patient_demographics_of_included_studies_p_/35212020
+24	opinion_abstracts	Figshare	4	unrelated	<p>Extracted excerpts from included studies.</p>	https://plos.figshare.com/articles/dataset/_p_Extracted_excerpts_from_included_studies_p_/35212014
+24	opinion_abstracts	Figshare	5	unrelated	NURSING MANAGEMENT IN THE NAVIGATION OF ONCOLOGY PATIENTS: A SCOPING REVIEW	https://figshare.com/articles/dataset/NURSING_MANAGEMENT_IN_THE_NAVIGATION_OF_ONCOLOGY_PATIENTS_A_SCOPING_REVIEW/35157946
+24	opinion_abstracts	Hugging Face	1	related	supergoose/flan_combined_opinion_abstracts	https://huggingface.co/datasets/supergoose/flan_combined_opinion_abstracts
+24	opinion_abstracts	Hugging Face	2	related	schneiderkamplab/sapient-synth-flan-flan-fsnoopt-data-opinion-abstracts-idebate	https://huggingface.co/datasets/schneiderkamplab/sapient-synth-flan-flan-fsnoopt-data-opinion-abstracts-idebate
+24	opinion_abstracts	Hugging Face	3	related	schneiderkamplab/sapient-synth-flan-flan-fsnoopt-data-opinion-abstracts-rotten-tomatoes	https://huggingface.co/datasets/schneiderkamplab/sapient-synth-flan-flan-fsnoopt-data-opinion-abstracts-rotten-tomatoes
+24	opinion_abstracts	Hugging Face	4	related	schneiderkamplab/sapient-synth-flan-flan-fsopt-data-opinion-abstracts-idebate	https://huggingface.co/datasets/schneiderkamplab/sapient-synth-flan-flan-fsopt-data-opinion-abstracts-idebate
+24	opinion_abstracts	Hugging Face	5	related	schneiderkamplab/sapient-synth-flan-flan-fsopt-data-opinion-abstracts-rotten-tomatoes	https://huggingface.co/datasets/schneiderkamplab/sapient-synth-flan-flan-fsopt-data-opinion-abstracts-rotten-tomatoes
+24	opinion_abstracts	GitHub	1	unrelated	abrazinskas/SelSum	https://github.com/abrazinskas/SelSum
+24	opinion_abstracts	GitHub	2	unrelated	Akshit-1201/Sentiment-Analysis-and-Product-Recommendation-on-Amazon-s-Product-Review	https://github.com/Akshit-1201/Sentiment-Analysis-and-Product-Recommendation-on-Amazon-s-Product-Review
+24	opinion_abstracts	GitHub	3	unrelated	Sumanth197/Code-Mixed-Text	https://github.com/Sumanth197/Code-Mixed-Text
+24	opinion_abstracts	Kaggle	1	unrelated	neuroGPT-X	https://www.kaggle.com/datasets/jocelyndumlao/neurogpt-x
+24	opinion_abstracts	Kaggle	2	unrelated	CORD-19 Research Article Dataset	https://www.kaggle.com/datasets/thedevastator/cord-19-research-article-dataset
+24	opinion_abstracts	Kaggle	3	unrelated	AH&AITD – Arslan’s Human and AI Text Database	https://www.kaggle.com/datasets/arslandoula/ah-and-aitd-arslans-human-and-ai-text-database
+24	opinion_abstracts	Kaggle	4	unrelated	Bangla NLP Papers and Resources	https://www.kaggle.com/datasets/sakhadib/bangla-nlp-papers-and-resources
+25	plant_village	Zenodo	1	unrelated	PLANT SPECIES RECOGNITION USING LEAF IMAGES AND CONVOLUTIONAL NEURAL NETWORKS (CAAR dataset, version 1)	https://zenodo.org/records/12191886
+25	plant_village	Zenodo	2	unrelated	Rice Leaf Disease	https://zenodo.org/records/15817084
+25	plant_village	Zenodo	3	unrelated	Class-specific data augmentation for plant stress classification	https://zenodo.org/records/13823148
+25	plant_village	Zenodo	4	unrelated	DiaMOS Plant Dataset: A Dataset for Diagnosis and Monitoring Plant Disease	https://zenodo.org/records/5557313
+25	plant_village	Zenodo	5	unrelated	Web sourced dataset for plant disease detection	https://zenodo.org/records/14051480
+25	plant_village	Figshare	1	unrelated	Date Palm data.	https://plos.figshare.com/articles/dataset/Date_Palm_data_/22204461
+25	plant_village	Kaggle	1	unrelated	Wheat Plant Diseases	https://www.kaggle.com/datasets/kushagra3204/wheat-plant-diseases
+25	plant_village	Kaggle	2	unrelated	Wheat Leaf dataset	https://www.kaggle.com/datasets/olyadgetch/wheat-leaf-dataset
+25	plant_village	Kaggle	3	unrelated	Tomato Leaf Disease	https://www.kaggle.com/datasets/luisolazo/tomato-diseases
+25	plant_village	Kaggle	4	unrelated	Sugarcane Plant Diseases Dataset	https://www.kaggle.com/datasets/akilesh253/sugarcane-plant-diseases-dataset
+25	plant_village	Kaggle	5	unrelated	Guava Leaf Disease Dataset (GLDD)	https://www.kaggle.com/datasets/shuvokumarbasak4004/guava-leaf-disease-dataset-gldd
+26	sun397	Figshare	1	unrelated	MiniSun	https://figshare.com/articles/dataset/MiniSun/14774718
+26	sun397	Hugging Face	1	same_dataset	HuggingFaceM4/sun397	https://huggingface.co/datasets/HuggingFaceM4/sun397
+26	sun397	Hugging Face	2	same_dataset	djghosh/wds_sun397_test	https://huggingface.co/datasets/djghosh/wds_sun397_test
+26	sun397	Hugging Face	3	same_dataset	clip-benchmark/wds_sun397	https://huggingface.co/datasets/clip-benchmark/wds_sun397
+26	sun397	Hugging Face	4	same_dataset	dpdl-benchmark/sun397	https://huggingface.co/datasets/dpdl-benchmark/sun397
+26	sun397	Hugging Face	5	same_dataset	tanganke/sun397	https://huggingface.co/datasets/tanganke/sun397
+26	sun397	GitHub	1	related	AbdurrahimNas/SUN397	https://github.com/AbdurrahimNas/SUN397
+26	sun397	GitHub	2	related	isbhargav/SUN397-TF	https://github.com/isbhargav/SUN397-TF
+26	sun397	GitHub	3	related	thrika/Deep-Learning-Sun397	https://github.com/thrika/Deep-Learning-Sun397
+26	sun397	GitHub	4	related	sowmi06/Feature-Extraction-and-classification-using-Places365-weights-on-Sun397-dataset-	https://github.com/sowmi06/Feature-Extraction-and-classification-using-Places365-weights-on-Sun397-dataset-
+26	sun397	GitHub	5	related	KennethWang1221/Scene-Centric-Task-SUN397	https://github.com/KennethWang1221/Scene-Centric-Task-SUN397
+26	sun397	Kaggle	1	same_dataset	SUN397_50_50	https://www.kaggle.com/datasets/lash45/sun397-50-50
+26	sun397	Kaggle	2	same_dataset	sun397	https://www.kaggle.com/datasets/hiuphmnhtrung/sun397
+26	sun397	Kaggle	3	same_dataset	SUN397 Training-Ready Dataset (CSV + Labels)	https://www.kaggle.com/datasets/alifshahariar/sun397-training-ready-dataset-csv-labels
+26	sun397	Kaggle	4	same_dataset	SUN397_50Train_50Test	https://www.kaggle.com/datasets/jaishah24794/sun397-50train-50test
+26	sun397	Kaggle	5	unrelated	ScAn-VLM-Bench	https://www.kaggle.com/datasets/scanbench/scan-vlm-bench
+27	tedlium	Zenodo	1	unrelated	AndreasBauerGit/pyTFM_data: Release1	https://zenodo.org/records/4047040
+27	tedlium	Zenodo	2	unrelated	Microbial co-occurrence network reveals climate and geographic patterns for soil diversity on the planet	https://zenodo.org/records/10650154
+27	tedlium	Zenodo	3	unrelated	Cognition-Aware Object Detection for Physical Education	https://zenodo.org/records/16412963
+27	tedlium	Zenodo	4	unrelated	Combat-Monitor: Dual-Stream Attention Framework for Athlete Wellbeing	https://zenodo.org/records/16431329
+28	wikihow	Zenodo	1	unrelated	test/txt/lll	https://zenodo.org/records/7948678
+28	wikihow	Zenodo	2	unrelated	Text files from Gutenberg database	https://zenodo.org/records/3360392
+28	wikihow	Zenodo	3	unrelated	Mechanical MNIST crack path extended version	https://zenodo.org/records/5149019
+28	wikihow	Zenodo	4	unrelated	Data from: Ranking and characterization of established BMI and lipid associated loci as candidates for gene-environment interactions	https://zenodo.org/records/5003685
+28	wikihow	Zenodo	5	unrelated	Cyclic stability test data	https://zenodo.org/records/25716346
+28	wikihow	Figshare	1	unrelated	Replication package for manuscript JTPO-D-26-02258 (confidential peer-review copy)	https://figshare.com/articles/dataset/Replication_package_for_manuscript_JTPO-D-26-02258_confidential_peer-review_copy_/34938199
+28	wikihow	Figshare	2	unrelated	"Supporting information for ""Fast and Reliable Continuous Two-Dimensional Swelling Measurements for the Characterization of Network–Solvent Interactions in Silic"	https://data.dtu.dk/articles/dataset/Supporting_information_for_Fast_and_Reliable_Continuous_Two-Dimensional_Swelling_Measurements_for_the_Characterization_of_Network_Solvent_Interactions_in_Silicone_Elastomers_/32133556
+28	wikihow	Figshare	3	unrelated	Supporting data for “Investigating the Mechanism Underlying the Beneficial Effects of Auditory Perceptual Learning in Cognitive Functions”	https://datahub.hku.hk/articles/dataset/Supporting_data_for_Investigating_the_Mechanism_Underlying_the_Beneficial_Effects_of_Auditory_Perceptual_Learning_in_Cognitive_Functions_/35135923
+28	wikihow	Figshare	4	unrelated	"Data for ""Amorphous Ni₀.₇₅Fe₀.₂₅O: melt-quench AIMD configurations, DFT+U/Bader oxidation-state analyses, ΔSCF O 1s core-level shifts, and a MACE interatomic po"	https://figshare.com/articles/dataset/Amorphous_Ni_Fe_O_melt-quench_AIMD_configurations_DFT_U_Bader_oxidation-state_analyses_SCF_O_1s_core-level_shifts_and_a_MACE_interatomic_potential/33075551
+28	wikihow	Figshare	5	unrelated	CrossSE-TED: Supplementary data and reproducibility package for cross-species analysis of somatic embryogenesis in woody plants (19 December 2026)	https://figshare.com/articles/dataset/CrossSE-TED_Manuscript-aligned_submission_and_reproducibility_package_2026-11-29_/35151058
+28	wikihow	GitHub	1	unrelated	ic8tem/MadModem-test-recordings	https://github.com/ic8tem/MadModem-test-recordings
+28	wikihow	GitHub	2	unrelated	PRAKASAM2204/git-remote-add-origin-https-github.com-PRAKASAM2204-Getting-and-Cleaning-Data-Course-Project.git-g	https://github.com/PRAKASAM2204/git-remote-add-origin-https-github.com-PRAKASAM2204-Getting-and-Cleaning-Data-Course-Project.git-g
+28	wikihow	GitHub	3	unrelated	nuhahh/test-ping.py	https://github.com/nuhahh/test-ping.py
+28	wikihow	GitHub	4	unrelated	supuna97/divorce-prediction	https://github.com/supuna97/divorce-prediction
+28	wikihow	GitHub	5	unrelated	abushleakh3432-tech951/run_analysis.R	https://github.com/abushleakh3432-tech951/run_analysis.R
+28	wikihow	Kaggle	1	unrelated	Facial Expression Image Data AFFECTNET YOLO Format	https://www.kaggle.com/datasets/fatihkgg/affectnet-yolo-format
+28	wikihow	Kaggle	2	unrelated	Construction Site Safety Image Dataset Roboflow	https://www.kaggle.com/datasets/snehilsanyal/construction-site-safety-image-dataset-roboflow
+28	wikihow	Kaggle	3	unrelated	Netflix Prize data	https://www.kaggle.com/datasets/netflix-inc/netflix-prize-data
+28	wikihow	Kaggle	4	unrelated	IMDB Review	https://www.kaggle.com/datasets/pawankumargunjan/imdb-review
+28	wikihow	Kaggle	5	unrelated	Traffic Signs Dataset (Mapillary and DFG)	https://www.kaggle.com/datasets/nomihsa965/traffic-signs-dataset-mapillary-and-dfg
+29	wikipedia	Zenodo	1	unrelated	WikiSnap25: Datasets for Wikipedia Article and Wikidata Entity Research	https://zenodo.org/records/18816677
+29	wikipedia	Zenodo	2	unrelated	Wikipedia August 2025 (MoNaCo subset) - Neo4j - Harrier v1 0.6b embedded	https://zenodo.org/records/21888893
+29	wikipedia	Zenodo	3	unrelated	Lume's journal articles XML files	https://zenodo.org/records/3382313
+29	wikipedia	Zenodo	4	unrelated	Pyrrhic Press Articles 10.10.2024	https://zenodo.org/records/13917313
+29	wikipedia	Zenodo	5	unrelated	Hindawi XML Corpus - 2 April, 2024	https://zenodo.org/records/13922492
+30	caltech_birds2010	Zenodo	1	unrelated	INSA soil image dataset	https://zenodo.org/records/13322242
+30	caltech_birds2010	Zenodo	2	unrelated	"Supplementary materials for Ramacciotti et al. ISA2026 ""The potential of imaging technologies for western Mediterranean obsidian sourcing: A proof-of-concept st"	https://zenodo.org/records/24753535
+30	caltech_birds2010	Zenodo	3	unrelated	Supplementary material from: Puget Gil J, Coquery E, Samuel J, Gesquière G (2025) Condensed Representation of RDF and its Application on Graph Versioning	https://zenodo.org/records/17198832
+30	caltech_birds2010	Zenodo	4	unrelated	ORBITAAL: cOmpRehensive BItcoin daTaset for temporAl grAph anaLysis	https://zenodo.org/records/12581515
+30	caltech_birds2010	Zenodo	5	unrelated	FOCAL Corpus and Coding Protocol: Adoption-Barrier Coding and Scored Alignment Data for Assistive STEM Technologies for Blind and Visually Impaired Learners	https://zenodo.org/records/22819450
+30	caltech_birds2010	Figshare	1	unrelated	<p>NPCR and UACI comparison.</p>	https://plos.figshare.com/articles/dataset/_p_NPCR_and_UACI_comparison_p_/35533244
+30	caltech_birds2010	Figshare	2	unrelated	<p>Correlation analysis.</p>	https://plos.figshare.com/articles/dataset/_p_Correlation_analysis_p_/35533247
+30	caltech_birds2010	Figshare	3	unrelated	<p>Entropy comparison.</p>	https://plos.figshare.com/articles/dataset/_p_Entropy_comparison_p_/35533241
+30	caltech_birds2010	Figshare	4	unrelated	<p>Comparisons with existing S-boxes.</p>	https://plos.figshare.com/articles/dataset/_p_Comparisons_with_existing_S-boxes_p_/35533235
+30	caltech_birds2010	Figshare	5	unrelated	<p>Bit independence criterion (BIC) results for SAC.</p>	https://plos.figshare.com/articles/dataset/_p_Bit_independence_criterion_BIC_results_for_SAC_p_/35533226
+30	caltech_birds2010	Hugging Face	1	unrelated	huggingface/documentation-images	https://huggingface.co/datasets/huggingface/documentation-images
+30	caltech_birds2010	Hugging Face	2	unrelated	Bingsu/Gameplay_Images	https://huggingface.co/datasets/Bingsu/Gameplay_Images
+30	caltech_birds2010	Hugging Face	3	unrelated	bitmind/open-images-v7	https://huggingface.co/datasets/bitmind/open-images-v7
+30	caltech_birds2010	Hugging Face	4	unrelated	agents-course/course-images	https://huggingface.co/datasets/agents-course/course-images
+30	caltech_birds2010	Hugging Face	5	unrelated	DamianBoborzi/car_images	https://huggingface.co/datasets/DamianBoborzi/car_images
+30	caltech_birds2010	GitHub	1	unrelated	openimages/dataset	https://github.com/openimages/dataset
+30	caltech_birds2010	GitHub	2	unrelated	linhandev/dataset	https://github.com/linhandev/dataset
+30	caltech_birds2010	GitHub	3	unrelated	Horea94/Fruit-Images-Dataset	https://github.com/Horea94/Fruit-Images-Dataset
+30	caltech_birds2010	GitHub	4	unrelated	ieee8023/covid-chestxray-dataset	https://github.com/ieee8023/covid-chestxray-dataset
+30	caltech_birds2010	GitHub	5	unrelated	spMohanty/PlantVillage-Dataset	https://github.com/spMohanty/PlantVillage-Dataset
+30	caltech_birds2010	Kaggle	1	unrelated	CAPTCHA Images	https://www.kaggle.com/datasets/fournierp/captcha-version-2-images
+30	caltech_birds2010	Kaggle	2	unrelated	Natural Images	https://www.kaggle.com/datasets/prasunroy/natural-images
+30	caltech_birds2010	Kaggle	3	unrelated	Breast Histopathology Images	https://www.kaggle.com/datasets/paultimothymooney/breast-histopathology-images
+30	caltech_birds2010	Kaggle	4	unrelated	Fashion Product Images Dataset	https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-dataset
+30	caltech_birds2010	Kaggle	5	unrelated	CT Medical Images	https://www.kaggle.com/datasets/kmader/siim-medical-images
+31	caltech_birds2010	Zenodo	1	unrelated	Mildew ratings and yields of winter wheat and spring oat varieties on NIAB and AHDB Recommended Lists, 1972-2022	https://zenodo.org/records/6106813
+31	caltech_birds2010	Zenodo	2	unrelated	List.MID: A MIDI-Based Benchmark for Evaluating RDF Lists	https://zenodo.org/records/3265139
+31	caltech_birds2010	Zenodo	3	unrelated	"Enriched species lists of Ramsar wetlands used in ""Algorithmic Reconstruction of Trophic Networks from Open-Access Species Lists Reveals Key Organisms in Real E"	https://zenodo.org/records/18405396
+31	caltech_birds2010	Zenodo	4	unrelated	LIS - referencelist in master's theses	https://zenodo.org/records/4709394
+31	caltech_birds2010	Zenodo	5	unrelated	Data from: Conservation action based on threatened species capture taxonomic and phylogenetic richness in breeding and wintering populations of Central Asian bi	https://zenodo.org/records/5001856
+31	caltech_birds2010	Figshare	1	unrelated	<p>Geneformer case-study inputs.</p>	https://plos.figshare.com/articles/dataset/_p_Geneformer_case-study_inputs_p_/35533868
+31	caltech_birds2010	Figshare	2	unrelated	<p>Case-study evidence.</p>	https://plos.figshare.com/articles/dataset/_p_Case-study_evidence_p_/35533862
+31	caltech_birds2010	Figshare	3	unrelated	<p>Fluorescently-tagged proteins examined for their recruitment to cell wounds.</p>	https://plos.figshare.com/articles/dataset/_p_Fluorescently-tagged_proteins_examined_for_their_recruitment_to_cell_wounds_p_/35533691
+31	caltech_birds2010	Figshare	4	unrelated	<p>Analysis source code in plain text.</p>	https://plos.figshare.com/articles/dataset/_p_Analysis_source_code_in_plain_text_p_/35532504
+31	caltech_birds2010	Figshare	5	unrelated	<p>Supporting tables for the analysis of hearing-loss records in ClinVar.</p>	https://plos.figshare.com/articles/dataset/_p_Supporting_tables_for_the_analysis_of_hearing-loss_records_in_ClinVar_p_/35532490
+31	caltech_birds2010	Hugging Face	1	unrelated	eiaalliance/before-the-financials-three-lists-20261229-2130	https://huggingface.co/datasets/eiaalliance/before-the-financials-three-lists-20261229-2130
+31	caltech_birds2010	Hugging Face	2	unrelated	mrrledger/goodreads-2026-book-lists	https://huggingface.co/datasets/mrrledger/goodreads-2026-book-lists
+31	caltech_birds2010	Hugging Face	3	unrelated	chrisjay/ratman-stopword-lists-for-african-languages	https://huggingface.co/datasets/chrisjay/ratman-stopword-lists-for-african-languages
+31	caltech_birds2010	Hugging Face	4	unrelated	arbml/Twt15DA_Lists	https://huggingface.co/datasets/arbml/Twt15DA_Lists
+31	caltech_birds2010	Hugging Face	5	unrelated	b-mc2/wikihow_lists	https://huggingface.co/datasets/b-mc2/wikihow_lists
+31	caltech_birds2010	GitHub	1	unrelated	public-apis/public-apis	https://github.com/public-apis/public-apis
+31	caltech_birds2010	GitHub	2	unrelated	Delitefully/DiscordLists	https://github.com/Delitefully/DiscordLists
+31	caltech_birds2010	GitHub	3	unrelated	lukes/ISO-3166-Countries-with-Regional-Codes	https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes
+31	caltech_birds2010	GitHub	4	unrelated	kouts/vue-dataset	https://github.com/kouts/vue-dataset
+31	caltech_birds2010	GitHub	5	unrelated	ikegami-yukino/dataset-list	https://github.com/ikegami-yukino/dataset-list
+31	caltech_birds2010	Kaggle	1	unrelated	Stopword Lists for 19 Languages	https://www.kaggle.com/datasets/rtatman/stopword-lists-for-19-languages
+31	caltech_birds2010	Kaggle	2	unrelated	Spotify Playlists	https://www.kaggle.com/datasets/andrewmvd/spotify-playlists
+31	caltech_birds2010	Kaggle	3	unrelated	IMDB Top 250 Lists (1996 - 2021)	https://www.kaggle.com/datasets/mustafacicek/imdb-top-250-lists-1996-2020
+31	caltech_birds2010	Kaggle	4	unrelated	Stopword Lists for African Languages	https://www.kaggle.com/datasets/rtatman/stopword-lists-for-african-languages
+31	caltech_birds2010	Kaggle	5	unrelated	Sephora Website	https://www.kaggle.com/datasets/raghadalharbi/all-products-available-on-sephora-website
+32	caltech_birds2011	Zenodo	1	unrelated	Reference segmentations of tumour and resection cavity for the ReMIND cohort (ioUS-to-MR synthesis benchmark)	https://zenodo.org/records/22214975
+32	caltech_birds2011	Zenodo	2	unrelated	Claustrum Segmentations of HCP Young Adult Dataset	https://zenodo.org/records/3960552
+32	caltech_birds2011	Zenodo	3	unrelated	Micro-Ultrasound Prostate Segmentation Dataset	https://zenodo.org/records/10475293
+32	caltech_birds2011	Zenodo	4	unrelated	Webis-WebSeg-20	https://zenodo.org/records/3988124
+32	caltech_birds2011	Zenodo	5	unrelated	Transcatheter Aortic Valve Replacement Planning Pseudo-label CT dataset (TAVRP-PL)	https://zenodo.org/records/16274177
+32	caltech_birds2011	Figshare	1	unrelated	<p>Diagnostic verification, vital statistics ascertainment, and early mortality stratified by healthcare sector in Quito, Ecuador (1996–2019).</p>	https://plos.figshare.com/articles/dataset/_p_Diagnostic_verification_vital_statistics_ascertainment_and_early_mortality_stratified_by_healthcare_sector_in_Quito_Ecuador_1996_2019_p_/35529789
+32	caltech_birds2011	Figshare	2	unrelated	<p>Baseline sociodemographic and tumour characteristics of the lymphoma cohort in Quito, Ecuador (1996–2019).</p>	https://plos.figshare.com/articles/dataset/_p_Baseline_sociodemographic_and_tumour_characteristics_of_the_lymphoma_cohort_in_Quito_Ecuador_1996_2019_p_/35529786
+32	caltech_birds2011	Figshare	3	unrelated	Designing a romanization-first, AI-audio communicative Thai course for transnational citizens: a design-based research account of an intervention and its design	https://tandf.figshare.com/articles/dataset/Designing_a_romanization-first_AI-audio_communicative_Thai_course_for_transnational_citizens_a_design-based_research_account_of_an_intervention_and_its_design_principles/35528477
+32	caltech_birds2011	Figshare	4	unrelated	MACS-18 dataset	https://figshare.com/articles/dataset/MACS-18_dataset/32253534
+32	caltech_birds2011	Figshare	5	unrelated	Data Sheet 1_Case Report: Takotsubo syndrome complicated by haemorrhagic pericardial effusion and cardiogenic shock—conservative management with pre-membrane na	https://frontiersin.figshare.com/articles/dataset/Data_Sheet_1_Case_Report_Takotsubo_syndrome_complicated_by_haemorrhagic_pericardial_effusion_and_cardiogenic_shock_conservative_management_with_pre-membrane_nafamostat_anticoagulation_during_venoarterial_extracorporeal_membrane_oxygenation_/35527429
+32	caltech_birds2011	Hugging Face	1	unrelated	KagglingFace/gt_segmentations_KiTS19	https://huggingface.co/datasets/KagglingFace/gt_segmentations_KiTS19
+32	caltech_birds2011	Hugging Face	2	unrelated	louistichelman/segmentations	https://huggingface.co/datasets/louistichelman/segmentations
+32	caltech_birds2011	Hugging Face	3	unrelated	louistichelman/streetview_segmentations	https://huggingface.co/datasets/louistichelman/streetview_segmentations
+32	caltech_birds2011	Hugging Face	4	unrelated	FrancophonIA/Universal_Segmentations_1.0	https://huggingface.co/datasets/FrancophonIA/Universal_Segmentations_1.0
+32	caltech_birds2011	Hugging Face	5	unrelated	Setayeshabiazi/Segmentation_Split	https://huggingface.co/datasets/Setayeshabiazi/Segmentation_Split
+32	caltech_birds2011	GitHub	1	unrelated	CSAILVision/semantic-segmentation-pytorch	https://github.com/CSAILVision/semantic-segmentation-pytorch
+32	caltech_birds2011	GitHub	2	unrelated	GeorgeSeif/Semantic-Segmentation-Suite	https://github.com/GeorgeSeif/Semantic-Segmentation-Suite
+32	caltech_birds2011	GitHub	3	unrelated	yassouali/pytorch-segmentation	https://github.com/yassouali/pytorch-segmentation
+32	caltech_birds2011	GitHub	4	unrelated	lartpang/awesome-segmentation-saliency-dataset	https://github.com/lartpang/awesome-segmentation-saliency-dataset
+32	caltech_birds2011	GitHub	5	unrelated	thsant/wgisd	https://github.com/thsant/wgisd
+32	caltech_birds2011	Kaggle	1	unrelated	HAM10000 Lesion Segmentations	https://www.kaggle.com/datasets/tschandl/ham10000-lesion-segmentations
+32	caltech_birds2011	Kaggle	2	unrelated	COVID-19 CT scans	https://www.kaggle.com/datasets/andrewmvd/covid19-ct-scans
+32	caltech_birds2011	Kaggle	3	unrelated	RSNA 2022 Spine Fracture Detection - Metadata	https://www.kaggle.com/datasets/samuelcortinhas/rsna-2022-spine-fracture-detection-metadata
+32	caltech_birds2011	Kaggle	4	unrelated	US simulation & segmentation	https://www.kaggle.com/datasets/ignaciorlando/ussimandsegm
+32	caltech_birds2011	Kaggle	5	unrelated	Electron Microscopy Particle Segmentation	https://www.kaggle.com/datasets/batuhanyil/electron-microscopy-particle-segmentation
+33	cycle_gan	Hugging Face	1	same_dataset	huggan/cezanne2photo	https://huggingface.co/datasets/huggan/cezanne2photo
+33	cycle_gan	Hugging Face	2	same_dataset	luethan2025/cezanne2photo	https://huggingface.co/datasets/luethan2025/cezanne2photo
+33	cycle_gan	GitHub	1	same_dataset	chickenfingerwu/CycleGAN-cezanne2photo-dataset	https://github.com/chickenfingerwu/CycleGAN-cezanne2photo-dataset
+33	cycle_gan	Kaggle	1	same_dataset	cezanne2photo	https://www.kaggle.com/datasets/thijsgelton/cezanne2photo
+33	cycle_gan	Kaggle	2	same_dataset	cezanne2photo	https://www.kaggle.com/datasets/ahihidongok/cezanne2photo
+33	cycle_gan	Kaggle	3	same_dataset	Cezanne to Photo GAN dataset	https://www.kaggle.com/datasets/preetviradiya/cezanne-to-photo-gan-dataset
+33	cycle_gan	Kaggle	4	unrelated	Painting2photo-v1	https://www.kaggle.com/datasets/vanmanhbk/painting2photo-v1
+33	cycle_gan	Kaggle	5	unrelated	Photo2Painting	https://www.kaggle.com/datasets/vanmanhbk/painting2photo
+34	cycle_gan	Zenodo	1	related	cityscapes	https://zenodo.org/records/14175421
+34	cycle_gan	Zenodo	2	related	Part of the CityScapes Dataset	https://zenodo.org/records/7707962
+34	cycle_gan	Zenodo	3	unrelated	AUTH-OpenDR Mixed Image Annotated Dataset for Human-centric Perception Tasks	https://zenodo.org/records/5801594
+34	cycle_gan	Zenodo	4	unrelated	Object-Centric Low-Data Datasets	https://zenodo.org/records/22052437
+34	cycle_gan	Zenodo	5	related	Focused Diffusion-GAN (FDGAN): generated Cityscapes-Pedestrian sample sets behind the reported results (access on request)	https://zenodo.org/records/23786063
+34	cycle_gan	Figshare	1	related	<p>Robustness evaluation of FVSAIT on GTA Cityscapes across three random seeds. The last row reports the mean and standard deviation.</p>	https://plos.figshare.com/articles/dataset/_p_Robustness_evaluation_of_FVSAIT_on_GTA_Cityscapes_across_three_random_seeds_The_last_row_reports_the_mean_and_standard_deviation_p_/35466928
+34	cycle_gan	Figshare	2	related	<p>Hyperparameter sensitivity analysis on the GTA Cityscapes task.</p>	https://plos.figshare.com/articles/dataset/_p_Hyperparameter_sensitivity_analysis_on_the_GTA_Cityscapes_task_p_/35466925
+34	cycle_gan	Figshare	3	unrelated	<p>Quantitative evaluation on Google Map Aerial Photo task.</p>	https://plos.figshare.com/articles/dataset/_p_Quantitative_evaluation_on_Google_Map_Aerial_Photo_task_p_/35466919
+34	cycle_gan	Figshare	4	related	<p>Ablation study results on the GTA Cityscapes task.</p>	https://plos.figshare.com/articles/dataset/_p_Ablation_study_results_on_the_GTA_Cityscapes_task_p_/35466922
+34	cycle_gan	Figshare	5	related	<p>Quantitative evaluation on GTA Cityscapes task.</p>	https://plos.figshare.com/articles/dataset/_p_Quantitative_evaluation_on_GTA_Cityscapes_task_p_/35466916
+34	cycle_gan	Hugging Face	1	same_dataset	huggan/cityscapes	https://huggingface.co/datasets/huggan/cityscapes
+34	cycle_gan	Hugging Face	2	related	huggan/sim2real_gta5_to_cityscapes	https://huggingface.co/datasets/huggan/sim2real_gta5_to_cityscapes
+34	cycle_gan	Hugging Face	3	related	Chris1/cityscapes	https://huggingface.co/datasets/Chris1/cityscapes
+34	cycle_gan	Hugging Face	4	related	Chris1/cityscapes_segmentation	https://huggingface.co/datasets/Chris1/cityscapes_segmentation
+34	cycle_gan	Hugging Face	5	related	xiaoran-roosevelt/cityscapes	https://huggingface.co/datasets/xiaoran-roosevelt/cityscapes
+34	cycle_gan	GitHub	1	related	mcordts/cityscapesScripts	https://github.com/mcordts/cityscapesScripts
+34	cycle_gan	GitHub	2	related	fregu856/deeplabv3	https://github.com/fregu856/deeplabv3
+34	cycle_gan	GitHub	3	related	ansleliu/LightNet	https://github.com/ansleliu/LightNet
+34	cycle_gan	GitHub	4	related	fregu856/segmentation	https://github.com/fregu856/segmentation
+34	cycle_gan	GitHub	5	related	cemsaz/city-scapes-script	https://github.com/cemsaz/city-scapes-script
+34	cycle_gan	Kaggle	1	related	Cityscapes Image Pairs	https://www.kaggle.com/datasets/dansbecker/cityscapes-image-pairs
+34	cycle_gan	Kaggle	2	related	cityscapes dataset	https://www.kaggle.com/datasets/shuvoalok/cityscapes
+34	cycle_gan	Kaggle	3	related	Foggy Cityscapes Images	https://www.kaggle.com/datasets/yessicatuteja/foggy-cityscapes-image-dataset
+34	cycle_gan	Kaggle	4	related	cityscapes	https://www.kaggle.com/datasets/xiaose/cityscapes
+34	cycle_gan	Kaggle	5	related	Cityscapes Pix2Pix Dataset	https://www.kaggle.com/datasets/balraj98/cityscapes-pix2pix-dataset
+35	cycle_gan	Zenodo	1	unrelated	Freedom Facades	https://zenodo.org/records/10320353
+35	cycle_gan	Zenodo	2	unrelated	BIPV Facades Dataset (v1.0.0)	https://zenodo.org/records/15301196
+35	cycle_gan	Zenodo	3	unrelated	MonuMAI Citizen Science Project Dataset	https://zenodo.org/records/10610265
+35	cycle_gan	Zenodo	4	unrelated	KRESNIK anonymized data and regression models	https://zenodo.org/records/11208607
+35	cycle_gan	Zenodo	5	unrelated	Building façade-level correlates of bird-window collisions in a small urban area	https://zenodo.org/records/4308656
+35	cycle_gan	Figshare	1	unrelated	"Supplementary materials and reproducible data-and-code archive for ""Beyond the concentric gradient: Polycentric facade-material gradients in Xi'an"""	https://figshare.com/articles/dataset/Untitled_Item/35509972
+35	cycle_gan	Figshare	2	unrelated	<b><i>Cooling or Dazzling: </i></b><b>Anti-Solar-Glare Strategy for Snowfield-Like Diffuse Radiative Cooling Surfaces</b>	https://figshare.com/articles/dataset/_b_i_Cooling_or_Dazzling_i_b_b_Anti-Solar-Glare_Strategy_for_Snowfield-Like_Diffuse_Radiative_Cooling_Surfaces_b_/35495896
+35	cycle_gan	Figshare	3	unrelated	The Open European BIPV Failure & Replacement Index (2026 Edition)	https://figshare.com/articles/dataset/The_Open_European_BIPV_Failure_Replacement_Index_2026_Edition_/35484745
+35	cycle_gan	Figshare	4	unrelated	Table 1_Seismic pounding between adjacent reinforced concrete moment frames: effects of separation gap, height mismatch and floor-to-column impact under MCER gr	https://frontiersin.figshare.com/articles/dataset/Table_1_Seismic_pounding_between_adjacent_reinforced_concrete_moment_frames_effects_of_separation_gap_height_mismatch_and_floor-to-column_impact_under_MCER_ground_motions_docx/35448730
+35	cycle_gan	Figshare	5	unrelated	Supplementary file 2_Workplace ostracism and job burnout among clinical nurses in tertiary hospitals: the mediating role of facades of conformity and the first-	https://frontiersin.figshare.com/articles/dataset/Supplementary_file_2_Workplace_ostracism_and_job_burnout_among_clinical_nurses_in_tertiary_hospitals_the_mediating_role_of_facades_of_conformity_and_the_first-stage_buffering_role_of_perceived_organizational_support_a_cross-sectional_study_/35293843
+35	cycle_gan	Hugging Face	1	same_dataset	huggan/facades	https://huggingface.co/datasets/huggan/facades
+35	cycle_gan	Hugging Face	2	unrelated	lansinuote/gen.3.facades	https://huggingface.co/datasets/lansinuote/gen.3.facades
+35	cycle_gan	Hugging Face	3	unrelated	LeandreSassi/facades	https://huggingface.co/datasets/LeandreSassi/facades
+35	cycle_gan	Hugging Face	4	unrelated	LeandreSassi/facades_DS	https://huggingface.co/datasets/LeandreSassi/facades_DS
+35	cycle_gan	Hugging Face	5	unrelated	french-open-data/perimetre-de-prescription-de-hauteur-de-facades-des-constructions-du-plu-h-de-la-metropole-de-ly	https://huggingface.co/datasets/french-open-data/perimetre-de-prescription-de-hauteur-de-facades-des-constructions-du-plu-h-de-la-metropole-de-ly
+35	cycle_gan	GitHub	1	unrelated	raghudeep/ParisArtDecoFacadesDataset	https://github.com/raghudeep/ParisArtDecoFacadesDataset
+35	cycle_gan	GitHub	2	unrelated	sijieaaa/Oxford-RobotCar-Facade	https://github.com/sijieaaa/Oxford-RobotCar-Facade
+35	cycle_gan	GitHub	3	unrelated	chrise96/3D_building_reconstruction	https://github.com/chrise96/3D_building_reconstruction
+35	cycle_gan	GitHub	4	unrelated	Ting-Devin-Han/City-Facade	https://github.com/Ting-Devin-Han/City-Facade
+35	cycle_gan	GitHub	5	unrelated	OloOcki/zaha	https://github.com/OloOcki/zaha
+35	cycle_gan	Kaggle	1	same_dataset	Facades Dataset	https://www.kaggle.com/datasets/balraj98/facades-dataset
+35	cycle_gan	Kaggle	2	related	pix2pix dataset	https://www.kaggle.com/datasets/vikramtiwari/pix2pix-dataset
+35	cycle_gan	Kaggle	3	unrelated	Facades-Generator	https://www.kaggle.com/datasets/utkarshsaxenadn/facadesgenerator
+35	cycle_gan	Kaggle	4	related	pix2pix Facades Dataset	https://www.kaggle.com/datasets/sabahesaraki/pix2pix-facades-dataset
+35	cycle_gan	Kaggle	5	unrelated	Irregular Facades (IRFs)	https://www.kaggle.com/datasets/liushuyuu/irregular-facades-irfs
+36	i_naturalist2017	Zenodo	1	unrelated	Artifact data: Anytime ROS 2: Timely Task Completion in Non-Preemptive Robotic Systems (RTAS 2026)	https://zenodo.org/records/24755201
+36	i_naturalist2017	Zenodo	2	unrelated	Is the newest YOLO the most robust? Code, results and per-image detections for a five-generation corruption-robustness benchmark of real-time detectors	https://zenodo.org/records/25717598
+36	i_naturalist2017	Zenodo	3	unrelated	Correspondances du soir entre trains et bus, tram ou métro dans 47 grandes gares françaises, 3, 7 et 8 novembre 2026 (données de l'étude « Le dernier bus attend	https://zenodo.org/records/23648692
+36	i_naturalist2017	Zenodo	4	unrelated	Trains SNCF supprimés, jour par jour, avec la cause annoncée par la SNCF	https://zenodo.org/records/25009879
+36	i_naturalist2017	Zenodo	5	unrelated	Historique des disponibilités TGV Max (Max Jeune et Max Senior), relevé chaque jour	https://zenodo.org/records/25009855
+36	i_naturalist2017	Hugging Face	1	unrelated	train-org/coco-val2017	https://huggingface.co/datasets/train-org/coco-val2017
+36	i_naturalist2017	Hugging Face	2	unrelated	train-org/coco-val2017-instance	https://huggingface.co/datasets/train-org/coco-val2017-instance
+36	i_naturalist2017	Kaggle	1	unrelated	COCO 2017 Keypoints	https://www.kaggle.com/datasets/asad11914/coco-2017-keypoints
+36	i_naturalist2017	Kaggle	2	unrelated	COCO 2017	https://www.kaggle.com/datasets/snikhilrao/coco-2017
+36	i_naturalist2017	Kaggle	3	unrelated	Extracted regions of interest from COCO val2017	https://www.kaggle.com/datasets/akashparua/extracted-regions-of-interest-from-coco-val2017
+36	i_naturalist2017	Kaggle	4	unrelated	LVIS_V1_VALID	https://www.kaggle.com/datasets/alexanderyyy/lvis-v1-valid
+36	i_naturalist2017	Kaggle	5	unrelated	coco_train_val2017	https://www.kaggle.com/datasets/bobxxxl/coco-train-val2017
+37	i_naturalist2017	Zenodo	1	unrelated	Simulated EBSD dataset	https://zenodo.org/records/13368338
+37	i_naturalist2017	Zenodo	2	unrelated	Synthetic Images for Medieval Musical Iconography	https://zenodo.org/records/15552543
+37	i_naturalist2017	Zenodo	3	unrelated	AGS - Raven detection dataset: 2025 training images (cameras C1, C3, C5, C7)	https://zenodo.org/records/25392728
+37	i_naturalist2017	Zenodo	4	unrelated	AGS - Raven detection dataset: 2025 training images (camera C6)	https://zenodo.org/records/25392726
+37	i_naturalist2017	Zenodo	5	unrelated	AGS - Raven detection dataset: 2025 test images (camera C2)	https://zenodo.org/records/25392724
+37	i_naturalist2017	Figshare	1	unrelated	<p>Sensitivity of the test results to near-duplicate street-view scenes across all nine five-seed configurations (45 runs): perceptual-hash distances of every t	https://plos.figshare.com/articles/dataset/_p_Sensitivity_of_the_test_results_to_near-duplicate_street-view_scenes_across_all_nine_five-seed_configurations_45_runs_perceptual-hash_distances_of_every_test_image_to_its_nearest_train_val_image_test-set_connected-component_scene_cluster/35523564
+37	i_naturalist2017	Figshare	2	unrelated	<b>Spatial Epistemic Collapse: Quantifying Spatial Bias in Generative GeoAI Using Street View Imagery</b>	https://figshare.com/articles/dataset/_b_Spatial_Epistemic_Collapse_Quantifying_Spatial_Bias_in_Generative_GeoAI_Using_Street_View_Imagery_b_/31855516
+37	i_naturalist2017	Figshare	3	unrelated	Five types of road surface street view images and corresponding mask datasets	https://figshare.com/articles/dataset/Five_types_of_road_surface_street_view_images_and_corresponding_mask_datasets/35239324
+37	i_naturalist2017	Figshare	4	unrelated	POLAR-19: Oriented bounding box dataset for rotated object detection in geostationary satellite imagery	https://figshare.com/articles/dataset/POLAR-19/35055883
+37	i_naturalist2017	Figshare	5	unrelated	AGHRI: A dataset and benchmark for multimodal robot perception of humans in agricultural and off-road environments	https://repository.lincoln.ac.uk/articles/dataset/AGHRI_A_dataset_for_multimodal_robot_perception_of_humans_in_agricultural_and_off-road_environments/32982638
+37	i_naturalist2017	Hugging Face	1	unrelated	BoyangZ/text_vqa_train_val_images	https://huggingface.co/datasets/BoyangZ/text_vqa_train_val_images
+37	i_naturalist2017	Hugging Face	2	unrelated	ymliu0529/text_vqa_train_val_images	https://huggingface.co/datasets/ymliu0529/text_vqa_train_val_images
+37	i_naturalist2017	Hugging Face	3	unrelated	yuvaakash1610/01_Train_Val_Oil_Spill_images	https://huggingface.co/datasets/yuvaakash1610/01_Train_Val_Oil_Spill_images
+37	i_naturalist2017	GitHub	1	unrelated	Aravinda89/split_train_eval_test	https://github.com/Aravinda89/split_train_eval_test
+37	i_naturalist2017	GitHub	2	unrelated	zeexan-dev/dataset-division-to-train-val-test-python	https://github.com/zeexan-dev/dataset-division-to-train-val-test-python
+37	i_naturalist2017	GitHub	3	unrelated	weiykong/imgclean	https://github.com/weiykong/imgclean
+37	i_naturalist2017	GitHub	4	unrelated	Far3s18/ImageTriSplit-Fast-Image-Dataset-Split-Tool-for-Deep-Learning	https://github.com/Far3s18/ImageTriSplit-Fast-Image-Dataset-Split-Tool-for-Deep-Learning
+37	i_naturalist2017	GitHub	5	unrelated	amoguscbd6969/CIFAR-10-dataset-mini	https://github.com/amoguscbd6969/CIFAR-10-dataset-mini
+37	i_naturalist2017	Kaggle	1	unrelated	Chest X-Ray Images (Pneumonia)	https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia
+37	i_naturalist2017	Kaggle	2	unrelated	Grocery Image Classification: 104 Classes	https://www.kaggle.com/datasets/mdsifatullahsheikh/grocery-image-classification-104-classes
+37	i_naturalist2017	Kaggle	3	unrelated	Coco Car Damage Detection Dataset	https://www.kaggle.com/datasets/lplenka/coco-car-damage-detection-dataset
+37	i_naturalist2017	Kaggle	4	unrelated	Fruits 100	https://www.kaggle.com/datasets/marquis03/fruits-100
+37	i_naturalist2017	Kaggle	5	unrelated	Chest X-Ray (Pneumonia,Covid-19,Tuberculosis)	https://www.kaggle.com/datasets/jtiptj/chest-xray-pneumoniacovid19tuberculosis
+38	lost_and_found	Hugging Face	1	unrelated	ShayManor/gtCoarse	https://huggingface.co/datasets/ShayManor/gtCoarse
+38	lost_and_found	Kaggle	1	unrelated	gtCoarse	https://www.kaggle.com/datasets/sadeghkalami/gtcoarse
+38	lost_and_found	Kaggle	2	unrelated	foggy-driving-hunggiang	https://www.kaggle.com/datasets/giangtunhng/foggy-driving-hunggiang
+38	lost_and_found	Kaggle	3	unrelated	Foggy Driving Dataset	https://www.kaggle.com/datasets/washingtongold/foggy-driving
+38	lost_and_found	Kaggle	4	unrelated	citysc	https://www.kaggle.com/datasets/qikangdeng/citysc
+38	lost_and_found	Kaggle	5	unrelated	foggy_driving	https://www.kaggle.com/datasets/anhnguyen0812/foggy-driving
+39	lost_and_found	Kaggle	1	unrelated	Cityscapes dataset - images/masks/annota. 70/15/15	https://www.kaggle.com/datasets/fokrulbhuiyan/cityscapes-dataset-imagesmasksannota-701515
+40	lost_and_found	Hugging Face	1	unrelated	mmassonn/CarSegmentation_leftImg8bit	https://huggingface.co/datasets/mmassonn/CarSegmentation_leftImg8bit
+40	lost_and_found	Hugging Face	2	unrelated	ShayManor/leftImg8bit_trainvaltest	https://huggingface.co/datasets/ShayManor/leftImg8bit_trainvaltest
+40	lost_and_found	Kaggle	1	unrelated	Cityscapes	https://www.kaggle.com/datasets/kavithak1388/cityscapes
+40	lost_and_found	Kaggle	2	unrelated	cityscapes_leftImg8bit_trainvaltest	https://www.kaggle.com/datasets/chrisviviers/cityscapes-leftimg8bit-trainvaltest
+40	lost_and_found	Kaggle	3	unrelated	Cityscape Dataset: Urban Street Scene Segmentation	https://www.kaggle.com/datasets/electraawais/cityscape-dataset
+40	lost_and_found	Kaggle	4	unrelated	idd-segmentation	https://www.kaggle.com/datasets/sounakp/idd-segmentation
+40	lost_and_found	Kaggle	5	unrelated	cityscapes-leftimg8bit-train-video30fps_full	https://www.kaggle.com/datasets/mohotta/cityscapes-leftimg8bit-train-video30fps-full
+41	sun397	Zenodo	1	unrelated	Standard contexts and arrow-closed subcontexts of integer partition lattices.	https://zenodo.org/records/18895343
+41	sun397	Zenodo	2	unrelated	Data from: Phylogenomic resolution of scorpions reveals multilevel discordance with morphological phylogenetic signal	https://zenodo.org/records/4961663
+41	sun397	Zenodo	3	unrelated	Data from: Phylogeny of frogs of the Physalaemus pustulosus species group, with an examination of data incongruence	https://zenodo.org/records/4953612
+41	sun397	Zenodo	4	unrelated	HyperTex-Splits: Standardized Train-Test Partitions for Fibre Composition Estimation	https://zenodo.org/records/21869714
+41	sun397	Zenodo	5	unrelated	Data from: Phylogenomic interrogation of Arachnida reveals systemic conflicts in phylogenetic signal	https://zenodo.org/records/4935834
+41	sun397	Figshare	1	unrelated	pone.0358018.t008 - <p> </p>	https://plos.figshare.com/articles/dataset/pone_0358018_t008_-_p_p_/35533319
+41	sun397	Figshare	2	unrelated	<p>Comparison of algorithm optimization experiments.</p>	https://plos.figshare.com/articles/dataset/_p_Comparison_of_algorithm_optimization_experiments_p_/35533313
+41	sun397	Figshare	3	unrelated	<p>Parameter settings.</p>	https://plos.figshare.com/articles/dataset/_p_Parameter_settings_p_/35533307
+41	sun397	Figshare	4	unrelated	<p>CEC2017 Experimental results (Dim = 30).</p>	https://plos.figshare.com/articles/dataset/_p_CEC2017_Experimental_results_Dim_30_p_/35533301
+41	sun397	Figshare	5	unrelated	<p>Compare algorithm parameter settings.</p>	https://plos.figshare.com/articles/dataset/_p_Compare_algorithm_parameter_settings_p_/35533298
+41	sun397	Hugging Face	1	unrelated	partitionsofunity/DataComp-test	https://huggingface.co/datasets/partitionsofunity/DataComp-test
+41	sun397	Hugging Face	2	unrelated	partitionsofunity/DataComp-1B	https://huggingface.co/datasets/partitionsofunity/DataComp-1B
+41	sun397	Hugging Face	3	unrelated	conceptofmind/koala-partitions	https://huggingface.co/datasets/conceptofmind/koala-partitions
+41	sun397	Hugging Face	4	unrelated	khoaguin/pima-indians-diabetes-database-partitions	https://huggingface.co/datasets/khoaguin/pima-indians-diabetes-database-partitions
+41	sun397	Hugging Face	5	unrelated	khoaguin/iris-partitions	https://huggingface.co/datasets/khoaguin/iris-partitions
+41	sun397	GitHub	1	unrelated	zongshenmu/GraphPartitioners	https://github.com/zongshenmu/GraphPartitioners
+41	sun397	GitHub	2	unrelated	DRL/blobtools	https://github.com/DRL/blobtools
+41	sun397	GitHub	3	unrelated	brian-cleary/LatentStrainAnalysis	https://github.com/brian-cleary/LatentStrainAnalysis
+41	sun397	GitHub	4	unrelated	jiwei0921/RGBD-SOD-datasets	https://github.com/jiwei0921/RGBD-SOD-datasets
+41	sun397	GitHub	5	unrelated	conrad-blucher-institute/partitionshap-multiband-demo	https://github.com/conrad-blucher-institute/partitionshap-multiband-demo
+41	sun397	Kaggle	1	unrelated	Latest LLM API Pricing Snapshot	https://www.kaggle.com/datasets/kaitoland/latest-llm-api-pricing-snapshot
+41	sun397	Kaggle	2	unrelated	Jute Pest	https://www.kaggle.com/datasets/alsaniipe/jute-pest
+41	sun397	Kaggle	3	unrelated	Brazilian Portuguese Sentiment Analysis Datasets	https://www.kaggle.com/datasets/fredericods/ptbr-sentiment-analysis-datasets
+41	sun397	Kaggle	4	unrelated	10 Big Cats of the Wild - Image Classification	https://www.kaggle.com/datasets/gpiosenka/cats-in-the-wild-image-classification
+41	sun397	Kaggle	5	unrelated	Fruits Dataset	https://www.kaggle.com/datasets/shivamardeshna/fruits-dataset
+42	tedlium	Zenodo	1	unrelated	Cognition-Aware Object Detection for Physical Education	https://zenodo.org/records/16412963
+42	tedlium	Zenodo	2	unrelated	Title Pages of Early Modern Mathematical Books (1482–1705): Transcriptions, Metadata and Semantic Classifications	https://zenodo.org/records/24724057
+42	tedlium	Zenodo	3	unrelated	Combat-Monitor: Dual-Stream Attention Framework for Athlete Wellbeing	https://zenodo.org/records/16431329
+43	tedlium	Zenodo	1	unrelated	A multi-station volcano-tectonic earthquakes monitoring based on Transfer Learning techniques.	https://zenodo.org/records/7755506
+43	tedlium	Zenodo	2	unrelated	Data from: Sustained neurotrophin-3 delivery from hyaluronic acid hydrogels for neural tissue regeneration	https://zenodo.org/records/8342673
+43	tedlium	Zenodo	3	unrelated	Beyond intention: explaining food waste behavior through socio-cultural context and food-related practices in Japan	https://zenodo.org/records/21721085
+43	tedlium	Zenodo	4	unrelated	Replication Package: Assessing time-based and range-based strategies for commit assignment to releases	https://zenodo.org/records/4408025
+43	tedlium	Zenodo	5	unrelated	IsoformCheck v1 database of HPRC release 2 and HGSVC release 3 samples	https://zenodo.org/records/17541941
+43	tedlium	Hugging Face	1	same_dataset	Allen172/Tedlium-release3-test	https://huggingface.co/datasets/Allen172/Tedlium-release3-test
+44	wikihow	Zenodo	1	unrelated	"Train and test data for ""Cut-Detector: A Tool for Automated Temporal Analysis of Late Cytokinetic Events"""	https://zenodo.org/records/21528406
+44	wikihow	Zenodo	2	unrelated	Mechanical MNIST crack path extended version	https://zenodo.org/records/5149019
+44	wikihow	Zenodo	3	unrelated	Text files from Gutenberg database	https://zenodo.org/records/3360392
+44	wikihow	Zenodo	4	unrelated	The raw data recorded by the WIOBSS on 22 and 23 July 2009	https://zenodo.org/records/5036633
+44	wikihow	Zenodo	5	unrelated	MAASive - Platform Company Data: Services, products, supply chains, simulations - TXT	https://zenodo.org/records/25016128
+44	wikihow	Figshare	1	unrelated	"Data for ""Amorphous Ni₀.₇₅Fe₀.₂₅O: melt-quench AIMD configurations, DFT+U/Bader oxidation-state analyses, ΔSCF O 1s core-level shifts, and a MACE interatomic po"	https://figshare.com/articles/dataset/Amorphous_Ni_Fe_O_melt-quench_AIMD_configurations_DFT_U_Bader_oxidation-state_analyses_SCF_O_1s_core-level_shifts_and_a_MACE_interatomic_potential/33075551
+44	wikihow	Figshare	2	unrelated	Locked Results Archive and Post-Hoc Audit Tables (v0.4.1): Monotonicity Direction Policies for Ordinal Prediction under Within-Distribution Evaluation	https://figshare.com/articles/dataset/Locked_Results_Archive_and_Post-Hoc_Audit_Tables_v0_4_1_Monotonicity_Direction_Policies_for_Ordinal_Prediction_under_Within-Distribution_Evaluation/35385031
+44	wikihow	Figshare	3	unrelated	"Dataset and code for ""Machine Learning for Photoelectron Diffraction: Modulation Targets and Neighbour Encoders"""	https://figshare.com/articles/dataset/Dataset_and_code_for_Machine_Learning_for_Photoelectron_Diffraction_Modulation_Targets_and_Neighbour_Encoders_/35254228
+44	wikihow	Figshare	4	unrelated	<b>Data and code from</b><b> the article: </b><b>Impact of preprocessing strategies for MALDI-TOF mass spectrometry data on machine learning-based antimicrobial	https://figshare.com/articles/dataset/_b_Data_and_code_from_b_b_the_article_b_b_Impact_of_preprocessing_strategies_for_MALDI-TOF_mass_spectrometry_data_on_machine_learning-based_antimicrobial_resistance_prediction_b_/32923523
+44	wikihow	Figshare	5	unrelated	Data for Vibration serviceability of a GFRP railway crossing due to pedestrians and train excitation	https://figshare.warwick.ac.uk/articles/dataset/Data_for_Vibration_serviceability_of_a_GFRP_railway_crossing_due_to_pedestrians_and_train_excitation/33804298
+44	wikihow	GitHub	1	unrelated	xzessmedia/YoloDatasetProcessor	https://github.com/xzessmedia/YoloDatasetProcessor
+44	wikihow	GitHub	2	unrelated	shhubhxm/Skin-Disease-Detection-Team-Technophile	https://github.com/shhubhxm/Skin-Disease-Detection-Team-Technophile
+44	wikihow	GitHub	3	unrelated	PRAKASAM2204/git-remote-add-origin-https-github.com-PRAKASAM2204-Getting-and-Cleaning-Data-Course-Project.git-g	https://github.com/PRAKASAM2204/git-remote-add-origin-https-github.com-PRAKASAM2204-Getting-and-Cleaning-Data-Course-Project.git-g
+44	wikihow	GitHub	4	unrelated	abushleakh3432-tech951/run_analysis.R	https://github.com/abushleakh3432-tech951/run_analysis.R
+44	wikihow	GitHub	5	unrelated	Ngolobe/Product-Feature-Detection-Using-NER	https://github.com/Ngolobe/Product-Feature-Detection-Using-NER
+44	wikihow	Kaggle	1	unrelated	Drone Dataset (UAV)	https://www.kaggle.com/datasets/dasmehdixtr/drone-dataset-uav
+44	wikihow	Kaggle	2	unrelated	Traffic Violation Detection Dataset	https://www.kaggle.com/datasets/guisahanes/traffic-violation-detection-dataset
+44	wikihow	Kaggle	3	unrelated	potholes, cracks and openmanholes (Road Hazards)	https://www.kaggle.com/datasets/sabidrahman/pothole-cracks-and-openmanhole
+44	wikihow	Kaggle	4	unrelated	Facial Expression Image Data AFFECTNET YOLO Format	https://www.kaggle.com/datasets/fatihkgg/affectnet-yolo-format
+44	wikihow	Kaggle	5	unrelated	Weapon Detection Dataset	https://www.kaggle.com/datasets/snehilsanyal/weapon-detection-test
+45	wikihow	Zenodo	1	unrelated	Text files from Gutenberg database	https://zenodo.org/records/3360392
+45	wikihow	Zenodo	2	unrelated	Time-dependent behavior and modeling of drug particle depots in nonionic surfactant systems	https://zenodo.org/records/17522082
+45	wikihow	Zenodo	3	unrelated	MAASive - Platform Company Data: Services, products, supply chains, simulations - TXT	https://zenodo.org/records/25016128
+45	wikihow	Zenodo	4	unrelated	TABLE 8 in Mandibular evidence for the presence of extant Colobini in the African fossil record	https://zenodo.org/records/21463095
+45	wikihow	Zenodo	5	unrelated	TABLE 3 in Mandibular evidence for the presence of extant Colobini in the African fossil record	https://zenodo.org/records/21463081
+45	wikihow	Figshare	1	unrelated	<b>Myelin oligodendrocyte glycoprotein (MOG) Degradome Foundation Atlas</b>	https://rdr.ucl.ac.uk/articles/dataset/_b_Myelin_oligodendrocyte_glycoprotein_MOG_Degradome_Foundation_Atlas_b_/30336409
+45	wikihow	Figshare	2	unrelated	Underwater Drowning Detection Dataset	https://figshare.com/articles/dataset/Underwater_Drowning_Detection_Dataset/29497235
+45	wikihow	Figshare	3	unrelated	Esefjorden Marine Vegetation Segmentation Dataset (EMVSD)	https://figshare.com/articles/dataset/The_Fjord_Dataset/24072606
+45	wikihow	Figshare	4	unrelated	Electro Textures Dataset	https://figshare.com/articles/dataset/Electro_Textures_Dataset_vol_1/9722723
+45	wikihow	GitHub	1	unrelated	ERAMITDHOMNE/hadoop---spark-bigdata-project	https://github.com/ERAMITDHOMNE/hadoop---spark-bigdata-project
+45	wikihow	GitHub	2	unrelated	reedsfeed/Paperpals3D	https://github.com/reedsfeed/Paperpals3D
+45	wikihow	Kaggle	1	unrelated	Traffic Violation Detection Dataset	https://www.kaggle.com/datasets/guisahanes/traffic-violation-detection-dataset
+45	wikihow	Kaggle	2	unrelated	Weapon Detection Dataset	https://www.kaggle.com/datasets/snehilsanyal/weapon-detection-test
+45	wikihow	Kaggle	3	unrelated	Construction Site Safety Image Dataset Roboflow	https://www.kaggle.com/datasets/snehilsanyal/construction-site-safety-image-dataset-roboflow
+45	wikihow	Kaggle	4	unrelated	PPE Dataset	https://www.kaggle.com/datasets/waquarahmed1/ppe-dataset
+45	wikihow	Kaggle	5	unrelated	License Plate Detection Dataset ANPR (YOLO Format)	https://www.kaggle.com/datasets/harshitsingh09/license-plate-detection-dataset-anpr-yolo-format
+46	wikipedia	Zenodo	1	unrelated	WikiSnap25: Datasets for Wikipedia Article and Wikidata Entity Research	https://zenodo.org/records/18816677
+46	wikipedia	Zenodo	2	unrelated	Wikipedia August 2025 (MoNaCo subset) - Neo4j - Harrier v1 0.6b embedded	https://zenodo.org/records/21888893
+46	wikipedia	Zenodo	3	unrelated	Lume's journal articles XML files	https://zenodo.org/records/3382313
+46	wikipedia	Zenodo	4	unrelated	Pyrrhic Press Articles 10.10.2024	https://zenodo.org/records/13917313
+46	wikipedia	Zenodo	5	unrelated	Hindawi XML Corpus - 2 April, 2024	https://zenodo.org/records/13922492

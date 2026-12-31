@@ -2,7 +2,36 @@
 
 Updated 2026-12-31 UTC. Earlier dated sections below describe historical builds.
 
-## Deferred access-check review findings — 2026-12-31
+## Optional repository precision — 2026-12-31
+
+- Owner authorized the live check. `scripts/benchmark_repositories.py` sent the
+  46 broken-link URL terms to each optional repository, serially per repository
+  with no retries, from 20:09 to 20:15 UTC. Results and method are in
+  [evaluation](docs/evaluation.md); raw observations and every judgment are in
+  docs/readiness/repository-precision.jsonl and repository-precision-judgments.tsv.
+- Judged by hand from titles and descriptions only, 56 of 652 leads (8.6%) name the
+  intended dataset and 115 (17.6%) name or use it. Kaggle 23.3%, Hugging Face
+  15.1%, Zenodo 1.0%, Figshare 1.0%, GitHub 0.9%. Same-dataset leads appeared in
+  15 of 46 cases, including three that the baseline left without any candidate.
+- Harvard Dataverse returned HTTP 429 without Retry-After to all 46 searches and
+  to one later probe, so its precision is unmeasured. The earlier Iris probe also
+  got 429. The cause (an IP-level or client block) is unknown.
+- Pushed 3d5b4f3 and cc8fd55 (the AGENTS.md restructure) to origin/main.
+- Hosted check, 20:20 UTC: Claude in Chrome was not connected, so an isolated
+  headless Firefox loaded https://relink.streamlit.app/. The app was asleep; one
+  wake click later it rendered ReLink with Find datasets, Find papers and
+  License & source tabs, the "Also search" repository control and no error box.
+  No search ran. The exact deployed commit is not visible on the page.
+- Two hosted settings still need the owner: the source link points at
+  5b5f85d, 34 commits behind cc8fd55, so RELINK_SOURCE_URL does not offer the
+  deployed source; and the sidebar offers "Sign in for private history", so
+  the Cloud secrets still enable history. Set RELINK_SOURCE_URL to
+  https://github.com/crqzyexprees/relink/tree/cc8fd55c78bb407de2193f70e029a9e441e54c80
+  (or the commit actually deployed) and RELINK_HISTORY_ENABLED = "0".
+- Decisions not made: whether to change default repository choices, add
+  Dataverse authentication, or warn about generic file names. These are product
+  decisions for the owner. No app code changed in this step.
+
 
 - Closed the issue noted after the M4 review and all six deferred minor
   findings. Each code fix has a test that failed first; the two wording fixes

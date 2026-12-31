@@ -74,6 +74,57 @@ with 25 seconds for reads got five completed empty searches on the first five ti
 The Iris control received HTTP 500 on list search. Its separate single DOI endpoint
 returned a dataset record. Results above preserve the original run.
 
+# Optional repositories, 31 December 2026
+
+The six optional repositories received the same 46 broken file URLs between 20:09
+and 20:15 UTC. Each repository got the search terms the app derives from a URL,
+the file name without its extension, for example `train labels idx1 ubyte`. All
+46 term sets were distinct. Requests to one repository ran serially, 7 seconds apart
+for GitHub, 3 for Harvard Dataverse and 1.5 for the rest, with no retries. Up to
+five leads per search were kept.
+
+Each lead was judged by hand from its returned title and description only. No
+files were opened, so contents and completeness are unverified.
+
+- **Same dataset:** a dataset listing presented as the intended dataset (and the
+  same release, where the link names one), in any packaging, split or subset.
+- **Related:** names the intended dataset, but is a different release, derived
+  annotations, captions, features or results, or code that uses it.
+- **Unrelated:** everything else, including listings whose only shared feature is a
+  generic name such as `gtCoarse` or `facades`.
+
+| Repository | Searches completed | Leads | Same dataset | Related | Same-dataset precision | Same or related | Cases with a same-dataset lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kaggle | 46 | 163 | 38 | 10 | 23.3% | 29.4% | 12 |
+| Hugging Face | 46 | 93 | 14 | 12 | 15.1% | 28.0% | 7 |
+| Zenodo | 46 | 192 | 2 | 8 | 1.0% | 5.2% | 2 |
+| Figshare | 46 | 96 | 1 | 6 | 1.0% | 7.3% | 1 |
+| GitHub | 46 | 108 | 1 | 23 | 0.9% | 22.2% | 1 |
+| Harvard Dataverse | 0 | 0 | — | — | not measured | not measured | — |
+| **All five measured** | 230 | 652 | 56 | 59 | 8.6% | 17.6% | 15 |
+
+Harvard Dataverse returned HTTP 429 without Retry-After to all 46 searches,
+starting with the first. One separate probe at 20:17:27 UTC also returned HTTP 429.
+Its precision is unknown, not zero.
+
+**What this shows.** Same-dataset leads appeared in 15 of 46 cases. Where Kaggle
+or Hugging Face returned any same-dataset lead, the first lead was one. Generic
+file names (`train.txt`, `images`, `benchmark`, `Annotations`) returned only
+unrelated leads. Zenodo and Figshare mostly matched words such as "test", "txt" and
+"benchmark" in unrelated research records. All 23 related GitHub leads are code
+that trains on, loads or downloads the dataset. The DataCite and Internet
+Archive baseline found no candidate for 25 cases; optional repositories supplied a
+same-dataset lead for three of them (33–35, CycleGAN `cezanne2photo`,
+`cityscapes` and `facades`). Higher precision means a lead is more often the right
+dataset by name, not that its files match the original.
+
+Cases with same-dataset leads: 3, 5–9, 14, 16, 18, 20, 26, 33–35 and 43. The
+[observations](readiness/repository-precision.jsonl) keep each search's status,
+time, terms and leads. The [judgments](readiness/repository-precision-judgments.tsv)
+list every lead. To repeat, run
+`.venv/bin/python -m scripts.benchmark_repositories > /tmp/relink-repositories.jsonl`.
+Results can change as listings are added or removed.
+
 # Real examples to try in ReLink
 
 Live check started **2026-10-25 00:16:35 UTC** (October 24 in America/New_York).
