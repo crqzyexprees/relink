@@ -12,14 +12,13 @@ from datetime import datetime, timezone
 import re
 
 from relink.dataset_models import DatasetPreview
-from relink.identifiers import candidate_id, url_filename
+from relink.identifiers import candidate_id, capture_timestamp, url_filename
 from relink.models import AccessCheck, AccessStatus, Candidate, CurrentStatus, RankedCandidate
 from relink.network import PublicHTTPClient, RequestFailure
 
 
 ACCESS_PREFIX_BYTES = 8192
 CHECKED_TOP_RESULTS = 3
-_WAYBACK = re.compile(r'https?://web\.archive\.org/web/([0-9]{14})(?:id_)?/(.+)')
 _HTML_TYPES = ('text/html', 'application/xhtml+xml')
 _TEXT_FORMATS = {'text/csv': 'csv', 'text/tab-separated-values': 'tsv'}
 _SIGNATURES = ((b'\x1f\x8b', 'gzip'), (b'PK\x03\x04', 'zip'), (b'%PDF-', 'pdf'), (b'PAR1', 'parquet'),
@@ -49,12 +48,6 @@ def check_current_url(url: str, client: PublicHTTPClient) -> CurrentStatus:
     )
 
 
-def capture_timestamp(url: str) -> str | None:
-    """14-digit Wayback capture time in a replay address, or None for any other URL."""
-    match = _WAYBACK.fullmatch(url) if isinstance(url, str) else None
-    return match[1] if match else None
-
-
 def _target(candidate: Candidate) -> tuple[str | None, bool]:
     if candidate.source == 'internet_archive':
         # The API-reported replay address as returned. Wayback raw mode (id_) can
@@ -70,7 +63,8 @@ def _target(candidate: Candidate) -> tuple[str | None, bool]:
         content = provenance.metadata.get('contentUrl')
         options = [content] if isinstance(content, str) else content if isinstance(content, (list, tuple)) else []
         for value in options:
-            if isinstance(value, str) and value.strip():
+            # s3://, ftp:// and similar links cannot be checked; fall back to the record page.
+            if isinstance(value, str) and value.strip().casefold().startswith(('https://', 'http://')):
                 return value.strip(), False
     return candidate.url or candidate.archived_url, False
 
@@ -166,11 +160,17 @@ def access_from_preview(preview: DatasetPreview) -> AccessCheck | None:
     main_type = content_type.split(';', 1)[0].strip().casefold()
     redirects = metadata.get('redirects', ())
     redirects = tuple(r for r in redirects if isinstance(r, str)) if isinstance(redirects, (list, tuple)) else ()
-    base = dict(url=preview.url, final_url=preview.url, http_status=code, content_type=content_type,
+    requested = metadata.get('requested_url')
+    requested = requested if isinstance(requested, str) and requested else preview.url
+    sizes = {name: metadata.get(key) for name, key in (('content-range', 'content_range'), ('content-length', 'content_length'))
+             if isinstance(metadata.get(key), str)}
+    base = dict(url=requested, final_url=preview.url, http_status=code, content_type=content_type,
                 bytes_read=preview.bytes_read, redirects=redirects, source='dataset_sample',
-                checked_at=preview.retrieved_at, looks_like_file_url=True)
+                checked_at=preview.retrieved_at, looks_like_file_url=True,
+                advertised_bytes=_advertised(sizes, code) if code is not None else None)
     if preview.status == 'sampled':
-        path = (url_filename(preview.url.removesuffix('/content')) or '').casefold()
+        # The sample chose its delimiter from the requested address, which a redirect may not repeat.
+        path = (url_filename(requested.removesuffix('/content')) or '').casefold()
         return AccessCheck(AccessStatus.ACCESSIBLE_FILE, 'ok', detected_format='tsv' if path.endswith('.tsv') else 'csv',
                            detail='The dataset sample read a CSV/TSV prefix from this address.', **base)
     if code is not None and 200 <= code < 300 and main_type in _HTML_TYPES:
@@ -186,7 +186,8 @@ def access_from_preview(preview: DatasetPreview) -> AccessCheck | None:
         return AccessCheck(AccessStatus.INCONCLUSIVE, preview.status, retry_after=retry_after,
                            detail='The dataset sample request did not complete; no automatic retry.', **base)
     if preview.status == 'error':
-        return AccessCheck(AccessStatus.INCONCLUSIVE, 'http_status', detail=f'HTTP {code}: availability is unknown.', **base)
+        reason = 'server_error' if code is not None and code >= 500 else 'http_status'
+        return AccessCheck(AccessStatus.INCONCLUSIVE, reason, detail=f'HTTP {code}: availability is unknown.', **base)
     return None
 
 
@@ -199,7 +200,9 @@ def check_ranked_access(ranked: Iterable[RankedCandidate], *, client: PublicHTTP
             samples.setdefault(preview.candidate_id, preview)
     checked = []
     for position, item in enumerate(ranked):
-        existing = item.access if item.access and item.access.status != AccessStatus.NOT_CHECKED else None
+        # A carried "no address" result goes stale once a merged record supplies one.
+        existing = item.access if item.access and item.access.status not in (
+            AccessStatus.NOT_CHECKED, AccessStatus.METADATA_ONLY) else None
         if existing is not None:
             checked.append(item)
         elif position < CHECKED_TOP_RESULTS or item.candidate.source == 'internet_archive':

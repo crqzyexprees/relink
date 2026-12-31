@@ -11,6 +11,7 @@ import io
 from urllib.parse import urlsplit
 
 from relink.dataset_models import DatasetPreview
+from relink.identifiers import capture_timestamp
 from relink.network import PublicHTTPClient, RequestFailure
 
 
@@ -115,13 +116,24 @@ def _sample(body: bytes, delimiter: str, truncated: bool):
     return clipped[0], clipped[1:], bounded
 
 
-def _metadata(headers, code, redirects):
+def _metadata(headers, code, redirects, requested):
     # Only provenance needed for the sample; never preserve cookies or tokens.
-    metadata = {'http_status': code, 'redirects': list(redirects)}
+    metadata = {'http_status': code, 'redirects': list(redirects), 'requested_url': requested}
     for name in ('content-type', 'content-length', 'content-range', 'retry-after'):
         if name in headers:
             metadata[name.replace('-', '_')] = headers[name][:500]
     return metadata
+
+
+def _other_capture(requested: str, final: str, preview: DatasetPreview) -> DatasetPreview | None:
+    """Rows from a capture other than the one requested are never shown or assessed."""
+    reported, landed = capture_timestamp(requested), capture_timestamp(final)
+    if not reported or landed == reported:
+        return None
+    # Point at the requested capture; the redirect target was not what the record advertised.
+    return replace(preview, status='different_capture', url=requested, headers=(), rows=(), detail=(
+        f'The Internet Archive redirected to a different capture ({landed or "outside the archive"}); '
+        f'no sample from the requested capture ({reported}) was kept. ' + _BOUNDS))
 
 
 def preview_candidate(candidate, *, client: PublicHTTPClient) -> DatasetPreview:
@@ -137,7 +149,10 @@ def preview_candidate(candidate, *, client: PublicHTTPClient) -> DatasetPreview:
     except RequestFailure as exc:
         preview = DatasetPreview(exc.status, url=exc.url, retrieved_at=started_at,
             bytes_read=len(exc.body), detail=exc.detail + ' ' + _BOUNDS,
-            truncated=bool(exc.body), response_metadata=_metadata(exc.headers, exc.http_status, exc.redirects))
+            truncated=bool(exc.body), response_metadata=_metadata(exc.headers, exc.http_status, exc.redirects, url))
+        moved = _other_capture(url, exc.url, preview)
+        if moved is not None:
+            return moved
         # An interrupted prefix can still retain earlier complete records. Its
         # failure status remains visible; invalid ranges/content are never parsed.
         if exc.body and exc.status in ('timeout', 'network_error'):
@@ -149,7 +164,10 @@ def preview_candidate(candidate, *, client: PublicHTTPClient) -> DatasetPreview:
         return preview
     preview = DatasetPreview('sampled', url=result.final_url, retrieved_at=started_at,
         bytes_read=len(result.body), detail=_BOUNDS, truncated=result.truncated,
-        response_metadata=_metadata(result.headers, result.http_status, result.redirects))
+        response_metadata=_metadata(result.headers, result.http_status, result.redirects, url))
+    moved = _other_capture(url, result.final_url, preview)
+    if moved is not None:
+        return moved
     if result.http_status not in (200, 206):
         status = {429: 'rate_limited', 404: 'not_found', 410: 'not_found',
                   401: 'blocked', 403: 'blocked'}.get(result.http_status, 'error')

@@ -324,3 +324,47 @@ def test_datacite_advertised_content_url_string_and_archive_direct_url_are_suppo
         result = preview(candidate, lambda r: httpx.Response(200, content=b'a,b\n1,2\n'))
         assert result.status == 'sampled'
         assert result.rows == (('1', '2'),)
+
+
+REPORTED = 'http://web.archive.org/web/20200102030405/https://example.org/data.csv'
+OTHER_CAPTURE = 'https://web.archive.org/web/20200306100820/https://example.org/data.csv'
+
+
+def archive_capture():
+    return Candidate('https://example.org/data.csv', REPORTED, '20200102030405', 'internet_archive', url=REPORTED)
+
+
+def redirect_to_other_capture(final_response):
+    def handler(request):
+        if request.url.path.startswith('/web/20200102030405/'):
+            return httpx.Response(302, headers={'Location': OTHER_CAPTURE})
+        return final_response()
+    return handler
+
+
+def test_archive_sample_from_a_different_capture_is_discarded():
+    result = preview(archive_capture(), redirect_to_other_capture(
+        lambda: httpx.Response(200, content=b'a,b\n1,2\n', headers={'Content-Type': 'text/csv'})))
+    assert result.status == 'different_capture'
+    assert (result.headers, result.rows) == ((), ())
+    assert '20200306100820' in result.detail and '20200102030405' in result.detail
+    assert result.url == REPORTED
+
+
+def test_interrupted_archive_sample_from_a_different_capture_keeps_no_rows():
+    class Interrupted(httpx.SyncByteStream):
+        def __iter__(self):
+            yield b'a,b\n1,2\ncut'
+            raise httpx.ReadTimeout('interrupted')
+    result = preview(archive_capture(), redirect_to_other_capture(lambda: httpx.Response(200, stream=Interrupted())))
+    assert result.status == 'different_capture'
+    assert (result.headers, result.rows) == ((), ())
+
+
+def test_archive_sample_within_the_reported_capture_is_kept():
+    def handler(request):
+        if request.url.scheme == 'http':
+            return httpx.Response(302, headers={'Location': REPORTED.replace('http://', 'https://', 1)})
+        return httpx.Response(200, content=b'a,b\n1,2\n', headers={'Content-Type': 'text/csv'})
+    result = preview(archive_capture(), handler)
+    assert result.status == 'sampled' and result.rows == (('1', '2'),)

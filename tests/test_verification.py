@@ -2,6 +2,7 @@
 from dataclasses import replace
 import socket
 from unittest.mock import patch
+from urllib.parse import urlsplit
 
 import httpx
 import pytest
@@ -11,7 +12,8 @@ from relink.identifiers import candidate_id
 from relink.models import AccessCheck, AccessStatus, Candidate, CandidateProvenance, SearchQuery
 from relink.network import PublicHTTPClient
 from relink.ranking import rank_candidates
-from relink.verification import capture_timestamp, check_candidate_access, check_ranked_access
+from relink.dataset_preview import preview_candidate
+from relink.verification import access_from_preview, capture_timestamp, check_candidate_access, check_ranked_access
 
 
 PUBLIC_IP = '93.184.215.14'
@@ -257,3 +259,62 @@ def test_archive_candidates_never_reuse_samples():
             [checked] = check_ranked_access(ranked, client=c, previews=(preview,))
         assert (checked.access.status, checked.access.reason) == expected
         assert checked.access.source == 'access_check' and checked.access.archived_copy is True
+
+
+def test_reported_capture_with_explicit_default_port_is_still_guarded():
+    reported = 'http://web.archive.org:80/web/20200102030405/https://example.org/data.csv'
+    candidate = replace(archive_candidate(), archived_url=reported, url=reported)
+
+    def handler(request):
+        if request.url.path.startswith('/web/20200102030405/'):
+            return httpx.Response(302, headers={'Location': 'https://web.archive.org/web/20200306100820/https://example.org/data.csv'})
+        return httpx.Response(200, content=b'PK\x03\x04rest')
+    with client(handler) as c:
+        result = check_candidate_access(candidate, client=c)
+    assert (result.status, result.reason) == ('inconclusive', 'different_capture')
+
+
+@pytest.mark.parametrize('content,checked_host', [
+    (['s3://bucket/soil.csv', 'ftp://files.example/soil.csv'], 'repo.example'),
+    (['s3://bucket/soil.csv', 'https://files.example/soil.csv'], 'files.example'),
+])
+def test_only_web_content_urls_are_checked(content, checked_host):
+    hosts = []
+    candidate = datacite('https://repo.example/record/7', provenance=(CandidateProvenance('datacite',
+        'https://repo.example/record/7', metadata={'contentUrl': content}),))
+    with client(lambda r: hosts.append(r.headers['host']) or httpx.Response(
+            200, text='a,b\n', headers={'Content-Type': 'text/csv'})) as c:
+        result = check_candidate_access(candidate, client=c)
+    assert hosts == [checked_host] and result.status == 'accessible_file'
+
+
+def test_metadata_only_result_is_rechecked_once_an_address_exists():
+    ranked = six_ranked()
+    stale = (replace(ranked[0], access=AccessCheck(AccessStatus.METADATA_ONLY, 'no_url')),)
+    paths = []
+    with client(lambda r: paths.append(r.url.path) or csv_response(r)) as c:
+        [checked] = check_ranked_access(stale, client=c)
+    assert paths == [urlsplit(ranked[0].candidate.url).path]
+    assert checked.access.status == 'accessible_file'
+
+
+def test_reused_sample_keeps_requested_address_tsv_format_and_size():
+    def handler(request):
+        if request.headers['host'] == 'repo.example':
+            return httpx.Response(302, headers={'Location': 'https://cdn.example/blob/8f3a'})
+        return httpx.Response(200, content=b'a\tb\n1\t2\n',
+                              headers={'Content-Type': 'application/octet-stream', 'Content-Length': '8'})
+    with client(handler) as c:
+        sample = preview_candidate(datacite('https://repo.example/soil.tsv'), client=c)
+    assert sample.status == 'sampled'
+    access = access_from_preview(sample)
+    assert (access.url, access.final_url) == ('https://repo.example/soil.tsv', 'https://cdn.example/blob/8f3a')
+    assert (access.detected_format, access.advertised_bytes) == ('tsv', 8)
+
+
+@pytest.mark.parametrize('code,reason', [(503, 'server_error'), (418, 'http_status')])
+def test_reused_sample_http_errors_keep_their_reason(code, reason):
+    with client(lambda r: httpx.Response(code)) as c:
+        sample = preview_candidate(datacite('https://repo.example/soil.csv'), client=c)
+    access = access_from_preview(sample)
+    assert (access.status, access.reason, access.http_status) == ('inconclusive', reason, code)

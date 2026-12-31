@@ -417,7 +417,7 @@ def _render_dataset_workspace():
                     report = None
                 lookup = None
                 if mode == 'Analyze PDF' and extracted is not None:
-                    activity.write('Identifying dataset mentions and searching selected repositories')
+                    activity.write('Identifying dataset mentions, searching selected repositories and checking top-result access')
                     lookup = lookup_uploaded_datasets(extracted, paper_id='uploaded-pdf:' + source_context['document_sha256'],
                                                      settings=settings, repositories=repositories, initial=report.discovery if report else None)
                     if report is not None:

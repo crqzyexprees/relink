@@ -47,7 +47,8 @@ def run_recovery(query: SearchQuery, *, input_context: dict | None = None,
         discovery = DiscoveryResult('error', (), (result,), 'Unsafe URL access was blocked. No provider search was made.')
     else:
         if on_progress:
-            on_progress('Searching dataset sources, sampling advertised tables and assessing relevance')
+            on_progress('Searching dataset sources, sampling advertised tables, assessing relevance and '
+                        'checking access for the top results; access checks can add up to about 40 seconds')
         discovery = discover_datasets(query, client=client, settings=settings)
     return RecoveryReport(datetime.now(timezone.utc).isoformat(), query, current, discovery, input_context or {})
 

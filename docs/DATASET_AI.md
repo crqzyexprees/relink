@@ -67,6 +67,9 @@ combined relevance batch adds one call, not one call per candidate.
   row/header bounds and partial/error status. Cookies/tokens are not recorded.
   Interrupted samples can display earlier complete rows while keeping failure
   status; failed samples are not used as successful model evidence.
+- A Wayback replay sample that redirects to a different capture is discarded
+  (`different_capture`): no header or rows are shown or sent to Gemini, and the
+  sample keeps the requested capture address.
 - ZIP, Excel, Parquet, JSON, images, HTML landing pages and absent direct URLs use
   metadata only. They are not silently downloaded/converted. Single-column files,
   malformed/binary tables and encoding errors also remain explicit limitations.

@@ -194,7 +194,7 @@ def render_paper_workspace(render_report):
         _clear('paper_lookup_result', 'paper_link_report', 'paper_dataset_link', '_selected_paper_link',
                'paper_lookup_error', 'paper_link_error')
         try:
-            with st.spinner('Checking related dataset metadata and available paper links…'):
+            with st.spinner('Checking related dataset metadata, available paper links and top-result access…'):
                 found = lookup_paper_datasets(
                     paper, settings=gemini_config.load_gemini_settings(), repositories=repositories)
             ensure_action_scope(action_scope)

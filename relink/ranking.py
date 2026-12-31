@@ -113,7 +113,7 @@ def rank_candidates(query: SearchQuery, candidates: Iterable[Candidate], *,
             normalize_url(url) for url in locations} - {None})
         if query.original_url:
             explanations.append(RankingEvidence('url', 50 if url_match else 0,
-                'Compared returned resource/identity URLs; availability and file bytes remain unchecked.',
+                'Compared returned resource/identity URLs. Agreement is not access or file-byte evidence; access is reported separately.',
                 (query.original_url,), tuple(locations)))
         wanted_doi = normalize_doi(query.doi)
         actual_doi = normalize_doi(candidate.doi)

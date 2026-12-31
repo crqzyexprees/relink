@@ -273,12 +273,15 @@ Archive capture, can actually be reached. Each check reads at most 8 KiB from on
 address (5 s inactivity, 10 s elapsed, no retries, every redirect revalidated,
 no cookies) and runs after final ordering. Candidates further down show
 `not_checked`; Load more never makes requests. A DataCite record is checked at its
-advertised content URL when present, otherwise its record URL. An Archive capture
+first advertised `http(s)` content URL when present, otherwise its record URL;
+`s3://`, `ftp://` and other non-web links are skipped. An Archive capture
 is checked at the replay address the availability API reported. If Wayback
 redirects to a different capture, the result is `inconclusive`
 (`different_capture`) instead of a claim about the reported capture. A CSV/TSV
 sample already fetched for the same non-Archive candidate is reused instead of a
-second request. Cards show the checked address and, after redirects, the final address.
+second request, keeping the requested address, advertised size and server-error
+label. A carried `metadata_only` result is checked again when a merged record
+supplies an address. Cards show the checked address and, after redirects, the final address.
 
 | Access status | Meaning |
 | --- | --- |

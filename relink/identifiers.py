@@ -6,6 +6,16 @@ from urllib.parse import unquote, urlsplit
 import httpx
 
 
+# An explicit default port names the same replay address as the bare host.
+_WAYBACK = re.compile(r'https?://web\.archive\.org(?::(?:80|443))?/web/([0-9]{14})(?:id_)?/(.+)')
+
+
+def capture_timestamp(url: str | None) -> str | None:
+    """14-digit Wayback capture time in a replay address, or None for any other URL."""
+    match = _WAYBACK.fullmatch(url) if isinstance(url, str) else None
+    return match[1] if match else None
+
+
 def normalize_doi(value: str | None) -> str | None:
     if not isinstance(value, str):
         return None

@@ -1,6 +1,33 @@
 # ReLink status
 
-Updated 2026-12-30 UTC. Earlier dated sections below describe historical builds.
+Updated 2026-12-31 UTC. Earlier dated sections below describe historical builds.
+
+## Deferred access-check review findings — 2026-12-31
+
+- Closed the issue noted after the M4 review and all six deferred minor
+  findings. Each code fix has a test that failed first; the two wording fixes
+  have none. No live requests were made.
+- Archive samples: a Wayback replay CSV/TSV sample that redirects to a different
+  capture is now `different_capture`, with no header or rows shown or sent to
+  Gemini. Interrupted samples are covered too. Same-capture redirects still sample.
+- Reused samples keep the requested address and the redirect target separately.
+  They also keep the `.tsv` format, the advertised size and a `server_error`
+  label for 5xx responses.
+- A carried `metadata_only` result is checked again when a merged record has an
+  address. DataCite `s3://`/`ftp://` content links fall back to the record page.
+  Replay addresses written with `:80` or `:443` keep the capture guard.
+- Wording: the ranking URL reason no longer says availability is unchecked.
+  Progress text mentions access checks, which can add up to about 40 seconds.
+  `capture_timestamp` moved to `relink/identifiers.py`; verification imports it.
+- Verification: **343 tests and 195 subtests pass**, no skips. Compilation, pip
+  check and whitespace checks pass. A clean worktree of 8d2afbd took 60 s under
+  load average 20, so the slower suite reflects machine load, not this change.
+- Not verified: the new sample status and wording in a real browser, and the
+  Archive CSV path with Gemini on against live services.
+- Next steps (owner decisions): review and commit this change and the separate
+  AGENTS.md rewrite; authorize the live optional-repository precision
+  evaluation; publish a release, set RELINK_SOURCE_URL, disable any history
+  opt-in and repeat the hosted checks before deploying.
 
 ## Standalone roadmap and M6
 
